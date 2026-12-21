@@ -4,25 +4,25 @@ export const profile = {
   email: "lukas.seidl1304@icloud.com",
   githubUsername: "Kxwie-Studios",
   githubUrl: "https://github.com/Kxwie-Studios",
-  bio: "Systems, reverse engineering, and applied AI developer in Salzburg. Building Java and Rust obfuscators, PE32+ binary analysis tools, LLM evaluation harnesses, and Kiwi Tweaks."
+  bio: "Systems, reverse engineering, and applied AI developer in Salzburg. Building Java and Rust obfuscators, visual PE32+ binary analysis tools, LLM evaluation harnesses, and Kiwi Tweaks."
 };
 
 export const featuredProjects = [
   {
-    id: "kxwieguard",
-    title: "KxwieGuard",
+    id: "kiwi-guard",
+    title: "Kiwi Guard",
     category: "Java Obfuscator",
-    version: "v2.0.0",
+    version: "v2.1.0",
     role: "Author",
-    repoUrl: "https://github.com/Kxwie-Studios/kxwieguard",
-    releaseUrl: "https://github.com/Kxwie-Studios/kxwieguard/releases/latest",
-    summary: "20-pass Java 21+ bytecode obfuscator built on ASM 9 with string encryption, control-flow obfuscation, and built-in verification.",
-    stack: ["Java 21+", "ASM 9", "JUnit 5"],
+    repoUrl: "https://github.com/Kxwie-Studios/kiwi-guard",
+    releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/latest",
+    summary: "21-pass Java 21+ bytecode obfuscator on ASM 9 with MBA arithmetic, AES/XOR strings, Mixin/Fabric/Forge protection, and ASM verification.",
+    stack: ["Java 21+", "ASM 9", "MBA"],
     details: [
-      "Renames classes, fields, and methods across inheritance hierarchies while preserving LambdaMetafactory SAM names, Java records, and manifest/Fabric entrypoints.",
-      "Encrypts strings with AES-256-CBC, XOR, and caller-bound polymorphic initializers alongside raw-bit long/float/double constant obfuscation.",
-      "Applies control-flow flattening, basic-block shuffling, salt-seeded opaque predicates, and invokedynamic reference hiding.",
-      "Verifies every exported class with ASM CheckClassAdapter (--verify), supports deterministic --seed builds, and emits ProGuard-compatible mappings."
+      "Rewrites int/long arithmetic into bit-exact Mixed Boolean-Arithmetic (MBA) alongside AES-256/XOR string encryption, number obfuscation, flattening, shuffling, opaque predicates, and invokedynamic reference hiding.",
+      "Includes built-in FrameworkGuard protecting SpongePowered @Mixin / *.mixins.json, Fabric entrypoints, Forge/NeoForge @Mod & @SubscribeEvent, META-INF/services/* SPI providers, and MANIFEST.MF entry classes.",
+      "Preserves LambdaMetafactory SAM names, Java records, NestHost package affinity, and ACC_ENUM constants by default.",
+      "Self-verifies every emitted class via ASM CheckClassAdapter (--verify), supports fully deterministic --seed builds, and ships a prebuilt shaded JAR on Releases."
     ]
   },
   {
@@ -62,18 +62,18 @@ export const featuredProjects = [
   {
     id: "pe-lens",
     title: "pe-lens",
-    category: "PE32+ Binary Analyzer",
-    version: "v1.0.0",
+    category: "PE32+ Analyzer & Visual GUI",
+    version: "v2.0.0",
     role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/pe-lens",
     releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/latest",
-    summary: "Memory-safe Rust CLI and library for PE32+ static triage: entropy, Rich headers, imphash, TLS callbacks, and JSON reports.",
-    stack: ["Rust", "PE32+", "CLI / JSON"],
+    summary: "Memory-safe Rust PE32+ analyzer with an interactive visual workstation GUI, entropy curves, DLL-to-API graphs, hex viewer, and binary diffing.",
+    stack: ["Rust", "PE32+", "Visual GUI"],
     details: [
-      "Parses PE32 and PE32+ binaries with #![forbid(unsafe_code)], extracting DOS/COFF/Optional headers, ASLR/DEP/CFG mitigations, RSDS PDB paths, and overlays.",
-      "Computes per-section Shannon entropy, 1024-byte sliding-window entropy peaks, SHA-256/BLAKE3 hashes, MSVC Rich header entries, and Mandiant-compatible imphash.",
-      "Flags RWX sections, minimal-IAT stubs, TLS pre-entrypoint callbacks, high-entropy overlays, and Win32/NT API capability buckets.",
-      "Emits structured --json output designed for CI checks and automated LLM triage pipelines."
+      "Launches a zero-dependency local web GUI workstation (pe-lens ui) with drag-and-drop binary inspection, multi-sample switcher, and offline --html report export.",
+      "Plots hoverable 160-point sliding-window entropy curves, proportional PE section memory maps, interactive DLL-to-Capability-to-API SVG graphs, and entrypoint/section hex dumps.",
+      "Decodes MSVC Rich header toolsets, standard & delay-load imports, base relocations, TLS callbacks, RSDS PDB paths, imphash, and 9 Win32/NT API capability buckets.",
+      "Supports PE-to-PE binary diffing (pe-lens diff), terminal Unicode entropy sparklines (--graph), and ships as a standalone Windows x86_64 binary on Releases."
     ]
   },
   {
@@ -176,14 +176,24 @@ export const certificates = [
 
 export const fallbackRepositories = [
   {
-    name: "kxwieguard",
-    full_name: "Kxwie-Studios/kxwieguard",
-    html_url: "https://github.com/Kxwie-Studios/kxwieguard",
-    description: "Java obfuscator for JDK 21+. 20-pass ASM 9 bytecode protection with string encryption, control-flow obfuscation, and built-in verification.",
+    name: "kiwi-guard",
+    full_name: "Kxwie-Studios/kiwi-guard",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-guard",
+    description: "Java obfuscator for JDK 21+. 21-pass ASM 9 bytecode protection with MBA arithmetic, string encryption, Mixin/Fabric/Forge protection, and verification.",
     language: "Java",
     stargazers_count: 0,
-    pushed_at: "2026-12-21T01:48:00Z",
-    topics: ["java", "obfuscator", "asm", "bytecode"]
+    pushed_at: "2026-12-21T13:18:00Z",
+    topics: ["java", "obfuscator", "asm", "bytecode", "minecraft"]
+  },
+  {
+    name: "pe-lens",
+    full_name: "Kxwie-Studios/pe-lens",
+    html_url: "https://github.com/Kxwie-Studios/pe-lens",
+    description: "PE32+ binary analyzer & visual GUI workstation in Rust. Entropy curves, interactive DLL-to-API graphs, hex viewer, Rich headers, imphash, and diffing.",
+    language: "Rust",
+    stargazers_count: 0,
+    pushed_at: "2026-12-21T13:20:00Z",
+    topics: ["rust", "pe32", "reverse-engineering", "gui", "binary-analysis"]
   },
   {
     name: "kiwi-vm",
@@ -204,16 +214,6 @@ export const fallbackRepositories = [
     stargazers_count: 0,
     pushed_at: "2026-12-21T01:48:00Z",
     topics: ["rust", "windows", "anti-tamper", "obfuscation"]
-  },
-  {
-    name: "pe-lens",
-    full_name: "Kxwie-Studios/pe-lens",
-    html_url: "https://github.com/Kxwie-Studios/pe-lens",
-    description: "PE32+ binary & obfuscation analyzer in Rust. Entropy, Rich headers, imphash, TLS callbacks, API capability triage, and JSON reports.",
-    language: "Rust",
-    stargazers_count: 0,
-    pushed_at: "2026-12-21T02:03:00Z",
-    topics: ["rust", "pe32", "reverse-engineering", "binary-analysis"]
   },
   {
     name: "evalspec",
