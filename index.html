@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lukas Seidl — Systems, Reverse Engineering &amp; AI</title>
+  <meta name="description" content="Personal portfolio of Lukas Seidl in Salzburg, Austria. Owner and maintainer of Kiwi Tweaks and Kxwie Studios.">
+  <meta name="theme-color" content="#0e0f11">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lukas Seidl — Systems, Reverse Engineering &amp; AI">
+  <meta property="og:description" content="Systems developer and reverse engineer in Salzburg, Austria. Author of KxwieGuard, Kiwi VM, Kiwi Shield, and maintainer of Kiwi Tweaks.">
+  <meta property="og:url" content="https://kxwie-studios.github.io/">
+  <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kxwie-studios.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230e0f11'/%3E%3Crect x='1' y='1' width='30' height='30' rx='3' fill='none' stroke='%23d96b43' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23f0eee9'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#top">
+        <span class="wordmark-mark">LS</span>
+        <span class="wordmark-name">Lukas Seidl</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#repositories">Repos</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="clock" id="salzburg-clock" title="Local time in Salzburg, Austria">SBG --:--</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Salzburg, Austria &middot; Reverse Engineering, Systems &amp; AI
+          </p>
+          <h1 class="hero-title">
+            Lukas Seidl
+            <span class="hero-subtitle">Building low-level tooling, JVM protection &amp; applied <em class="serif-italic">AI systems</em>.</span>
+          </h1>
+          <p class="hero-copy" id="hero-bio"></p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Selected work</a>
+            <button class="btn btn-secondary" type="button" id="hero-copy-email">
+              <span class="mono" id="hero-email-text">lukas.seidl1304@icloud.com</span>
+              <span class="copy-hint" id="hero-copy-hint">Copy</span>
+            </button>
+            <a class="btn btn-ghost" id="hero-github-link" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="dossier" aria-label="Profile overview">
+          <div class="dossier-head">
+            <span class="mono">DOSSIER // AT-5020</span>
+            <span class="mono muted" id="github-sync-badge">LIVE</span>
+          </div>
+          <dl class="dossier-list" id="dossier-list"></dl>
+          <div class="dossier-foot">
+            <span class="mono muted">LATEST RELEASE</span>
+            <button class="dossier-release-btn" type="button" id="open-featured-release">
+              KxwieGuard v2.0.0 →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="mono index">01</span>
+            <h2>Selected Work</h2>
+          </div>
+          <p class="section-desc">Flagship engineering projects and maintained tooling. Select any project for architecture notes.</p>
+        </div>
+
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="repositories">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="mono index">02</span>
+            <h2>Connected Repositories</h2>
+          </div>
+          <div class="repo-sync-meta">
+            <span class="mono muted" id="repo-status">Loading from github.com/Kxwie-Studios…</span>
+            <button class="icon-btn mono" type="button" id="refresh-repos" title="Refresh GitHub repositories">Refresh</button>
+          </div>
+        </div>
+
+        <div class="repo-controls">
+          <label class="search-box">
+            <span class="mono muted">/</span>
+            <input type="search" id="repo-search" placeholder="Filter repos by name, topic, or stack" autocomplete="off">
+          </label>
+          <div class="filter-pills" id="repo-lang-filters" role="group" aria-label="Filter repositories by language"></div>
+          <select class="sort-select mono" id="repo-sort" aria-label="Sort repositories">
+            <option value="updated">Updated</option>
+            <option value="stars">Stars</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+
+        <div class="repo-table" id="repo-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="mono index">03</span>
+            <h2>Capabilities</h2>
+          </div>
+          <p class="section-desc">Core engineering domains, languages, and tooling used in day-to-day work.</p>
+        </div>
+
+        <div class="cap-grid" id="capabilities-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">
+            <span class="mono index">04</span>
+            <h2>Certificates &amp; Learning Track</h2>
+          </div>
+          <div class="filter-pills" id="cert-filters" role="group" aria-label="Filter certificates by track"></div>
+        </div>
+
+        <div class="cert-ledger" id="cert-list"></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-main">
+          <span class="mono index">05 // CONTACT</span>
+          <h2 class="contact-title">
+            Open to technical work in <em class="serif-italic">systems</em>, reverse engineering, and AI tooling.
+          </h2>
+          <p class="contact-note">Based in Salzburg, Austria. Reach out directly by email or follow ongoing releases on GitHub.</p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="contact-email" href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
+          <div class="contact-links">
+            <button class="btn btn-secondary" type="button" id="footer-copy-email">Copy email</button>
+            <a class="btn btn-ghost" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono muted">© <span id="year"></span> Lukas Seidl · Salzburg, AT</span>
+      <span class="mono muted footer-hints">Keys: <kbd>/</kbd> search repos · <kbd>T</kbd> theme · <kbd>Esc</kbd> close drawer</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <span class="mono muted" id="drawer-kicker"></span>
+      <button class="icon-btn mono" type="button" id="drawer-close" aria-label="Close details">ESC ×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
