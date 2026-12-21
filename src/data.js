@@ -101,7 +101,7 @@ export const featuredProjects = [
     role: "Owner & Maintainer",
     repoUrl: "https://github.com/Kxwie-Studios",
     releaseUrl: null,
-    summary: "Reversible Windows latency, scheduler, and power-plan optimization tooling built around auditability and clean baselines.",
+    summary: "Windows latency and performance optimization tool built around auditability and clean baselines.",
     stack: ["Windows Internals", "PowerShell", "Performance"],
     details: [
       "Targets measurable input-latency and frame-pacing improvements without breaking core OS stability or updates.",
