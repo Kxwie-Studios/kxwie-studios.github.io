@@ -128,7 +128,7 @@ export const focusAreas = [
     icon: "nodes",
     title: "Applied AI Engineering",
     summary: "Deterministic LLM evaluation pipelines, tool-calling agents, and reproducible local inference.",
-    skills: ["Python", "LLM Evals", "Agent Tooling", "JSON Schemas", "Ollama", "CI Gating"]
+    skills: ["Python", "LLM Evals", "Agents", "JSON Schema", "Ollama", "CI Gating"]
   }
 ];
 

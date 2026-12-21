@@ -1,5 +1,5 @@
-import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=3";
-import { fetchGitHubState } from "./github.js?v=3";
+import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=4";
+import { fetchGitHubState } from "./github.js?v=4";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -577,7 +577,7 @@ function initScrollSpy() {
         }
       }
     },
-    { rootMargin: "-35% 0px -55% 0px" }
+    { rootMargin: "-15% 0px -65% 0px" }
   );
   for (const id of sectionIds) {
     const el = document.getElementById(id);
