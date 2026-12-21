@@ -4,7 +4,7 @@ export const profile = {
   email: "lukas.seidl1304@icloud.com",
   githubUsername: "Kxwie-Studios",
   githubUrl: "https://github.com/Kxwie-Studios",
-  bio: "Systems and reverse engineering developer in Salzburg. Building Java and Rust obfuscators, Windows anti-tamper tooling, Kiwi Tweaks, and applied AI workflows."
+  bio: "Systems, reverse engineering, and applied AI developer in Salzburg. Building Java and Rust obfuscators, PE32+ binary analysis tools, LLM evaluation harnesses, and Kiwi Tweaks."
 };
 
 export const featuredProjects = [
@@ -60,6 +60,40 @@ export const featuredProjects = [
     ]
   },
   {
+    id: "pe-lens",
+    title: "pe-lens",
+    category: "PE32+ Binary Analyzer",
+    version: "v1.0.0",
+    role: "Author",
+    repoUrl: "https://github.com/Kxwie-Studios/pe-lens",
+    releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/latest",
+    summary: "Memory-safe Rust CLI and library for PE32+ static triage: entropy, Rich headers, imphash, TLS callbacks, and JSON reports.",
+    stack: ["Rust", "PE32+", "CLI / JSON"],
+    details: [
+      "Parses PE32 and PE32+ binaries with #![forbid(unsafe_code)], extracting DOS/COFF/Optional headers, ASLR/DEP/CFG mitigations, RSDS PDB paths, and overlays.",
+      "Computes per-section Shannon entropy, 1024-byte sliding-window entropy peaks, SHA-256/BLAKE3 hashes, MSVC Rich header entries, and Mandiant-compatible imphash.",
+      "Flags RWX sections, minimal-IAT stubs, TLS pre-entrypoint callbacks, high-entropy overlays, and Win32/NT API capability buckets.",
+      "Emits structured --json output designed for CI checks and automated LLM triage pipelines."
+    ]
+  },
+  {
+    id: "evalspec",
+    title: "evalspec",
+    category: "LLM & Agent Eval Harness",
+    version: "v1.0.0",
+    role: "Author",
+    repoUrl: "https://github.com/Kxwie-Studios/evalspec",
+    releaseUrl: "https://github.com/Kxwie-Studios/evalspec/releases/latest",
+    summary: "Zero-dependency Python evaluation harness with structured JSON/tool-call graders, pass@k trials, Ollama/OpenAI adapters, and regression diffs.",
+    stack: ["Python 3.11+", "LLM Evals", "Agents"],
+    details: [
+      "Grades model and agent runs deterministically across exact, regex, json_valid, json_schema, json_path, tool_calls (ordered/forbidden + args), latency, and token limits.",
+      "Runs concurrent multi-trial evaluations to measure pass@k reliability and p50/p95 latencies across OpenAI-compatible APIs, local Ollama models, or offline mock suites.",
+      "Compares baseline and candidate JSON reports via evalspec diff --fail-on-regression for automated CI gating.",
+      "Ships with an example reverse-engineering triage benchmark suite built around pe-lens JSON outputs."
+    ]
+  },
+  {
     id: "kiwi-tweaks",
     title: "Kiwi Tweaks",
     category: "Windows Optimization",
@@ -68,7 +102,7 @@ export const featuredProjects = [
     repoUrl: "https://github.com/Kxwie-Studios",
     releaseUrl: null,
     summary: "Reversible Windows latency, scheduler, and power-plan optimization tooling built around auditability and clean baselines.",
-    stack: ["Windows Internals", "PowerShell", "System Tooling"],
+    stack: ["Windows Internals", "PowerShell", "Performance"],
     details: [
       "Targets measurable input-latency and frame-pacing improvements without breaking core OS stability or updates.",
       "Structured as transparent, reversible configuration presets so every adjustment can be inspected and reverted cleanly.",
@@ -79,34 +113,22 @@ export const featuredProjects = [
 
 export const focusAreas = [
   {
+    icon: "shield",
     title: "Reverse Engineering & Obfuscation",
-    items: [
-      "Java bytecode & ASM 9 transformations",
-      "Rust proc-macro CFG flattening & MBA",
-      "Polymorphic bytecode virtual machines",
-      "PE32+ relocations, IAT & syscall analysis",
-      "Static & dynamic decompilation resistance"
-    ]
+    summary: "Hardening compiled code and dissecting binaries from bytecode and PE32+ structures up.",
+    skills: ["ASM 9", "PE32+", "Polymorphic VMs", "CFG Flattening", "MBA", "Imphash"]
   },
   {
+    icon: "cpu",
     title: "Systems & Windows Security",
-    items: [
-      "Rust & Java 21+ tooling",
-      "Win32 internals, PEB walking & ETW",
-      "TPM 2.0 CNG, DPAPI & Ed25519 / X25519",
-      "Windows latency & scheduler tuning",
-      "Deterministic CI & release engineering"
-    ]
+    summary: "Low-level native tooling across Win32 internals, memory integrity, and hardware attestation.",
+    skills: ["Rust", "Java 21+", "Win32 / PEB", "TPM 2.0", "ETW", "Windows Tuning"]
   },
   {
+    icon: "nodes",
     title: "Applied AI Engineering",
-    items: [
-      "LLM tooling & agent orchestration",
-      "Evaluation & verification pipelines",
-      "Context & prompt engineering",
-      "Python automation & scripting",
-      "Local inference & model workflows"
-    ]
+    summary: "Deterministic LLM evaluation pipelines, tool-calling agents, and reproducible local inference.",
+    skills: ["Python", "LLM Evals", "Agent Tooling", "JSON Schemas", "Ollama", "CI Gating"]
   }
 ];
 
@@ -115,34 +137,40 @@ export const certificates = [
     id: "cert-re",
     track: "Reverse Engineering",
     title: "Binary Analysis & Reverse Engineering",
+    scope: "x86_64 disassembly, PE32+ internals, packer entropy triage, and static/dynamic deobfuscation.",
+    topics: ["x86_64", "PE32+", "Static RE"],
     issuer: "",
     status: "in-progress",
     statusLabel: "In progress",
-    date: "In progress",
+    date: "2026",
     credentialUrl: null,
-    notes: "Active certification track focused on x86_64 binary analysis, static/dynamic reverse engineering, and anti-tamper research."
+    notes: "Active specialization track covering x86_64 assembly, PE32+ loader internals, anti-debug analysis, and bytecode/binary reverse engineering."
   },
   {
     id: "cert-ai",
     track: "AI Engineering",
-    title: "Applied AI & LLM Systems Engineering",
+    title: "Applied AI & LLM Systems",
+    scope: "Deterministic evaluation harnesses, structured generation, agent tool trajectories, and local inference.",
+    topics: ["LLM Evals", "Agents", "Python"],
     issuer: "",
     status: "in-progress",
     statusLabel: "In progress",
-    date: "In progress",
+    date: "2026",
     credentialUrl: null,
-    notes: "Active certification track covering LLM evaluation pipelines, agent systems, context engineering, and production deployment."
+    notes: "Active specialization track focused on LLM evaluation pipelines, context engineering, agent orchestration, and reliable model deployment."
   },
   {
     id: "cert-sec",
     track: "Systems Security",
-    title: "Windows Internals & Application Hardening",
+    title: "Windows Internals & Hardening",
+    scope: "Win32/NT internals, PE section integrity, syscall verification, and CNG TPM 2.0 attestation.",
+    topics: ["Win32 / NT", "Memory", "TPM 2.0"],
     issuer: "",
     status: "planned",
     statusLabel: "Planned",
-    date: "Planned",
+    date: "Upcoming",
     credentialUrl: null,
-    notes: "Planned certification track focused on Windows security internals, memory protection, and runtime hardening."
+    notes: "Planned certification track aligned with native Windows runtime defense, process mitigations, and cryptographic device identity."
   }
 ];
 
@@ -154,7 +182,7 @@ export const fallbackRepositories = [
     description: "Java obfuscator for JDK 21+. 20-pass ASM 9 bytecode protection with string encryption, control-flow obfuscation, and built-in verification.",
     language: "Java",
     stargazers_count: 0,
-    pushed_at: "2026-12-21T01:40:00Z",
+    pushed_at: "2026-12-21T01:48:00Z",
     topics: ["java", "obfuscator", "asm", "bytecode"]
   },
   {
@@ -164,7 +192,7 @@ export const fallbackRepositories = [
     description: "Rust bytecode VM & obfuscator. Build-secret polymorphic ISA, MBA primitives, and silent tamper poison diffusion.",
     language: "Rust",
     stargazers_count: 0,
-    pushed_at: "2026-12-21T01:41:00Z",
+    pushed_at: "2026-12-21T01:48:00Z",
     topics: ["rust", "vm", "obfuscation", "mba"]
   },
   {
@@ -174,7 +202,27 @@ export const fallbackRepositories = [
     description: "Rust obfuscator & Windows anti-tamper crate. Compile-time CFG flattening, string encryption, PE integrity, anti-debug, and TPM attestation.",
     language: "Rust",
     stargazers_count: 0,
-    pushed_at: "2026-12-21T01:42:00Z",
+    pushed_at: "2026-12-21T01:48:00Z",
     topics: ["rust", "windows", "anti-tamper", "obfuscation"]
+  },
+  {
+    name: "pe-lens",
+    full_name: "Kxwie-Studios/pe-lens",
+    html_url: "https://github.com/Kxwie-Studios/pe-lens",
+    description: "PE32+ binary & obfuscation analyzer in Rust. Entropy, Rich headers, imphash, TLS callbacks, API capability triage, and JSON reports.",
+    language: "Rust",
+    stargazers_count: 0,
+    pushed_at: "2026-12-21T02:03:00Z",
+    topics: ["rust", "pe32", "reverse-engineering", "binary-analysis"]
+  },
+  {
+    name: "evalspec",
+    full_name: "Kxwie-Studios/evalspec",
+    html_url: "https://github.com/Kxwie-Studios/evalspec",
+    description: "LLM & agent evaluation harness in Python. Deterministic JSON/schema/tool-call graders, pass@k trials, OpenAI/Ollama adapters, and CI regression diffs.",
+    language: "Python",
+    stargazers_count: 0,
+    pushed_at: "2026-12-21T02:04:00Z",
+    topics: ["python", "llm", "evals", "ai-engineering", "agents"]
   }
 ];

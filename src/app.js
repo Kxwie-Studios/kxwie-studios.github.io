@@ -1,5 +1,5 @@
-import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=2";
-import { fetchGitHubState } from "./github.js?v=2";
+import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=3";
+import { fetchGitHubState } from "./github.js?v=3";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -11,6 +11,12 @@ const LANGUAGE_COLORS = {
   "C++": "#f34b7d",
   PowerShell: "#5391fe",
   Other: "#7b8190"
+};
+
+const FOCUS_ICONS = {
+  shield: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.75 13 3.7v4.1c0 3.05-2.1 5.45-5 6.45-2.9-1-5-3.4-5-6.45V3.7L8 1.75Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.1 8.1 7.4 9.4l2.7-2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cpu: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.25" y="4.25" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M6.25 1.75v2.5M9.75 1.75v2.5M6.25 11.75v2.5M9.75 11.75v2.5M1.75 6.25h2.5M1.75 9.75h2.5M11.75 6.25h2.5M11.75 9.75h2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  nodes: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="3.5" cy="8" r="1.75" stroke="currentColor" stroke-width="1.3"/><circle cx="12.5" cy="3.75" r="1.75" stroke="currentColor" stroke-width="1.3"/><circle cx="12.5" cy="12.25" r="1.75" stroke="currentColor" stroke-width="1.3"/><path d="M5.1 7.2 10.9 4.5M5.1 8.8l5.8 2.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
 };
 
 const state = {
@@ -25,6 +31,7 @@ function init() {
   initTheme();
   renderStatic();
   bindEvents();
+  initScrollSpy();
   loadRepositories(false);
 }
 
@@ -43,6 +50,14 @@ function applyTheme(theme) {
   }
 }
 
+function attachSheen(el) {
+  el.addEventListener("mousemove", (e) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+}
+
 function renderStatic() {
   document.getElementById("hero-bio").textContent = profile.bio;
   document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -56,7 +71,7 @@ function renderProjects() {
   const grid = document.getElementById("project-grid");
   grid.replaceChildren(...featuredProjects.map((project) => {
     const card = document.createElement("article");
-    card.className = "project-card";
+    card.className = "surface-card project-card";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${project.title} — ${project.category}`);
@@ -112,12 +127,7 @@ function renderProjects() {
     foot.append(tags, links);
     card.append(body, foot);
 
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-
+    attachSheen(card);
     card.addEventListener("click", () => openProjectDrawer(project));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -133,22 +143,36 @@ function renderProjects() {
 function renderFocus() {
   const grid = document.getElementById("focus-grid");
   grid.replaceChildren(...focusAreas.map((area) => {
-    const col = document.createElement("div");
-    col.className = "focus-col";
+    const card = document.createElement("article");
+    card.className = "surface-card focus-card";
+
+    const body = document.createElement("div");
+
+    const icon = document.createElement("div");
+    icon.className = "focus-icon";
+    icon.innerHTML = FOCUS_ICONS[area.icon] || FOCUS_ICONS.cpu;
 
     const h3 = document.createElement("h3");
     h3.textContent = area.title;
 
-    const ul = document.createElement("ul");
-    ul.className = "focus-list";
-    for (const item of area.items) {
-      const li = document.createElement("li");
-      li.textContent = item;
-      ul.append(li);
+    const summary = document.createElement("p");
+    summary.className = "focus-summary";
+    summary.textContent = area.summary;
+
+    body.append(icon, h3, summary);
+
+    const chips = document.createElement("div");
+    chips.className = "focus-chips";
+    for (const skill of area.skills) {
+      const span = document.createElement("span");
+      span.className = "focus-chip";
+      span.textContent = skill;
+      chips.append(span);
     }
 
-    col.append(h3, ul);
-    return col;
+    card.append(body, chips);
+    attachSheen(card);
+    return card;
   }));
 }
 
@@ -170,7 +194,7 @@ function renderCertificateFilters() {
 }
 
 function renderCertificates() {
-  const list = document.getElementById("cert-list");
+  const grid = document.getElementById("cert-grid");
   const filtered = state.certTrack === "All"
     ? certificates
     : certificates.filter((c) => c.track === state.certTrack);
@@ -178,38 +202,72 @@ function renderCertificates() {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No credentials in this track yet.";
-    list.replaceChildren(empty);
+    empty.textContent = "No certificates in this track yet.";
+    grid.replaceChildren(empty);
     return;
   }
 
-  list.replaceChildren(...filtered.map((cert) => {
-    const row = document.createElement("button");
-    row.type = "button";
-    row.className = "cert-row";
+  grid.replaceChildren(...filtered.map((cert) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "surface-card cert-card";
+
+    const body = document.createElement("div");
+
+    const top = document.createElement("div");
+    top.className = "cert-card-top";
 
     const track = document.createElement("span");
     track.className = "cert-track";
     track.textContent = cert.track;
 
-    const titleWrap = document.createElement("span");
-    titleWrap.className = "cert-title";
-    titleWrap.textContent = cert.title;
-
-    if (cert.issuer) {
-      const issuer = document.createElement("span");
-      issuer.className = "cert-issuer-inline";
-      issuer.textContent = `· ${cert.issuer}`;
-      titleWrap.append(issuer);
-    }
-
     const status = document.createElement("span");
     status.className = `cert-status ${cert.status}`;
-    status.textContent = cert.statusLabel;
+    const dot = document.createElement("span");
+    dot.className = "cert-dot";
+    status.append(dot, document.createTextNode(cert.statusLabel));
 
-    row.append(track, titleWrap, status);
-    row.addEventListener("click", () => openCertificateDrawer(cert));
-    return row;
+    top.append(track, status);
+
+    const h3 = document.createElement("h3");
+    h3.className = "cert-title";
+    h3.textContent = cert.title;
+
+    const scope = document.createElement("p");
+    scope.className = "cert-scope";
+    scope.textContent = cert.scope;
+
+    body.append(top, h3, scope);
+
+    const foot = document.createElement("div");
+    foot.className = "cert-foot";
+
+    const tags = document.createElement("div");
+    tags.className = "tag-row";
+    for (const topic of cert.topics) {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = topic;
+      tags.append(span);
+    }
+
+    const metaLine = document.createElement("div");
+    metaLine.className = "cert-meta-line";
+
+    const metaLeft = document.createElement("span");
+    metaLeft.textContent = cert.issuer ? `${cert.issuer} · ${cert.date}` : cert.date;
+
+    const cta = document.createElement("span");
+    cta.className = "cert-cta";
+    cta.textContent = cert.credentialUrl ? "Verify ↗" : "Details →";
+
+    metaLine.append(metaLeft, cta);
+    foot.append(tags, metaLine);
+
+    card.append(body, foot);
+    attachSheen(card);
+    card.addEventListener("click", () => openCertificateDrawer(cert));
+    return card;
   }));
 }
 
@@ -410,14 +468,17 @@ function openCertificateDrawer(cert) {
   title.id = "drawer-title";
   title.textContent = cert.title;
 
+  const scope = document.createElement("p");
+  scope.textContent = cert.scope;
+
   const meta = document.createElement("div");
   meta.className = "sheet-meta";
   const rows = [
     ["Track", cert.track],
-    ["Status", cert.statusLabel]
+    ["Status", cert.statusLabel],
+    ["Timeline", cert.date]
   ];
   if (cert.issuer) rows.push(["Issuer", cert.issuer]);
-  if (cert.date && cert.date !== cert.statusLabel) rows.push(["Date", cert.date]);
 
   for (const [k, v] of rows) {
     const item = document.createElement("div");
@@ -435,7 +496,7 @@ function openCertificateDrawer(cert) {
   const notes = document.createElement("div");
   notes.className = "sheet-section";
   const h4 = document.createElement("h4");
-  h4.textContent = "Overview";
+  h4.textContent = "Track Scope";
   const p = document.createElement("p");
   p.style.margin = "0";
   p.style.color = "var(--ink-2)";
@@ -443,7 +504,7 @@ function openCertificateDrawer(cert) {
   p.textContent = cert.notes;
   notes.append(h4, p);
 
-  const elements = [title, meta, notes];
+  const elements = [title, scope, meta, notes];
   if (cert.credentialUrl) {
     const actions = document.createElement("div");
     actions.className = "sheet-actions";
@@ -463,17 +524,24 @@ function openCertificateDrawer(cert) {
 
 function showDrawer() {
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  document.getElementById("drawer-backdrop").hidden = false;
-  document.getElementById("detail-drawer").hidden = false;
+  const backdrop = document.getElementById("drawer-backdrop");
+  const drawer = document.getElementById("detail-drawer");
+  backdrop.setAttribute("data-open", "true");
+  backdrop.setAttribute("aria-hidden", "false");
+  drawer.setAttribute("data-open", "true");
+  drawer.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   document.getElementById("drawer-close").focus();
 }
 
 function closeDrawer() {
   const drawer = document.getElementById("detail-drawer");
-  if (drawer.hidden) return;
-  document.getElementById("drawer-backdrop").hidden = true;
-  drawer.hidden = true;
+  if (drawer.getAttribute("data-open") !== "true") return;
+  const backdrop = document.getElementById("drawer-backdrop");
+  backdrop.setAttribute("data-open", "false");
+  backdrop.setAttribute("aria-hidden", "true");
+  drawer.setAttribute("data-open", "false");
+  drawer.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   state.lastFocused?.focus();
   state.lastFocused = null;
@@ -495,10 +563,33 @@ async function copyEmail() {
   }
 }
 
+function initScrollSpy() {
+  if (!("IntersectionObserver" in window)) return;
+  const sectionIds = ["projects", "repositories", "focus", "certificates"];
+  const links = document.querySelectorAll(".nav a, .mobile-nav a");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = `#${entry.target.id}`;
+        for (const a of links) {
+          a.classList.toggle("active", a.getAttribute("href") === target);
+        }
+      }
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  }
+}
+
 function bindEvents() {
-  document.getElementById("theme-toggle").addEventListener("click", () => {
+  document.getElementById("theme-toggle").addEventListener("click", (e) => {
     const current = document.documentElement.getAttribute("data-theme");
     applyTheme(current === "light" ? "dark" : "light");
+    e.currentTarget.blur();
   });
 
   document.getElementById("copy-email-btn").addEventListener("click", copyEmail);

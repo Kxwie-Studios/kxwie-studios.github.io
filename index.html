@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lukas Seidl</title>
-  <meta name="description" content="Lukas Seidl — systems and reverse engineering developer in Salzburg, Austria. Author of KxwieGuard, kiwi-vm, kiwi-shield, and maintainer of Kiwi Tweaks.">
+  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Author of KxwieGuard, kiwi-vm, kiwi-shield, pe-lens, evalspec, and maintainer of Kiwi Tweaks.">
   <meta name="theme-color" content="#08090a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lukas Seidl">
-  <meta property="og:description" content="Systems and reverse engineering developer in Salzburg, Austria. Building Java and Rust obfuscators, Windows anti-tamper tools, and applied AI.">
+  <meta property="og:description" content="Systems, reverse engineering, and applied AI developer in Salzburg, Austria. Java &amp; Rust obfuscators, PE32+ binary analysis, and LLM evaluation tooling.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <header class="header">
@@ -28,7 +28,7 @@
         <a href="#projects">Projects</a>
         <a href="#repositories">Open Source</a>
         <a href="#focus">Focus</a>
-        <a href="#credentials">Credentials</a>
+        <a href="#certificates">Certificates</a>
       </nav>
 
       <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -41,12 +41,18 @@
         </svg>
       </button>
     </div>
+    <nav class="mobile-nav container" aria-label="Mobile sections">
+      <a href="#projects">Projects</a>
+      <a href="#repositories">Open Source</a>
+      <a href="#focus">Focus</a>
+      <a href="#certificates">Certificates</a>
+    </nav>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="container">
-        <p class="hero-meta">Salzburg, Austria &middot; Owner of Kiwi Tweaks</p>
+        <p class="hero-meta">Salzburg, Austria &middot; Owner of Kiwi Tweaks &middot; Rust · Java · Python</p>
         <h1 class="hero-title">Lukas Seidl</h1>
         <p class="hero-lead" id="hero-bio"></p>
 
@@ -118,19 +124,19 @@
       <div class="container">
         <div class="section-head">
           <h2>Focus</h2>
-          <span class="section-note">Core areas &amp; tooling</span>
+          <span class="section-note">Core engineering domains &amp; stack</span>
         </div>
         <div class="focus-grid" id="focus-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="credentials">
+    <section class="section" id="certificates">
       <div class="container">
         <div class="section-head">
-          <h2>Credentials</h2>
-          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter credentials by track"></div>
+          <h2>Certificates</h2>
+          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter certificates by track"></div>
         </div>
-        <div class="list-card" id="cert-list"></div>
+        <div class="cert-grid" id="cert-grid"></div>
       </div>
     </section>
 
@@ -155,8 +161,8 @@
     </div>
   </footer>
 
-  <div class="backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="backdrop" id="drawer-backdrop" data-open="false" aria-hidden="true"></div>
+  <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-open="false" aria-hidden="true">
     <div class="sheet-head">
       <span class="sheet-kicker" id="drawer-kicker"></span>
       <button class="sheet-close" type="button" id="drawer-close" aria-label="Close">
@@ -168,6 +174,6 @@
     <div class="sheet-body" id="drawer-body"></div>
   </aside>
 
-  <script type="module" src="./src/app.js?v=2"></script>
+  <script type="module" src="./src/app.js?v=3"></script>
 </body>
 </html>
