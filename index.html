@@ -3,178 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lukas Seidl — Systems, Reverse Engineering &amp; AI</title>
-  <meta name="description" content="Personal portfolio of Lukas Seidl in Salzburg, Austria. Owner and maintainer of Kiwi Tweaks and Kxwie Studios.">
-  <meta name="theme-color" content="#0e0f11">
+  <title>Lukas Seidl</title>
+  <meta name="description" content="Lukas Seidl — systems and reverse engineering developer in Salzburg, Austria. Author of KxwieGuard, kiwi-vm, kiwi-shield, and maintainer of Kiwi Tweaks.">
+  <meta name="theme-color" content="#08090a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lukas Seidl — Systems, Reverse Engineering &amp; AI">
-  <meta property="og:description" content="Systems developer and reverse engineer in Salzburg, Austria. Author of KxwieGuard, Kiwi VM, Kiwi Shield, and maintainer of Kiwi Tweaks.">
+  <meta property="og:title" content="Lukas Seidl">
+  <meta property="og:description" content="Systems and reverse engineering developer in Salzburg, Austria. Building Java and Rust obfuscators, Windows anti-tamper tools, and applied AI.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.svg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kxwie-studios.github.io/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230e0f11'/%3E%3Crect x='1' y='1' width='30' height='30' rx='3' fill='none' stroke='%23d96b43' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23f0eee9'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090a'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23f3f4f6'%3ELS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="wordmark" href="#top">
-        <span class="wordmark-mark">LS</span>
-        <span class="wordmark-name">Lukas Seidl</span>
-      </a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Lukas Seidl</a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#repositories">Repos</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
+        <a href="#projects">Projects</a>
+        <a href="#repositories">Open Source</a>
+        <a href="#focus">Focus</a>
+        <a href="#credentials">Credentials</a>
       </nav>
 
-      <div class="topbar-meta">
-        <span class="clock" id="salzburg-clock" title="Local time in Salzburg, Austria">SBG --:--</span>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span id="theme-label">Dark</span>
-        </button>
-      </div>
+      <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-main">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            Salzburg, Austria &middot; Reverse Engineering, Systems &amp; AI
-          </p>
-          <h1 class="hero-title">
-            Lukas Seidl
-            <span class="hero-subtitle">Building low-level tooling, JVM protection &amp; applied <em class="serif-italic">AI systems</em>.</span>
-          </h1>
-          <p class="hero-copy" id="hero-bio"></p>
+      <div class="container">
+        <p class="hero-meta">Salzburg, Austria &middot; Owner of Kiwi Tweaks</p>
+        <h1 class="hero-title">Lukas Seidl</h1>
+        <p class="hero-lead" id="hero-bio"></p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Selected work</a>
-            <button class="btn btn-secondary" type="button" id="hero-copy-email">
-              <span class="mono" id="hero-email-text">lukas.seidl1304@icloud.com</span>
-              <span class="copy-hint" id="hero-copy-hint">Copy</span>
-            </button>
-            <a class="btn btn-ghost" id="hero-github-link" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">
-              GitHub ↗
-            </a>
-          </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            GitHub
+          </a>
+          <button class="btn btn-secondary" type="button" id="copy-email-btn">
+            <svg class="icon-mail" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.75" stroke="currentColor" stroke-width="1.3"/>
+              <path d="m2.5 4.25 5.5 4.25 5.5-4.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.25 8.5 6.5 11.75 12.75 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="copy-email-label">lukas.seidl1304@icloud.com</span>
+          </button>
+          <a class="hero-link" href="#projects">Projects ↓</a>
         </div>
-
-        <aside class="dossier" aria-label="Profile overview">
-          <div class="dossier-head">
-            <span class="mono">DOSSIER // AT-5020</span>
-            <span class="mono muted" id="github-sync-badge">LIVE</span>
-          </div>
-          <dl class="dossier-list" id="dossier-list"></dl>
-          <div class="dossier-foot">
-            <span class="mono muted">LATEST RELEASE</span>
-            <button class="dossier-release-btn" type="button" id="open-featured-release">
-              KxwieGuard v2.0.0 →
-            </button>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">
-            <span class="mono index">01</span>
-            <h2>Selected Work</h2>
-          </div>
-          <p class="section-desc">Flagship engineering projects and maintained tooling. Select any project for architecture notes.</p>
+          <h2>Projects</h2>
+          <span class="section-note">Select a project for technical notes</span>
         </div>
-
-        <div class="work-grid" id="work-grid"></div>
+        <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
 
     <section class="section" id="repositories">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">
-            <span class="mono index">02</span>
-            <h2>Connected Repositories</h2>
-          </div>
-          <div class="repo-sync-meta">
-            <span class="mono muted" id="repo-status">Loading from github.com/Kxwie-Studios…</span>
-            <button class="icon-btn mono" type="button" id="refresh-repos" title="Refresh GitHub repositories">Refresh</button>
+          <h2>Open Source</h2>
+          <div class="sync-group">
+            <span class="sync-status" id="repo-status">
+              <span class="sync-dot" aria-hidden="true"></span>
+              <span id="repo-status-text">Syncing…</span>
+            </span>
+            <button class="refresh-btn" type="button" id="refresh-repos" aria-label="Refresh GitHub repositories" title="Refresh from GitHub">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.5 8a5.5 5.5 0 1 1-1.36-3.62M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="repo-controls">
-          <label class="search-box">
-            <span class="mono muted">/</span>
-            <input type="search" id="repo-search" placeholder="Filter repos by name, topic, or stack" autocomplete="off">
+        <div class="repo-toolbar">
+          <label class="search-field">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
+              <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="repo-search" placeholder="Search repositories…" autocomplete="off">
           </label>
-          <div class="filter-pills" id="repo-lang-filters" role="group" aria-label="Filter repositories by language"></div>
-          <select class="sort-select mono" id="repo-sort" aria-label="Sort repositories">
-            <option value="updated">Updated</option>
-            <option value="stars">Stars</option>
-            <option value="name">Name</option>
-          </select>
+          <div class="filter-group" id="repo-lang-filters" role="group" aria-label="Filter repositories by language"></div>
         </div>
 
-        <div class="repo-table" id="repo-list" aria-live="polite"></div>
+        <div class="list-card" id="repo-list" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section" id="capabilities">
+    <section class="section" id="focus">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">
-            <span class="mono index">03</span>
-            <h2>Capabilities</h2>
-          </div>
-          <p class="section-desc">Core engineering domains, languages, and tooling used in day-to-day work.</p>
+          <h2>Focus</h2>
+          <span class="section-note">Core areas &amp; tooling</span>
         </div>
-
-        <div class="cap-grid" id="capabilities-grid"></div>
+        <div class="focus-grid" id="focus-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="certificates">
+    <section class="section" id="credentials">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">
-            <span class="mono index">04</span>
-            <h2>Certificates &amp; Learning Track</h2>
-          </div>
-          <div class="filter-pills" id="cert-filters" role="group" aria-label="Filter certificates by track"></div>
+          <h2>Credentials</h2>
+          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter credentials by track"></div>
         </div>
-
-        <div class="cert-ledger" id="cert-list"></div>
+        <div class="list-card" id="cert-list"></div>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="container contact-inner">
-        <div class="contact-main">
-          <span class="mono index">05 // CONTACT</span>
-          <h2 class="contact-title">
-            Open to technical work in <em class="serif-italic">systems</em>, reverse engineering, and AI tooling.
-          </h2>
-          <p class="contact-note">Based in Salzburg, Austria. Reach out directly by email or follow ongoing releases on GitHub.</p>
+    <section class="section contact" id="contact">
+      <div class="container contact-row">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="contact-copy">Open to reverse engineering, security tooling, and applied AI work.</p>
         </div>
-
         <div class="contact-actions">
-          <a class="contact-email" href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
-          <div class="contact-links">
-            <button class="btn btn-secondary" type="button" id="footer-copy-email">Copy email</button>
-            <a class="btn btn-ghost" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios ↗</a>
-          </div>
+          <a class="btn btn-secondary" href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
+          <a class="btn btn-ghost" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios ↗</a>
         </div>
       </div>
     </section>
@@ -182,18 +150,22 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="mono muted">© <span id="year"></span> Lukas Seidl · Salzburg, AT</span>
-      <span class="mono muted footer-hints">Keys: <kbd>/</kbd> search repos · <kbd>T</kbd> theme · <kbd>Esc</kbd> close drawer</span>
+      <span>© <span id="year"></span> Lukas Seidl</span>
+      <span>Salzburg, Austria</span>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="drawer-head">
-      <span class="mono muted" id="drawer-kicker"></span>
-      <button class="icon-btn mono" type="button" id="drawer-close" aria-label="Close details">ESC ×</button>
+  <div class="backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="sheet-head">
+      <span class="sheet-kicker" id="drawer-kicker"></span>
+      <button class="sheet-close" type="button" id="drawer-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
-    <div class="drawer-body" id="drawer-body"></div>
+    <div class="sheet-body" id="drawer-body"></div>
   </aside>
 
   <script type="module" src="./src/app.js"></script>

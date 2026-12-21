@@ -1,6 +1,6 @@
 import { fallbackRepositories, profile } from "./data.js";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v3`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v4`;
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
@@ -51,8 +51,7 @@ async function runFetch() {
     const payload = {
       user: {
         login: user.login || profile.githubUsername,
-        publicRepos: repos.length,
-        followers: typeof user.followers === "number" ? user.followers : 0
+        publicRepos: repos.length
       },
       repos: repos.length > 0 ? repos : fallbackRepositories,
       fetchedAt: Date.now()
@@ -64,8 +63,7 @@ async function runFetch() {
     return {
       user: {
         login: profile.githubUsername,
-        publicRepos: fallbackRepositories.length,
-        followers: 0
+        publicRepos: fallbackRepositories.length
       },
       repos: fallbackRepositories,
       fetchedAt: Date.now(),
@@ -80,10 +78,9 @@ function normalizeRepo(repo) {
     name: repo.name,
     full_name: repo.full_name,
     html_url: repo.html_url,
-    description: repo.description || fallback?.description || "Repository maintained under Kxwie-Studios.",
+    description: repo.description || fallback?.description || "",
     language: repo.language || fallback?.language || "Other",
     stargazers_count: repo.stargazers_count ?? 0,
-    forks_count: repo.forks_count ?? 0,
     pushed_at: repo.pushed_at || repo.updated_at || null,
     topics: Array.isArray(repo.topics) ? repo.topics : []
   };

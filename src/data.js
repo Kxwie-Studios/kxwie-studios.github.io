@@ -1,217 +1,180 @@
 export const profile = {
   name: "Lukas Seidl",
   location: "Salzburg, Austria",
-  coordinates: "47.81° N, 13.06° E",
-  timezone: "Europe/Vienna",
   email: "lukas.seidl1304@icloud.com",
   githubUsername: "Kxwie-Studios",
   githubUrl: "https://github.com/Kxwie-Studios",
-  organizations: ["Kiwi Tweaks", "Kxwie Studios"],
-  bio: "Systems developer and reverse engineer based in Salzburg. Owner and maintainer of Kiwi Tweaks and Kxwie Studios, focused on JVM bytecode tooling, low-level Windows optimization, and applied AI engineering."
+  bio: "Systems and reverse engineering developer in Salzburg. Building Java and Rust obfuscators, Windows anti-tamper tooling, Kiwi Tweaks, and applied AI workflows."
 };
 
 export const featuredProjects = [
   {
     id: "kxwieguard",
     title: "KxwieGuard",
-    category: "JVM Bytecode Obfuscator",
+    category: "Java Obfuscator",
     version: "v2.0.0",
-    role: "Author & Maintainer",
-    repoName: "kxwieguard",
+    role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/kxwieguard",
-    summary: "Configurable 20-pass Java 21+ bytecode obfuscator built on ASM 9 with built-in bytecode verification and ProGuard mapping output.",
-    highlights: [
-      "AES-256-CBC, XOR, and polymorphic caller-bound string encryption plus raw-bit long/float/double obfuscation",
-      "Salt-seeded number-theoretic opaque predicates, control-flow flattening, block shuffling, and invokedynamic reference hiding",
-      "Self-verifying --verify ASM CheckClassAdapter pass and 21-test execution suite verified on JDK 21 and JDK 25"
-    ],
-    stack: ["Java 21+", "ASM 9", "JUnit 5", "Maven"],
-    architecture: [
-      "Hierarchy-aware class, field, and method remapping preserving LambdaMetafactory SAM names, Java records, and Fabric/Manifest entrypoints.",
-      "Lossless 16-bit big-endian char[] AES-256-CBC initializer so arbitrary XOR-generated UTF-16 surrogates round-trip intact.",
-      "Deterministic --seed builds, chunked SaltDispatcher initialization for large JARs, and ProGuard-compatible mapping export."
+    releaseUrl: "https://github.com/Kxwie-Studios/kxwieguard/releases/latest",
+    summary: "20-pass Java 21+ bytecode obfuscator built on ASM 9 with string encryption, control-flow obfuscation, and built-in verification.",
+    stack: ["Java 21+", "ASM 9", "JUnit 5"],
+    details: [
+      "Renames classes, fields, and methods across inheritance hierarchies while preserving LambdaMetafactory SAM names, Java records, and manifest/Fabric entrypoints.",
+      "Encrypts strings with AES-256-CBC, XOR, and caller-bound polymorphic initializers alongside raw-bit long/float/double constant obfuscation.",
+      "Applies control-flow flattening, basic-block shuffling, salt-seeded opaque predicates, and invokedynamic reference hiding.",
+      "Verifies every exported class with ASM CheckClassAdapter (--verify), supports deterministic --seed builds, and emits ProGuard-compatible mappings."
     ]
   },
   {
     id: "kiwi-vm",
-    title: "Kiwi VM",
-    category: "Polymorphic Bytecode VM",
+    title: "kiwi-vm",
+    category: "Rust Bytecode VM & Obfuscator",
     version: "v1.1.0",
-    role: "Author & Maintainer",
-    repoName: "kiwi-vm",
+    role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/kiwi-vm",
-    summary: "Indirect-threaded polymorphic bytecode virtual machine in Rust with private build-secret codegen, polymorphic MBA primitives, and silent cryptographic poison diffusion.",
-    highlights: [
-      "KIWI_VM_BUILD_SECRET codegen mutates keystream mixers, 3-share constant splits, 256-entry opcodes, masked register operands, and dispatch order per build",
-      "Polymorphic modular-inverse MBA identities and Z/2^64Z number-theoretic zero invariants paired with exact executed op-count integrity",
-      "Cross-platform Rust crate with independently shuffled dual precompiled policies, BLAKE3 trace proofs, and reproducible seeded builds"
-    ],
-    stack: ["Rust", "BLAKE3", "MBA", "Bytecode VM"],
-    architecture: [
-      "build.rs derives all keystream multipliers, shift triples, S-boxes, register permutations, and 3-share constant formulas via BLAKE3 from a private build secret.",
-      "Violated assertions never branch to an exit; instead they mix random per-build poison tags into the trace so downstream derived keys diverge silently.",
-      "Policy A and Policy B check invariants in shuffled orders with exact compiler-embedded step counts and x86_64 handler prologue checks."
+    releaseUrl: "https://github.com/Kxwie-Studios/kiwi-vm/releases/latest",
+    summary: "Polymorphic Rust bytecode VM where build-secret codegen mutates the ISA and tampering silently corrupts derived keys.",
+    stack: ["Rust", "BLAKE3", "MBA"],
+    details: [
+      "KIWI_VM_BUILD_SECRET drives BLAKE3 build-time codegen for keystream topologies, odd multipliers, 256-byte S-boxes, opcode/register permutations, and 3-share constants.",
+      "Replaces linear arithmetic with polymorphic Mixed Boolean-Arithmetic (MBA), dual modular-inverse affine pairs, and exact power-of-two zero invariants mod 2^64.",
+      "Failed checks never branch to a patchable exit; they fold build-unique poison into the BLAKE3 trace so downstream keys diverge silently.",
+      "Executes shuffled dual policies with exact step-count integrity and x86_64 handler prologue verification."
     ]
   },
   {
     id: "kiwi-shield",
-    title: "Kiwi Shield",
-    category: "Windows Runtime Anti-Tamper",
+    title: "kiwi-shield",
+    category: "Rust Obfuscator & Windows Anti-Tamper",
     version: "v1.1.0",
-    role: "Author & Maintainer",
-    repoName: "kiwi-shield",
+    role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/kiwi-shield",
-    summary: "Native Windows runtime defense crate combining polymorphic PEB API resolution, normalized PE integrity, compile-time CFG flattening, TPM DPoP, and VM-bound envelopes.",
-    highlights: [
-      "Zero-IAT x64 PEB resolver with build-generated non-FNV hash primes/variants plus 25+ tiered anti-debug, anti-RE, and ETW monitor probes",
-      "Relocation- and IAT-normalized .text/.rdata BLAKE3 hashing, ntdll syscall stub checks, and secret-derived PE section/trailer/vault markers",
-      "Bundled #[kiwi_obf] flattener (shuffled arms, 3 state encodings, 6 predicate families), 3-share obf_str!, TPM 2.0 DPoP, and kiwi-vm v1.1.0 binding"
-    ],
-    stack: ["Rust", "Win32 / PE32+", "Ed25519", "TPM 2.0"],
-    architecture: [
-      "KIWI_SHIELD_BUILD_SECRET drives BLAKE3 codegen for API hash functions, string ciphers, CFF salts, and custom PE section/magic markers with zero static signatures.",
-      "Decrypts X25519 + ChaCha20-Poly1305 envelopes in-place inside VirtualLock'd page-aligned memory bound to kiwi-vm ExecutionProof diffusion.",
-      "Background watchdog thread hides from user-mode debuggers, chains monotonic heartbeats, and shuts down immediately on drop."
+    releaseUrl: "https://github.com/Kxwie-Studios/kiwi-shield/releases/latest",
+    summary: "Windows runtime anti-tamper and compile-time Rust obfuscation crate with PE integrity, anti-debug, and TPM attestation.",
+    stack: ["Rust", "Win32 / PE32+", "TPM 2.0"],
+    details: [
+      "Bundles #[kiwi_obf] 12-state CFG flattening (shuffled arms, 3 state encodings, 6 opaque predicate families) and per-callsite 3-share obf_str! / obf_bytes! macros.",
+      "Resolves Win32/NT APIs directly from the x64 PEB using build-generated polymorphic hashes, eliminating static security-API IAT imports.",
+      "Verifies relocation- and IAT-normalized .text/.rdata BLAKE3 digests against disk, compares ntdll syscall stubs, and runs 25+ anti-debug, anti-RE, and ETW probes.",
+      "Decrypts X25519 + ChaCha20-Poly1305 envelopes into VirtualLock'd memory bound to kiwi-vm proofs alongside CNG TPM 2.0 P-256 DPoP signing."
     ]
   },
   {
     id: "kiwi-tweaks",
     title: "Kiwi Tweaks",
-    category: "Windows Systems & Tuning",
+    category: "Windows Optimization",
     version: "Active",
     role: "Owner & Maintainer",
-    repoName: null,
     repoUrl: "https://github.com/Kxwie-Studios",
-    summary: "System-level Windows performance tuning, latency reduction, and configuration tooling maintained under Kiwi Tweaks.",
-    highlights: [
-      "Reversible system, power-plan, service, and scheduler optimizations tailored for low-latency workloads",
-      "Diagnostic and configuration workflow built around transparency rather than opaque black-box scripts",
-      "Continuously maintained with community feedback and reproducible test baselines"
-    ],
-    stack: ["Windows Internals", "PowerShell", "System Tooling", "Performance"],
-    architecture: [
-      "Focused on measurable input-latency and frame-pacing improvements without stripping core OS stability.",
-      "Modular configuration presets so users can audit, apply, and revert individual tweaks cleanly.",
-      "Active roadmap for automated benchmarking and expanded tooling releases."
+    releaseUrl: null,
+    summary: "Reversible Windows latency, scheduler, and power-plan optimization tooling built around auditability and clean baselines.",
+    stack: ["Windows Internals", "PowerShell", "System Tooling"],
+    details: [
+      "Targets measurable input-latency and frame-pacing improvements without breaking core OS stability or updates.",
+      "Structured as transparent, reversible configuration presets so every adjustment can be inspected and reverted cleanly.",
+      "Continuously maintained with diagnostic workflows and reproducible benchmark baselines."
     ]
   }
 ];
 
-export const capabilities = [
+export const focusAreas = [
   {
-    index: "01",
-    title: "Reverse Engineering",
+    title: "Reverse Engineering & Obfuscation",
     items: [
-      "JVM bytecode & ASM 9 internals",
-      "Static & control-flow analysis",
-      "Decompilation resistance & salting",
-      "Binary & runtime inspection",
-      "StackMapTable & verifier constraints"
+      "Java bytecode & ASM 9 transformations",
+      "Rust proc-macro CFG flattening & MBA",
+      "Polymorphic bytecode virtual machines",
+      "PE32+ relocations, IAT & syscall analysis",
+      "Static & dynamic decompilation resistance"
     ]
   },
   {
-    index: "02",
-    title: "Systems & Tooling",
+    title: "Systems & Windows Security",
     items: [
-      "Java 21+ / JVM runtime engineering",
-      "Windows internals & tuning",
-      "CLI architecture & packaging",
-      "Automated bytecode test harnesses",
-      "Build & CI pipelines (Maven, GitHub Actions)"
+      "Rust & Java 21+ tooling",
+      "Win32 internals, PEB walking & ETW",
+      "TPM 2.0 CNG, DPAPI & Ed25519 / X25519",
+      "Windows latency & scheduler tuning",
+      "Deterministic CI & release engineering"
     ]
   },
   {
-    index: "03",
-    title: "AI Engineering",
+    title: "Applied AI Engineering",
     items: [
-      "Applied LLM workflows & tooling",
-      "Agent orchestration & evaluation",
+      "LLM tooling & agent orchestration",
+      "Evaluation & verification pipelines",
       "Context & prompt engineering",
-      "Python scripting & automation",
-      "Local inference & model pipelines"
-    ]
-  },
-  {
-    index: "04",
-    title: "Web & Engineering Craft",
-    items: [
-      "HTML5, CSS architecture & ES modules",
-      "API integration & static delivery",
-      "Atomic Git history & review standards",
-      "Technical documentation",
-      "Reproducible release engineering"
+      "Python automation & scripting",
+      "Local inference & model workflows"
     ]
   }
 ];
 
 export const certificates = [
   {
-    id: "cert-re-track",
+    id: "cert-re",
     track: "Reverse Engineering",
-    title: "Reverse Engineering & Binary Analysis",
-    issuer: "Credential slot — ready to attach issuer & verification URL",
+    title: "Binary Analysis & Reverse Engineering",
+    issuer: "",
     status: "in-progress",
-    statusLabel: "In Progress",
-    date: "Upcoming",
+    statusLabel: "In progress",
+    date: "In progress",
     credentialUrl: null,
-    notes: "Reserved for upcoming Reverse Engineering certification. Add issuer, date, credential ID, and verification link in src/data.js once completed."
+    notes: "Active certification track focused on x86_64 binary analysis, static/dynamic reverse engineering, and anti-tamper research."
   },
   {
-    id: "cert-ai-track",
+    id: "cert-ai",
     track: "AI Engineering",
-    title: "AI Engineering & Applied LLM Systems",
-    issuer: "Credential slot — ready to attach issuer & verification URL",
+    title: "Applied AI & LLM Systems Engineering",
+    issuer: "",
     status: "in-progress",
-    statusLabel: "In Progress",
-    date: "Upcoming",
+    statusLabel: "In progress",
+    date: "In progress",
     credentialUrl: null,
-    notes: "Reserved for upcoming AI Engineering certification covering model evaluation, agent pipelines, and production deployment."
+    notes: "Active certification track covering LLM evaluation pipelines, agent systems, context engineering, and production deployment."
   },
   {
-    id: "cert-sys-track",
-    track: "Systems & Security",
-    title: "JVM Security & Application Hardening",
-    issuer: "Credential slot — ready to attach issuer & verification URL",
+    id: "cert-sec",
+    track: "Systems Security",
+    title: "Windows Internals & Application Hardening",
+    issuer: "",
     status: "planned",
     statusLabel: "Planned",
-    date: "Upcoming",
+    date: "Planned",
     credentialUrl: null,
-    notes: "Reserved for security and systems engineering credentials alongside ongoing work on KxwieGuard and Kiwi Tweaks."
+    notes: "Planned certification track focused on Windows security internals, memory protection, and runtime hardening."
   }
 ];
 
 export const fallbackRepositories = [
   {
-    name: "kiwi-shield",
-    full_name: "Kxwie-Studios/kiwi-shield",
-    html_url: "https://github.com/Kxwie-Studios/kiwi-shield",
-    description: "Native Windows runtime anti-tamper, PE integrity, PEB hash API resolver, CFG flattening, TPM DPoP, and VM-bound envelope unwrapping in Rust.",
-    language: "Rust",
+    name: "kxwieguard",
+    full_name: "Kxwie-Studios/kxwieguard",
+    html_url: "https://github.com/Kxwie-Studios/kxwieguard",
+    description: "Java obfuscator for JDK 21+. 20-pass ASM 9 bytecode protection with string encryption, control-flow obfuscation, and built-in verification.",
+    language: "Java",
     stargazers_count: 0,
-    forks_count: 0,
-    pushed_at: "2026-12-20T19:35:00Z",
-    topics: ["rust", "windows", "anti-debug", "obfuscation", "reverse-engineering", "security"]
+    pushed_at: "2026-12-21T01:40:00Z",
+    topics: ["java", "obfuscator", "asm", "bytecode"]
   },
   {
     name: "kiwi-vm",
     full_name: "Kxwie-Studios/kiwi-vm",
     html_url: "https://github.com/Kxwie-Studios/kiwi-vm",
-    description: "Indirect-threaded polymorphic bytecode VM in Rust with build-time ISA mutation, non-linear MBA primitives, and silent cryptographic poison diffusion.",
+    description: "Rust bytecode VM & obfuscator. Build-secret polymorphic ISA, MBA primitives, and silent tamper poison diffusion.",
     language: "Rust",
     stargazers_count: 0,
-    forks_count: 0,
-    pushed_at: "2026-12-20T19:25:00Z",
-    topics: ["rust", "bytecode-vm", "obfuscation", "mba", "reverse-engineering", "security"]
+    pushed_at: "2026-12-21T01:41:00Z",
+    topics: ["rust", "vm", "obfuscation", "mba"]
   },
   {
-    name: "kxwieguard",
-    full_name: "Kxwie-Studios/kxwieguard",
-    html_url: "https://github.com/Kxwie-Studios/kxwieguard",
-    description: "Java 21+ bytecode obfuscator built on ASM 9 with 20 transformation passes, AES/XOR string encryption, opaque predicates, and built-in bytecode verification.",
-    language: "Java",
+    name: "kiwi-shield",
+    full_name: "Kxwie-Studios/kiwi-shield",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-shield",
+    description: "Rust obfuscator & Windows anti-tamper crate. Compile-time CFG flattening, string encryption, PE integrity, anti-debug, and TPM attestation.",
+    language: "Rust",
     stargazers_count: 0,
-    forks_count: 0,
-    pushed_at: "2026-12-20T15:57:29Z",
-    topics: ["java", "asm", "obfuscator", "bytecode"]
+    pushed_at: "2026-12-21T01:42:00Z",
+    topics: ["rust", "windows", "anti-tamper", "obfuscation"]
   }
 ];
