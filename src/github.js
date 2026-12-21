@@ -1,4 +1,4 @@
-import { fallbackRepositories, profile } from "./data.js";
+import { fallbackRepositories, profile } from "./data.js?v=2";
 
 const CACHE_KEY = `gh_repos_${profile.githubUsername}_v4`;
 const CACHE_TTL_MS = 10 * 60 * 1000;

@@ -1,5 +1,5 @@
-import { certificates, featuredProjects, focusAreas, profile } from "./data.js";
-import { fetchGitHubState } from "./github.js";
+import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=2";
+import { fetchGitHubState } from "./github.js?v=2";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
