@@ -8,9 +8,9 @@
   <rect width="1200" height="630" fill="#08090a"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect x="48" y="48" width="1104" height="534" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.1"/>
-  <text x="96" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#646a78">Salzburg, Austria · Rust · Java · Python</text>
+  <text x="96" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#646a78">Salzburg, Austria · Rust · Java · C · Python</text>
   <text x="96" y="254" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="82" font-weight="600" fill="#f3f4f6" letter-spacing="-2.5">Lukas Seidl</text>
   <text x="96" y="328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" fill="#9ba1ae">Java &amp; Rust obfuscation, visual PE32+ analysis, and applied AI.</text>
   <text x="96" y="514" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#9ba1ae">kxwie-studios.github.io</text>
-  <text x="1104" y="514" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#646a78">kiwi-guard · kiwi-vm · kiwi-shield · pe-lens · evalspec</text>
+  <text x="1104" y="514" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#646a78">kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · pe-lens · evalspec</text>
 </svg>

@@ -1,5 +1,5 @@
-import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=5";
-import { fetchGitHubState } from "./github.js?v=5";
+import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=6";
+import { fetchGitHubState } from "./github.js?v=6";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -71,7 +71,7 @@ function renderProjects() {
   const grid = document.getElementById("project-grid");
   grid.replaceChildren(...featuredProjects.map((project) => {
     const card = document.createElement("article");
-    card.className = "surface-card project-card";
+    card.className = `surface-card project-card${project.wide ? " project-card--wide" : ""}`;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${project.title} — ${project.category}`);

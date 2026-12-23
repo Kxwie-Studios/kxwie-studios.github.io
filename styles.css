@@ -371,6 +371,10 @@ button {
   cursor: pointer;
 }
 
+.project-card--wide {
+  grid-column: 1 / -1;
+}
+
 .project-top {
   display: flex;
   align-items: center;

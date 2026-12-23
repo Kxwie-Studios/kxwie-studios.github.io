@@ -4,7 +4,7 @@ export const profile = {
   email: "lukas.seidl1304@icloud.com",
   githubUsername: "Kxwie-Studios",
   githubUrl: "https://github.com/Kxwie-Studios",
-  bio: "Systems, reverse engineering, and applied AI developer in Salzburg. Building Java and Rust obfuscators, visual PE32+ binary analysis tools, LLM evaluation harnesses, and Kiwi Tweaks."
+  bio: "Systems, reverse engineering, and applied AI developer in Salzburg. Building Java/JNI and Rust obfuscators, visual PE32+ binary analysis tools, LLM evaluation harnesses, and Kiwi Tweaks."
 };
 
 export const featuredProjects = [
@@ -23,6 +23,23 @@ export const featuredProjects = [
       "Includes built-in FrameworkGuard protecting SpongePowered @Mixin / *.mixins.json, Fabric entrypoints, Forge/NeoForge @Mod & @SubscribeEvent, META-INF/services/* SPI providers, and MANIFEST.MF entry classes.",
       "Preserves LambdaMetafactory SAM names, Java records, NestHost package affinity, and ACC_ENUM constants by default.",
       "Self-verifies every emitted class via ASM CheckClassAdapter (--verify), supports fully deterministic --seed builds, and ships a prebuilt shaded JAR on Releases."
+    ]
+  },
+  {
+    id: "kiwi-native",
+    title: "Kiwi Native",
+    category: "Java-to-Native Compiler",
+    version: "v1.0.0",
+    role: "Author",
+    repoUrl: "https://github.com/Kxwie-Studios/kiwi-native",
+    releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/latest",
+    summary: "Java-to-Native (JNI) obfuscator and compiler for JDK 17+ transpiling JVM bytecode into stripped C shared libraries with LZMA2 payloads.",
+    stack: ["Java 17+", "C11 / JNI", "ASM 9"],
+    details: [
+      "Transpiles JVM bytecode methods to C11 JNI implementations with JVM-exact wraparound arithmetic, INT_MIN / -1 guards, NaN/saturation float conversions, boolean[]/byte[] dispatch, and ordered try-catch-finally handling.",
+      "Auto-detects zig cc (6-target cross-compile), MSVC cl.exe, clang, or gcc, packages stripped .dll/.so/.dylib libraries into an LZMA2 payload, and strips bytecode bodies from protected methods.",
+      "Encrypts UTF-16 string literals via per-string rolling XOR with stack scrubbing, adds opaque C flow guards, verifies SHA-256 native library digests before System.load, and blocks JVM debug agents.",
+      "Binds RegisterNatives directly to the initializing jclass for custom URLClassLoader compatibility, protects Mixin classes automatically, and passes HotSpot -Xcheck:jni verification."
     ]
   },
   {
@@ -99,6 +116,7 @@ export const featuredProjects = [
     category: "Windows Optimization",
     version: "Active",
     role: "Owner & Maintainer",
+    wide: true,
     repoUrl: "https://github.com/Kxwie-Studios",
     releaseUrl: null,
     summary: "Windows latency and performance optimization tool built around auditability and clean baselines.",
@@ -116,7 +134,7 @@ export const focusAreas = [
     icon: "shield",
     title: "Reverse Engineering & Obfuscation",
     summary: "Hardening compiled code and dissecting binaries from bytecode and PE32+ structures up.",
-    skills: ["ASM 9", "PE32+", "Polymorphic VMs", "CFG Flattening", "MBA", "Imphash"]
+    skills: ["ASM 9", "JNI", "PE32+", "Polymorphic VMs", "CFG Flattening", "MBA"]
   },
   {
     icon: "cpu",
@@ -184,6 +202,16 @@ export const fallbackRepositories = [
     stargazers_count: 0,
     pushed_at: "2026-12-21T13:18:00Z",
     topics: ["java", "obfuscator", "asm", "bytecode", "minecraft"]
+  },
+  {
+    name: "kiwi-native",
+    full_name: "Kxwie-Studios/kiwi-native",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-native",
+    description: "Java-to-Native (JNI) obfuscator & compiler for JDK 17+. Transpiles JVM bytecode to C shared libraries with LZMA2 payloads, string encryption, and SHA-256 integrity.",
+    language: "Java",
+    stargazers_count: 0,
+    pushed_at: "2026-12-23T20:22:00Z",
+    topics: ["java", "jvm", "jni", "obfuscator", "compiler", "c", "asm"]
   },
   {
     name: "pe-lens",
