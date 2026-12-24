@@ -13,17 +13,17 @@ export const featuredProjects = [
     title: "Kiwi Guard",
     category: "Java Obfuscator",
     domain: "Java / JNI",
-    version: "v2.2.0",
+    version: "v2.3.0",
     role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/kiwi-guard",
     releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/latest",
-    quickCommand: "java -jar kiwi-guard-2.2.0.jar --in=app.jar --out=app-obf.jar --preset=strong --verify",
-    summary: "21-pass Java 17+ bytecode obfuscator on ASM 9 with polymorphic MBA, AES/XOR strings, Mixin/Fabric/Forge protection, and direct CLI presets.",
-    stack: ["Java 17+", "ASM 9", "MBA"],
+    quickCommand: "java -jar kiwi-guard-2.3.0.jar --in=app.jar --out=app-obf.jar --preset=strong --verify",
+    summary: "22-pass Java 17+ bytecode obfuscator on ASM 9 with ConstantDynamic strings, bijective switches, nested/affine MBA, Mixin/Fabric/Quilt/NeoForge protection, and CLI presets.",
+    stack: ["Java 17+", "ASM 9", "Condy / MBA"],
     details: [
-      "Runs on JDK 17, 21, and 25 while protecting bytecode up to JDK 25 with direct --in/--out CLI presets (standard, strong, mod) and --init workspace scaffolding.",
-      "Rewrites int/long arithmetic into multi-variant polymorphic Mixed Boolean-Arithmetic (MBA) alongside AES-256/XOR strings, 6-family opaque predicates, flattening, shuffling, and invokedynamic hiding.",
-      "Includes FrameworkGuard safeguarding SpongePowered @Mixin / *.mixins.json, Fabric entrypoints, Forge/NeoForge @Mod & @SubscribeEvent, META-INF/services/* SPI providers, and MANIFEST.MF entrypoints.",
+      "Runs on JDK 17, 21, and 25 with Java 17+ sealed/NestMembers/module-info/Multi-Release compliance, serialization & record preservation, direct --in/--out CLI presets, and --init scaffolding.",
+      "Adds Java 11+ ConstantDynamic string loading, salt-masked AES-256 key/IV reconstruction, bijective switch obfuscation, nested/affine MBA with IINC expansion, diverging live-local opaque predicates, and auto-internal invokedynamic hiding.",
+      "Includes FrameworkGuard safeguarding SpongePowered @Mixin (plus inner classes), Fabric, Quilt, Forge/NeoForge mods.toml & MixinConfigs, Java agents (premain/agentmain), and SPI provider() entrypoints.",
       "Verifies every exported class via ASM CheckClassAdapter (--verify), supports deterministic --seed builds, and ships a prebuilt shaded JAR on Releases."
     ]
   },
@@ -32,18 +32,18 @@ export const featuredProjects = [
     title: "Kiwi Native",
     category: "Java-to-Native Compiler",
     domain: "Java / JNI",
-    version: "v1.1.0",
+    version: "v1.2.0",
     role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/kiwi-native",
     releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/latest",
-    quickCommand: "java -jar kiwi-native-1.1.0.jar input.jar output.jar",
-    summary: "Java-to-Native (JNI) compiler for JDK 17+ transpiling bytecode, StringConcatFactory indy, and multidimensional arrays into stripped C11 shared libraries.",
+    quickCommand: "java -jar kiwi-native-1.2.0.jar input.jar output.jar",
+    summary: "Java-to-Native (JNI) compiler for JDK 17+ transpiling bytecode into C11 shared libraries with encrypted JNI metadata, C-level CFG flattening, and tamper-checked loaders.",
     stack: ["Java 17+", "C11 / JNI", "ASM 9"],
     details: [
-      "Transpiles JVM bytecode including Java 9–25 StringConcatFactory invokedynamic concatenations, MULTIANEWARRAY, boolean[]/byte[] arrays, ordered try-catch-finally, and JVM-exact arithmetic to C11 JNI.",
-      "Auto-detects zig cc (6-target cross-compile), MSVC cl.exe, clang, or gcc with -fvisibility=hidden symbol hiding and LZMA2-compressed native payloads.",
-      "Encrypts UTF-16 string literals and concat recipe fragments with per-string rolling XOR + volatile stack scrubbing, verifies SHA-256 digests before System.load, and blocks JVM debug agents.",
-      "Binds RegisterNatives directly to the initializing jclass for custom URLClassLoader compatibility and passes strict HotSpot -Xcheck:jni verification."
+      "Encrypts every JNI class/method/field literal in a SplitMix64 metadata pool decoded on stack with cached global handles — zero plaintext JNI symbols in the compiled .dll/.so/.dylib.",
+      "Flattens translated C basic blocks behind a shuffled state-machine switch dispatcher while preserving JVM-exact StringConcatFactory, MULTIANEWARRAY, ordered try-catch-finally, and boolean/arithmetic semantics.",
+      "Embeds loader layout, flags, and randomized payload path directly in ASM-patched bytecode with fail-closed SHA-256 verification, OS-level JNI_OnLoad debugger checks, reflection agent blocking, and POSIX unlink-after-load.",
+      "Auto-detects zig cc (6-target cross-compile with portable jni_md.h), MSVC cl.exe, clang, or gcc with -fvisibility=hidden and passes strict HotSpot -Xcheck:jni verification on JDK 17 and 21."
     ]
   },
   {
@@ -89,18 +89,18 @@ export const featuredProjects = [
     title: "pe-lens",
     category: "PE32+ Analyzer & Desktop GUI",
     domain: "Analysis & AI",
-    version: "v2.1.0",
+    version: "v2.2.0",
     role: "Author",
     repoUrl: "https://github.com/Kxwie-Studios/pe-lens",
     releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/latest",
     quickCommand: "pe-lens ui sample.exe",
-    summary: "Memory-safe Rust PE32+ workstation that launches a standalone desktop GUI on double-click with entropy curves, API graphs, signatures, and binary diffing.",
-    stack: ["Rust", "PE32+", "Desktop GUI"],
+    summary: "Memory-safe Rust PE32+ workstation with EntryPoint x86/x64 disassembly, crypto constant scanning, byte histogram/entropy curves, resources/manifest parsing, live hex paging, and YARA generation.",
+    stack: ["Rust", "PE32+", "x86_64 / GUI"],
     details: [
-      "Double-clicking pe-lens-windows-x86_64.exe launches a standalone desktop app window with multi-file drag-and-drop, sample tabs, one-click Export HTML / Export JSON, and graceful Quit.",
-      "Plots hoverable 160-point sliding-window entropy curves, proportional PE memory maps, clickable DLL-to-Capability-to-API SVG graphs, inline section entropy bars, and formatted hex dumps.",
-      "Detects packer, protector, runtime, and compiler signatures (UPX, VMProtect, Themida, Kiwi Shield, .NET, Rust, Go, PyInstaller, MSVC, MinGW) alongside all 16 PE Data Directories and Rich headers.",
-      "Supports PE-to-PE binary diffing (sections, entropy deltas, added/removed imports), IOC category filters, and ships a standalone Windows x86_64 binary on Releases."
+      "Double-clicking pe-lens-windows-x86_64.exe launches a standalone desktop GUI with multi-file drag-and-drop, EntryPoint x86/x86_64 disassembly, live /api/hex full-file paging, Export HTML/JSON, and Quit.",
+      "Scans for AES/SHA-256/SHA-512/BLAKE3/ChaCha20/MD5/Blowfish/CRC32 constants, plots sliding-window entropy curves + 256-bin byte histograms (Chi-Square), and graphs 10-bucket DLL-to-API capabilities.",
+      "Verifies PE Optional Header CheckSums and Rich Header Rol32 checksums, parses DIR_RESOURCE (VS_VERSION_INFO, RT_MANIFEST, UAC level), LoadConfig/CET/REPRO, forwarded exports, Authenticode signers, and hidden pre-Authenticode overlays.",
+      "Generates copyable and downloadable YARA rules (--yara or GUI tab), supports PE-to-PE binary diffing, and ships a standalone Windows x86_64 binary on Releases."
     ]
   },
   {
@@ -210,11 +210,11 @@ export const certificates = [
 ];
 
 export const repoReleases = {
-  "kiwi-guard": "v2.2.0",
-  "kiwi-native": "v1.1.0",
+  "kiwi-guard": "v2.3.0",
+  "kiwi-native": "v1.2.0",
   "kiwi-vm": "v1.2.0",
   "kiwi-shield": "v1.2.0",
-  "pe-lens": "v2.1.0",
+  "pe-lens": "v2.2.0",
   "evalspec": "v1.0.0"
 };
 
@@ -223,30 +223,30 @@ export const fallbackRepositories = [
     name: "kiwi-guard",
     full_name: "Kxwie-Studios/kiwi-guard",
     html_url: "https://github.com/Kxwie-Studios/kiwi-guard",
-    description: "Java obfuscator for JDK 17+. 21-pass ASM 9 bytecode protection with polymorphic MBA arithmetic, string encryption, Mixin/Fabric/Forge protection, and CLI presets.",
+    description: "Java obfuscator for JDK 17+. 22-pass ASM 9 protection with ConstantDynamic strings, bijective switches, nested/affine MBA, Mixin/Fabric/Quilt/NeoForge protection, and CLI presets.",
     language: "Java",
     stargazers_count: 0,
-    pushed_at: "2026-12-24T01:58:00Z",
+    pushed_at: "2026-12-24T12:42:00Z",
     topics: ["java", "obfuscator", "asm", "bytecode", "minecraft"]
   },
   {
     name: "kiwi-native",
     full_name: "Kxwie-Studios/kiwi-native",
     html_url: "https://github.com/Kxwie-Studios/kiwi-native",
-    description: "Java-to-Native (JNI) obfuscator & compiler for JDK 17+. Transpiles JVM bytecode to C shared libraries with LZMA2 payloads, string encryption, and SHA-256 integrity.",
+    description: "Java-to-Native (JNI) obfuscator & compiler for JDK 17+. Encrypted JNI metadata pool, C-level CFG flattening, LZMA2 payloads, and OS/JVM anti-debug loaders.",
     language: "Java",
     stargazers_count: 0,
-    pushed_at: "2026-12-24T01:58:00Z",
+    pushed_at: "2026-12-24T12:42:00Z",
     topics: ["java", "jvm", "jni", "obfuscator", "compiler", "c", "asm"]
   },
   {
     name: "pe-lens",
     full_name: "Kxwie-Studios/pe-lens",
     html_url: "https://github.com/Kxwie-Studios/pe-lens",
-    description: "PE32+ binary analyzer & visual GUI workstation in Rust. Entropy curves, interactive DLL-to-API graphs, hex viewer, Rich headers, imphash, and diffing.",
+    description: "PE32+ reverse-engineering workstation in pure safe Rust. EntryPoint x86/x64 disasm, crypto scanner, byte histogram/entropy curves, resources/manifests, live hex browser, and YARA generation.",
     language: "Rust",
     stargazers_count: 0,
-    pushed_at: "2026-12-24T01:58:00Z",
+    pushed_at: "2026-12-24T12:42:00Z",
     topics: ["rust", "pe32", "reverse-engineering", "gui", "binary-analysis"]
   },
   {
