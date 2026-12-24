@@ -1,5 +1,5 @@
 {
-    "generated_at":  "2026-12-24T19:25:28Z",
+    "generated_at":  "2026-12-24T19:46:19Z",
     "login":  "Kxwie-Studios",
     "repos":  [
                   {
@@ -40,7 +40,7 @@
                       "description":  "Java-to-Native (JNI) compiler for JDK 17+. Atomic JNI handle pool, loop frame compaction, indy/condy bridges, C CFG flattening, and multi-TU native builds.",
                       "language":  "Java",
                       "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:24:46Z",
+                      "pushed_at":  "2026-12-24T19:41:29Z",
                       "topics":  [
                                      "asm",
                                      "c",
@@ -58,12 +58,12 @@
                                              "asset_name":  "kiwi-native-1.3.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.3.0/kiwi-native-1.3.0.jar",
                                              "asset_size":  499974,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
-                                 "status":  "queued",
-                                 "conclusion":  null,
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/51652411286"
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/51654856631"
                              }
                   },
                   {
@@ -120,7 +120,7 @@
                                              "asset_name":  "evalspec-2.0.0.pyz",
                                              "asset_url":  "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.0.0/evalspec-2.0.0.pyz",
                                              "asset_size":  113347,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -152,7 +152,7 @@
                                              "asset_name":  "kiwi-guard-2.4.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.4.0/kiwi-guard-2.4.0.jar",
                                              "asset_size":  1038992,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -167,7 +167,7 @@
                       "description":  "Rust obfuscator \u0026 Windows anti-tamper crate. Zero-unsafe AST CFG flattening, PE/IAT/PEB integrity, Segment Heap \u0026 syscall checks, and TPM 2.0 attestation.",
                       "language":  "Rust",
                       "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T18:53:39Z",
+                      "pushed_at":  "2026-12-24T19:40:11Z",
                       "topics":  [
                                      "anti-tamper",
                                      "obfuscation",
@@ -187,8 +187,8 @@
                                          },
                       "ci":  {
                                  "status":  "completed",
-                                 "conclusion":  "failure",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/51647757051"
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/51654660098"
                              }
                   },
                   {

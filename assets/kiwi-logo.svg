@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kiwiGrad" x1="15" y1="8" x2="85" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#kiwiGrad)"/>
+  <polygon points="50,27 70,38.5 70,61.5 50,73 30,61.5 30,38.5" fill="#065F46"/>
+</svg>

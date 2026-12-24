@@ -5,8 +5,8 @@ import {
   profile,
   rigorPractices,
   workbenchTabs
-} from "./data.js?v=9";
-import { fetchGitHubState } from "./github.js?v=9";
+} from "./data.js?v=10";
+import { fetchGitHubState } from "./github.js?v=10";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -26,10 +26,12 @@ const FOCUS_ICONS = {
   nodes: '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="3.5" cy="8" r="1.75" stroke="currentColor" stroke-width="1.3"/><circle cx="12.5" cy="3.75" r="1.75" stroke="currentColor" stroke-width="1.3"/><circle cx="12.5" cy="12.25" r="1.75" stroke="currentColor" stroke-width="1.3"/><path d="M5.1 7.2 10.9 4.5M5.1 8.8l5.8 2.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
 };
 
+const CODE_TOKEN_RE = /("(?:[^"\\]|\\.)*"|\/\*[\s\S]*?\*\/|;[^\n]*$|\b0x[0-9a-fA-F]+U?\b|\b(?:import|rule|meta|strings|condition|and|of|sub|call|add|jmp|mov|for|switch|case|break|jclass|LDC|INVOKEDYNAMIC|TABLESWITCH|ILOAD|BIPUSH|IXOR|IAND|ICONST_1|ISHL|IADD|BB_[0-9]+|CALL|JMP|JNE|RET|FALL)\b)/gm;
+
 const state = {
   repos: [],
   projectDomain: "All",
-  workbenchTab: "pe-lens",
+  workbenchTab: "kiwitweaks",
   peSubView: "disasm",
   tamperActive: false,
   evalTraceOpen: true,
@@ -74,7 +76,7 @@ function applyTheme(theme, persist) {
   }
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute("content", theme === "light" ? "#fcfcfd" : "#08090a");
+    themeMeta.setAttribute("content", theme === "light" ? "#fbfcfd" : "#090b0f");
   }
 }
 
@@ -107,6 +109,44 @@ function getRepoMeta(repoName) {
   if (!repoName) return null;
   const key = repoName.toLowerCase();
   return state.repos.find((r) => r.name.toLowerCase() === key) || null;
+}
+
+function renderHighlightedCode(lines) {
+  const pre = document.createElement("pre");
+  pre.className = "wb-code";
+  const code = document.createElement("code");
+
+  lines.forEach((line, idx) => {
+    if (idx > 0) code.append(document.createTextNode("\n"));
+    let last = 0;
+    CODE_TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = CODE_TOKEN_RE.exec(line)) !== null) {
+      if (m.index > last) {
+        code.append(document.createTextNode(line.slice(last, m.index)));
+      }
+      const tok = m[0];
+      const span = document.createElement("span");
+      if (tok.startsWith(";") || tok.startsWith("/*")) {
+        span.className = "syn-comment";
+      } else if (tok.startsWith('"')) {
+        span.className = "syn-str";
+      } else if (tok.startsWith("0x")) {
+        span.className = m.index === 0 ? "syn-addr" : "syn-num";
+      } else {
+        span.className = "syn-kw";
+      }
+      span.textContent = tok;
+      code.append(span);
+      last = m.index + tok.length;
+    }
+    if (last < line.length) {
+      code.append(document.createTextNode(line.slice(last)));
+    }
+  });
+
+  pre.append(code);
+  return pre;
 }
 
 function renderStatic() {
@@ -142,18 +182,144 @@ function renderProjectFilters() {
   }));
 }
 
+function buildFlagshipCard(project, repoMeta) {
+  const liveVer = repoMeta?.latest_release?.tag || project.version;
+  const asset = repoMeta?.latest_release?.asset_url ? repoMeta.latest_release : null;
+
+  const card = document.createElement("article");
+  card.className = "surface-card flagship-card";
+
+  const copy = document.createElement("div");
+  copy.className = "flagship-copy";
+
+  const brandRow = document.createElement("div");
+  brandRow.className = "flagship-brand-row";
+
+  const kicker = document.createElement("span");
+  kicker.className = "flagship-kicker";
+  if (project.logoSrc) {
+    const logo = document.createElement("img");
+    logo.src = project.logoSrc;
+    logo.alt = "";
+    logo.width = 18;
+    logo.height = 18;
+    kicker.append(logo);
+  }
+  kicker.append(document.createTextNode(project.category));
+
+  const version = document.createElement("span");
+  version.className = "project-version active";
+  version.textContent = liveVer;
+  brandRow.append(kicker, version);
+
+  const h3 = document.createElement("h3");
+  h3.className = "flagship-title";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "card-trigger";
+  trigger.textContent = project.title;
+  trigger.setAttribute("aria-label", `${project.title} — open architecture notes`);
+  trigger.addEventListener("click", () => openProjectDrawer(project));
+  h3.append(trigger);
+
+  const summary = document.createElement("p");
+  summary.className = "flagship-summary";
+  summary.textContent = project.summary;
+
+  const specs = document.createElement("div");
+  specs.className = "flagship-specs";
+  for (const s of project.specs || []) {
+    const cell = document.createElement("div");
+    cell.className = "flagship-spec";
+    const v = document.createElement("span");
+    v.className = "flagship-spec-v";
+    v.textContent = s.v;
+    const k = document.createElement("span");
+    k.className = "flagship-spec-k";
+    k.textContent = s.k;
+    cell.append(v, k);
+    specs.append(cell);
+  }
+
+  const tags = document.createElement("div");
+  tags.className = "tag-row";
+  for (const tech of project.stack) {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = tech;
+    tags.append(span);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "flagship-actions";
+
+  const siteBtn = document.createElement("a");
+  siteBtn.className = "btn btn-emerald";
+  siteBtn.href = project.websiteUrl;
+  siteBtn.target = "_blank";
+  siteBtn.rel = "noopener noreferrer";
+  siteBtn.textContent = "Visit kiwitweaks.net ↗";
+  actions.append(siteBtn);
+
+  const dlBtn = document.createElement("a");
+  dlBtn.className = "btn btn-secondary";
+  dlBtn.href = asset ? asset.asset_url : project.releaseUrl;
+  dlBtn.target = "_blank";
+  dlBtn.rel = "noopener noreferrer";
+  dlBtn.textContent = asset ? `Installer ${liveVer} ↗` : `Releases ${liveVer} ↗`;
+  actions.append(dlBtn);
+
+  const inspect = document.createElement("span");
+  inspect.className = "card-inspect";
+  inspect.setAttribute("aria-hidden", "true");
+  inspect.textContent = "Architecture →";
+  actions.append(inspect);
+
+  copy.append(brandRow, h3, summary, specs, tags, actions);
+
+  const media = document.createElement("div");
+  media.className = "flagship-media";
+
+  const frame = document.createElement("div");
+  frame.className = "flagship-frame";
+  const img = document.createElement("img");
+  img.src = project.previewSrc;
+  img.alt = "KiwiTweaks desktop interface preview";
+  img.loading = "lazy";
+  img.decoding = "async";
+  frame.append(img);
+
+  const cap = document.createElement("div");
+  cap.className = "flagship-caption";
+  const capLeft = document.createElement("span");
+  capLeft.textContent = project.previewCaption || "Windows 10 & 11 (x64)";
+  const capRight = document.createElement("span");
+  capRight.textContent = "Vanguard & FACEIT safe";
+  cap.append(capLeft, capRight);
+
+  media.append(frame, cap);
+  card.append(copy, media);
+  attachSheen(card);
+  return card;
+}
+
 function renderProjects() {
   const grid = document.getElementById("project-grid");
   const filtered = state.projectDomain === "All"
     ? featuredProjects
     : featuredProjects.filter((p) => p.domain === state.projectDomain);
 
-  grid.replaceChildren(...filtered.map((project, idx) => {
-    const isWide = state.projectDomain === "All"
-      ? Boolean(project.wide)
-      : (filtered.length % 2 === 1 && idx === filtered.length - 1);
+  const nonFlagship = filtered.filter((p) => !p.flagship);
 
+  grid.replaceChildren(...filtered.map((project) => {
     const repoMeta = getRepoMeta(project.repoName);
+    if (project.flagship) {
+      return buildFlagshipCard(project, repoMeta);
+    }
+
+    const nonFlagshipIdx = nonFlagship.indexOf(project);
+    const isWide = nonFlagship.length % 2 === 1 && nonFlagshipIdx === nonFlagship.length - 1;
     const liveVer = repoMeta?.latest_release?.tag || project.version;
 
     const card = document.createElement("article");
@@ -178,7 +344,7 @@ function renderProjects() {
     }
 
     const version = document.createElement("span");
-    version.className = `project-version${project.websiteUrl ? " active" : ""}`;
+    version.className = "project-version";
     version.textContent = liveVer;
     topRight.append(version);
 
@@ -219,22 +385,12 @@ function renderProjects() {
     const links = document.createElement("div");
     links.className = "card-links";
 
-    if (project.websiteUrl) {
-      const site = document.createElement("a");
-      site.className = "card-source card-source--accent";
-      site.href = project.websiteUrl;
-      site.target = "_blank";
-      site.rel = "noopener noreferrer";
-      site.textContent = "kiwitweaks.net ↗";
-      links.append(site);
-    }
-
     const source = document.createElement("a");
     source.className = "card-source";
     source.href = project.repoUrl;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
-    source.textContent = project.websiteUrl ? "Releases ↗" : "GitHub ↗";
+    source.textContent = "GitHub ↗";
 
     const inspect = document.createElement("span");
     inspect.className = "card-inspect";
@@ -316,6 +472,14 @@ function renderWorkbenchStage() {
       renderWorkbenchStage();
     });
     controls.append(toggle);
+  } else if (tab.id === "kiwitweaks") {
+    const link = document.createElement("a");
+    link.className = "wb-pill";
+    link.href = profile.kiwiTweaksUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "kiwitweaks.net ↗";
+    controls.append(link);
   }
 
   head.append(titleWrap, controls);
@@ -338,12 +502,30 @@ function renderWorkbenchStage() {
   const body = document.createElement("div");
   body.className = "wb-body";
 
-  if (tab.id === "pe-lens") {
-    const pre = document.createElement("pre");
-    pre.className = "wb-code";
-    const code = document.createElement("code");
-    code.textContent = (tab.subViews[state.peSubView] || tab.subViews.disasm).join("\n");
-    pre.append(code);
+  if (tab.id === "kiwitweaks") {
+    const flow = document.createElement("div");
+    flow.className = "wb-pipeline";
+    for (const layer of tab.layers) {
+      const item = document.createElement("div");
+      item.className = `wb-step wb-step--${layer.state}`;
+      const top = document.createElement("div");
+      top.className = "wb-step-head";
+      const name = document.createElement("span");
+      name.className = "wb-step-name";
+      name.textContent = layer.stage;
+      const badge = document.createElement("span");
+      badge.className = "wb-step-badge wb-step-badge--ok";
+      badge.textContent = layer.badge;
+      top.append(name, badge);
+      const detail = document.createElement("p");
+      detail.className = "wb-step-detail";
+      detail.textContent = layer.detail;
+      item.append(top, detail);
+      flow.append(item);
+    }
+    body.append(flow);
+  } else if (tab.id === "pe-lens") {
+    const pre = renderHighlightedCode(tab.subViews[state.peSubView] || tab.subViews.disasm);
 
     const bars = document.createElement("div");
     bars.className = "wb-entropy";
@@ -376,12 +558,7 @@ function renderWorkbenchStage() {
       const lbl = document.createElement("div");
       lbl.className = "wb-pane-label";
       lbl.textContent = st.label;
-      const pre = document.createElement("pre");
-      pre.className = "wb-code";
-      const code = document.createElement("code");
-      code.textContent = st.code.join("\n");
-      pre.append(code);
-      pane.append(lbl, pre);
+      pane.append(lbl, renderHighlightedCode(st.code));
       split.append(pane);
     }
     body.append(split);
@@ -475,13 +652,13 @@ function renderWorkbenchStage() {
     openBtn.addEventListener("click", () => openProjectDrawer(targetProject));
     foot.append(openBtn);
 
-    const ghLink = document.createElement("a");
-    ghLink.className = "wb-action";
-    ghLink.href = targetProject.releaseUrl || targetProject.repoUrl;
-    ghLink.target = "_blank";
-    ghLink.rel = "noopener noreferrer";
-    ghLink.textContent = `Release ${targetProject.version} ↗`;
-    foot.append(ghLink);
+    const extLink = document.createElement("a");
+    extLink.className = "wb-action";
+    extLink.href = targetProject.websiteUrl || targetProject.releaseUrl || targetProject.repoUrl;
+    extLink.target = "_blank";
+    extLink.rel = "noopener noreferrer";
+    extLink.textContent = targetProject.websiteUrl ? "Visit kiwitweaks.net ↗" : `Release ${targetProject.version} ↗`;
+    foot.append(extLink);
   }
 
   stage.replaceChildren(head, metrics, body, foot);
@@ -491,21 +668,21 @@ function renderEcosystemDiagram() {
   const host = document.getElementById("ecosystem-diagram");
   const lanes = [
     {
+      title: "Rust & Windows Suite",
+      nodes: [
+        { id: "kiwi-vm", name: "kiwi-vm", ver: "v1.3.0", role: "Polymorphic bytecode VM" },
+        { arrow: "↔", label: "attests" },
+        { id: "kiwi-shield", name: "kiwi-shield", ver: "v1.3.0", role: "PE/IAT & TPM 2.0" },
+        { arrow: "→", label: "hardens" },
+        { id: "kiwi-tweaks", name: "KiwiTweaks", ver: "v2.5.0", role: "kiwitweaks.net", flagship: true }
+      ]
+    },
+    {
       title: "Java / JNI Protection",
       nodes: [
         { id: "kiwi-guard", name: "Kiwi Guard", ver: "v2.4.0", role: "22-pass ASM 9 bytecode" },
         { arrow: "→", label: "chains into" },
         { id: "kiwi-native", name: "Kiwi Native", ver: "v1.3.0", role: "C11 JNI multi-TU" }
-      ]
-    },
-    {
-      title: "Rust & Windows Defense",
-      nodes: [
-        { id: "kiwi-vm", name: "kiwi-vm", ver: "v1.3.0", role: "Polymorphic bytecode VM" },
-        { arrow: "↔", label: "attests" },
-        { id: "kiwi-shield", name: "kiwi-shield", ver: "v1.3.0", role: "PE/IAT & TPM 2.0" },
-        { arrow: "·", label: "companion" },
-        { id: "kiwi-tweaks", name: "Kiwi Tweaks", ver: "v2.5.0", role: "kiwitweaks.net" }
       ]
     },
     {
@@ -546,7 +723,7 @@ function renderEcosystemDiagram() {
         const project = featuredProjects.find((p) => p.id === item.id);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "arch-node";
+        btn.className = `arch-node${item.flagship ? " arch-node--flagship" : ""}`;
         btn.setAttribute("aria-label", `Inspect ${item.name} ${item.ver}`);
         const top = document.createElement("span");
         top.className = "arch-node-top";
@@ -752,6 +929,11 @@ async function loadRepositories(forceRefresh) {
   if (statRepos) {
     statRepos.textContent = String(result.repos.length);
   }
+  const statCi = document.getElementById("stat-ci");
+  if (statCi) {
+    const passing = result.repos.filter((r) => r.ci?.conclusion === "success").length;
+    statCi.textContent = String(passing);
+  }
 
   renderProjects();
   renderRepoLanguageFilters();
@@ -873,15 +1055,33 @@ function renderRepositories() {
     desc.textContent = repo.description;
     descCol.append(desc);
 
-    if (rel?.asset_url && rel?.asset_name) {
-      const dl = document.createElement("a");
-      dl.className = "repo-asset-link";
-      dl.href = rel.asset_url;
-      dl.target = "_blank";
-      dl.rel = "noopener noreferrer";
-      const sizeStr = formatBytes(rel.asset_size);
-      dl.textContent = sizeStr ? `↓ ${rel.asset_name} (${sizeStr})` : `↓ ${rel.asset_name}`;
-      descCol.append(dl);
+    const isKiwiReleases = repo.name.toLowerCase() === "kiwitweaks-releases";
+    if ((rel?.asset_url && rel?.asset_name) || isKiwiReleases) {
+      const assetRow = document.createElement("div");
+      assetRow.className = "repo-asset-row";
+
+      if (rel?.asset_url && rel?.asset_name) {
+        const dl = document.createElement("a");
+        dl.className = "repo-asset-link";
+        dl.href = rel.asset_url;
+        dl.target = "_blank";
+        dl.rel = "noopener noreferrer";
+        const sizeStr = formatBytes(rel.asset_size);
+        dl.textContent = sizeStr ? `↓ ${rel.asset_name} (${sizeStr})` : `↓ ${rel.asset_name}`;
+        assetRow.append(dl);
+      }
+
+      if (isKiwiReleases) {
+        const webLink = document.createElement("a");
+        webLink.className = "repo-asset-link";
+        webLink.href = profile.kiwiTweaksUrl;
+        webLink.target = "_blank";
+        webLink.rel = "noopener noreferrer";
+        webLink.textContent = "kiwitweaks.net ↗";
+        assetRow.append(webLink);
+      }
+
+      descCol.append(assetRow);
     }
 
     const meta = document.createElement("div");
@@ -947,21 +1147,61 @@ function openProjectDrawer(project, updateUrl = true) {
   const asset = repoMeta?.latest_release?.asset_url ? repoMeta.latest_release : null;
 
   const kicker = document.getElementById("drawer-kicker");
+  const badges = document.getElementById("drawer-badges");
   const body = document.getElementById("drawer-body");
+
   kicker.textContent = project.category;
 
+  const headBadges = [];
+  const verPill = document.createElement("span");
+  verPill.className = `project-version${project.flagship ? " active" : ""}`;
+  verPill.textContent = liveVer;
+  headBadges.push(verPill);
+
+  if (repoMeta?.ci?.conclusion === "success") {
+    const ci = document.createElement("span");
+    ci.className = "ci-pill ci-pass";
+    ci.textContent = "CI ✓";
+    headBadges.push(ci);
+  }
+  badges.replaceChildren(...headBadges);
+
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "sheet-title-row";
+  if (project.logoSrc) {
+    const logo = document.createElement("img");
+    logo.src = project.logoSrc;
+    logo.alt = "";
+    logo.width = 24;
+    logo.height = 24;
+    titleWrap.append(logo);
+  }
   const title = document.createElement("h3");
   title.id = "drawer-title";
   title.textContent = project.title;
+  titleWrap.append(title);
 
   const summary = document.createElement("p");
+  summary.className = "sheet-lead";
   summary.textContent = project.summary;
+
+  const children = [titleWrap, summary];
+
+  if (project.previewSrc) {
+    const preview = document.createElement("div");
+    preview.className = "sheet-preview";
+    const img = document.createElement("img");
+    img.src = project.previewSrc;
+    img.alt = `${project.title} preview`;
+    preview.append(img);
+    children.push(preview);
+  }
 
   const meta = document.createElement("div");
   meta.className = "sheet-meta";
   for (const [k, v] of [
     ["Role", project.role],
-    ["Version", liveVer],
+    ["Release", liveVer],
     ["Domain", project.domain],
     ["Stack", project.stack.join(", ")]
   ]) {
@@ -976,8 +1216,7 @@ function openProjectDrawer(project, updateUrl = true) {
     item.append(ks, vs);
     meta.append(item);
   }
-
-  const children = [title, summary, meta];
+  children.push(meta);
 
   if (project.quickCommand) {
     const cmdBox = document.createElement("div");
@@ -1008,7 +1247,7 @@ function openProjectDrawer(project, updateUrl = true) {
   const notes = document.createElement("div");
   notes.className = "sheet-section";
   const h4 = document.createElement("h4");
-  h4.textContent = "Technical Notes";
+  h4.textContent = "Architecture & Highlights";
   const ul = document.createElement("ul");
   ul.className = "sheet-list";
   for (const line of project.details) {
@@ -1024,7 +1263,7 @@ function openProjectDrawer(project, updateUrl = true) {
 
   if (project.websiteUrl) {
     const siteBtn = document.createElement("a");
-    siteBtn.className = "btn btn-primary";
+    siteBtn.className = "btn btn-emerald";
     siteBtn.href = project.websiteUrl;
     siteBtn.target = "_blank";
     siteBtn.rel = "noopener noreferrer";
@@ -1073,6 +1312,7 @@ function openProjectDrawer(project, updateUrl = true) {
   actions.append(shareBtn);
 
   children.push(actions);
+  body.scrollTop = 0;
   body.replaceChildren(...children);
   showDrawer();
 }
@@ -1080,14 +1320,21 @@ function openProjectDrawer(project, updateUrl = true) {
 function openCertificateDrawer(cert) {
   state.activeProjectId = null;
   const kicker = document.getElementById("drawer-kicker");
+  const badges = document.getElementById("drawer-badges");
   const body = document.getElementById("drawer-body");
+
   kicker.textContent = cert.track;
+  const stPill = document.createElement("span");
+  stPill.className = "project-version";
+  stPill.textContent = cert.statusLabel;
+  badges.replaceChildren(stPill);
 
   const title = document.createElement("h3");
   title.id = "drawer-title";
   title.textContent = cert.title;
 
   const scope = document.createElement("p");
+  scope.className = "sheet-lead";
   scope.textContent = cert.scope;
 
   const meta = document.createElement("div");
@@ -1135,6 +1382,7 @@ function openCertificateDrawer(cert) {
     elements.push(actions);
   }
 
+  body.scrollTop = 0;
   body.replaceChildren(...elements);
   showDrawer();
 }
@@ -1221,9 +1469,9 @@ function buildCommands() {
   list.push(
     {
       group: "Navigate",
-      label: "Jump to Projects",
+      label: "Jump to Selected Work",
       hint: "#projects",
-      keywords: "projects work portfolio",
+      keywords: "projects work portfolio kiwitweaks",
       run: () => scrollToSection("projects")
     },
     {
@@ -1235,7 +1483,7 @@ function buildCommands() {
     },
     {
       group: "Navigate",
-      label: "Jump to Open Source",
+      label: "Jump to Open Source & Releases",
       hint: "#repositories",
       keywords: "open source repositories github releases",
       run: () => scrollToSection("repositories")
@@ -1256,7 +1504,7 @@ function buildCommands() {
     },
     {
       group: "Actions",
-      label: "Open Kiwi Tweaks website",
+      label: "Open KiwiTweaks website",
       hint: "kiwitweaks.net ↗",
       keywords: "kiwi tweaks website windows optimization product",
       run: () => window.open(profile.kiwiTweaksUrl, "_blank", "noopener,noreferrer")

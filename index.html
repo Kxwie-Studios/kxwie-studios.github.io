@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI</title>
-  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Owner of Kiwi Tweaks (kiwitweaks.net) and author of pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
-  <meta name="theme-color" content="#08090a">
+  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Creator of KiwiTweaks (kiwitweaks.net) and author of pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
+  <meta name="theme-color" content="#090b0f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI">
-  <meta property="og:description" content="Owner of Kiwi Tweaks (kiwitweaks.net). Java/JNI &amp; Rust obfuscation, PE32+ reverse-engineering tooling, Windows anti-tamper, and LLM evaluation harnesses.">
+  <meta property="og:description" content="Creator of KiwiTweaks (kiwitweaks.net). Rust &amp; Java/JNI obfuscation, PE32+ reverse-engineering tooling, Windows optimization &amp; anti-tamper, and LLM evaluation harnesses.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -16,10 +16,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <link rel="canonical" href="https://kxwie-studios.github.io/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090a'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23f3f4f6'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2334d399' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceff4'%3ELS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {
       document.documentElement.classList.add("js-anim");
@@ -30,7 +30,7 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fcfcfd" : "#08090a");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#fbfcfd" : "#090b0f");
       } catch (e) {}
     })();
   </script>
@@ -52,18 +52,22 @@
       "https://kiwitweaks.net"
     ],
     "owns": {
-      "@type": "WebSite",
-      "name": "Kiwi Tweaks",
-      "url": "https://kiwitweaks.net"
+      "@type": "SoftwareApplication",
+      "name": "KiwiTweaks",
+      "url": "https://kiwitweaks.net",
+      "operatingSystem": "Windows 10, Windows 11"
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body>
   <header class="header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">Lukas Seidl</a>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Lukas Seidl</span>
+      </a>
 
       <nav class="nav" aria-label="Primary">
         <a href="#projects">Projects</a>
@@ -111,7 +115,7 @@
         <div class="hero-status">
           <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Salzburg, Austria</span>
           <span class="hero-meta-text">
-            Owner of <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">Kiwi Tweaks ↗</a> &middot; Systems, Security &amp; Applied AI
+            Creator of <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">KiwiTweaks ↗</a> &middot; Systems, Security &amp; Applied AI
           </span>
         </div>
         <h1 class="hero-title">Lukas Seidl</h1>
@@ -124,11 +128,8 @@
             </svg>
             GitHub
           </a>
-          <a class="btn btn-secondary" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
-              <path d="M2.2 8h11.6M8 2a9.2 9.2 0 0 1 2.3 6A9.2 9.2 0 0 1 8 14a9.2 9.2 0 0 1-2.3-6A9.2 9.2 0 0 1 8 2Z" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
+          <a class="btn btn-accent" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/kiwi-logo.svg" alt="" width="15" height="15" class="btn-logo">
             kiwitweaks.net ↗
           </a>
           <button class="btn btn-secondary" type="button" id="copy-email-btn">
@@ -146,20 +147,20 @@
 
         <div class="hero-strip" aria-label="Snapshot">
           <div class="strip-cell">
+            <span class="strip-k">Flagship Product</span>
+            <span class="strip-v"><a class="strip-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">KiwiTweaks v2.5 ↗</a></span>
+          </div>
+          <div class="strip-cell">
             <span class="strip-k">Open Source</span>
-            <span class="strip-v"><span id="stat-repos">7</span> public repos</span>
+            <span class="strip-v"><span id="stat-repos">7</span> repos · <span id="stat-ci">6</span> CI ✓</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-k">Languages</span>
-            <span class="strip-v">Rust · Java · C · Python</span>
+            <span class="strip-k">Core Stack</span>
+            <span class="strip-v">Rust · Java · C11 · TS · Python</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-k">Product</span>
-            <span class="strip-v"><a class="strip-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net ↗</a></span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-k">Verification</span>
-            <span class="strip-v">CI-tested releases</span>
+            <span class="strip-k">Specialties</span>
+            <span class="strip-v">Win32 / PE32+ · JVM · AI Evals</span>
           </div>
         </div>
       </div>
@@ -169,8 +170,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Projects</h2>
-            <p class="section-sub">Open any card for architecture notes, direct downloads, and quick-start commands</p>
+            <h2>Selected Work</h2>
+            <p class="section-sub">Flagship Windows suite and open-source engineering tools — select any card for architecture notes</p>
           </div>
           <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by domain"></div>
         </div>
@@ -183,7 +184,7 @@
         <div class="section-head">
           <div>
             <h2>Systems Workbench</h2>
-            <p class="section-sub">Interactive snapshots from each shipped stack</p>
+            <p class="section-sub">Interactive technical snapshots from each shipped stack</p>
           </div>
           <div class="filter-group" id="workbench-tabs" role="tablist" aria-label="Systems workbench views"></div>
         </div>
@@ -195,8 +196,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Open Source</h2>
-            <p class="section-sub">Release binaries, CI status, and repository activity from Kxwie-Studios</p>
+            <h2>Open Source &amp; Releases</h2>
+            <p class="section-sub">Direct release binaries, CI verification, and repository activity from Kxwie-Studios</p>
           </div>
           <div class="sync-group">
             <span class="sync-status" id="repo-status">
@@ -231,7 +232,7 @@
         <div class="section-head">
           <div>
             <h2>Architecture &amp; Focus</h2>
-            <p class="section-sub">Three connected toolchains — click any node to inspect its architecture</p>
+            <p class="section-sub">Three connected toolchains — select any node to inspect its architecture</p>
           </div>
           <span class="section-note">Java/JNI · Rust/Win32 · Analysis/AI</span>
         </div>
@@ -245,7 +246,7 @@
         <div class="section-head">
           <div>
             <h2>Engineering Rigor &amp; Study Tracks</h2>
-            <p class="section-sub">Verification practices across shipped repos and active certification tracks</p>
+            <p class="section-sub">Verification standards across shipped software and active specialization tracks</p>
           </div>
           <div class="filter-group" id="cert-filters" role="group" aria-label="Filter study tracks"></div>
         </div>
@@ -280,7 +281,10 @@
   <div class="backdrop" id="drawer-backdrop" data-open="false" aria-hidden="true"></div>
   <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-open="false" aria-hidden="true">
     <div class="sheet-head">
-      <span class="sheet-kicker" id="drawer-kicker"></span>
+      <div class="sheet-head-meta">
+        <span class="sheet-kicker" id="drawer-kicker"></span>
+        <span class="sheet-head-badges" id="drawer-badges"></span>
+      </div>
       <button class="sheet-close" type="button" id="drawer-close" aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -315,6 +319,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=9"></script>
+  <script type="module" src="./src/app.js?v=10"></script>
 </body>
 </html>
