@@ -1,18 +1,23 @@
 import {
   allProjects,
+  kiwiScreens,
   kiwiTweaks,
   openSourceProjects,
   outputSamples,
   profile
-} from "./data.js?v=12";
-import { fetchGitHubState } from "./github.js?v=12";
+} from "./data.js?v=14";
+import { fetchGitHubState } from "./github.js?v=14";
 
-const LANDMARK_IDS = ["site-header", "top", "site-footer"];
+const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
+
+const CODE_TOKEN_RE = /("(?:[^"\\]|\\.)*"|\/\/[^\n]*$|;[^\n]*$|\b0x[0-9a-fA-F]+U?\b|\b(?:import|rule|meta|strings|condition|and|of|pub|fn|let|sub|call|add|jmp|mov|for|switch|case|break|jclass|LDC|INVOKEDYNAMIC|TABLESWITCH|ILOAD|BIPUSH|IXOR|IAND|ICONST_1|ISHL|IADD)\b)/gm;
 
 const state = {
   repos: [],
   generatedAt: null,
+  activeScreenIdx: 0,
   activeSample: outputSamples[0].id,
+  evalTraceOpen: true,
   activeProjectId: null,
   lastFocused: null,
   toastTimer: null
@@ -20,6 +25,8 @@ const state = {
 
 function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
+  renderKiwiShotTabs();
+  renderKiwiShot();
   renderLedger();
   renderSampleTabs();
   renderSamplePanel();
@@ -66,6 +73,71 @@ function formatMonthYear(value) {
   return new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(d);
 }
 
+function handleTablistKeydown(e, count, currentIdx, onSelect) {
+  let next = null;
+  if (e.key === "ArrowRight") next = (currentIdx + 1) % count;
+  else if (e.key === "ArrowLeft") next = (currentIdx - 1 + count) % count;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = count - 1;
+  if (next !== null) {
+    e.preventDefault();
+    onSelect(next, true);
+  }
+}
+
+function renderKiwiShotTabs() {
+  const host = document.getElementById("kiwi-shot-tabs");
+  host.replaceChildren(...kiwiScreens.map((screen, idx) => {
+    const active = idx === state.activeScreenIdx;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.id = `kiwi-tab-${screen.id}`;
+    btn.tabIndex = active ? 0 : -1;
+    btn.setAttribute("aria-selected", String(active));
+    btn.className = `tab-btn${active ? " active" : ""}`;
+    btn.textContent = screen.label;
+    btn.addEventListener("click", () => selectKiwiScreen(idx, false));
+    btn.addEventListener("keydown", (e) => handleTablistKeydown(e, kiwiScreens.length, idx, selectKiwiScreen));
+    return btn;
+  }));
+}
+
+function selectKiwiScreen(idx, moveFocus) {
+  state.activeScreenIdx = (idx + kiwiScreens.length) % kiwiScreens.length;
+  renderKiwiShotTabs();
+  renderKiwiShot();
+  if (moveFocus) {
+    const active = document.getElementById(`kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`);
+    active?.focus();
+  }
+}
+
+function renderKiwiShot() {
+  const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
+  const img = document.getElementById("kiwi-shot-img");
+  const cap = document.getElementById("kiwi-shot-caption");
+  if (img) {
+    img.src = screen.src;
+    img.alt = screen.alt;
+  }
+  if (cap) cap.textContent = screen.caption;
+  syncLightboxMedia();
+}
+
+function syncLightboxMedia() {
+  const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
+  const title = document.getElementById("lightbox-title");
+  const img = document.getElementById("lightbox-img");
+  const cap = document.getElementById("lightbox-cap");
+  if (title) title.textContent = `KiwiTweaks · ${screen.label} (${state.activeScreenIdx + 1}/${kiwiScreens.length})`;
+  if (img) {
+    img.src = screen.src;
+    img.alt = screen.alt;
+  }
+  if (cap) cap.textContent = screen.caption;
+}
+
 function renderKiwiHeaderMeta() {
   const meta = getRepoMeta(kiwiTweaks.repoName);
   const verEl = document.getElementById("kiwi-ver");
@@ -96,13 +168,19 @@ function renderLedger() {
     btn.type = "button";
     btn.className = "ledger-trigger";
     btn.textContent = project.title;
+    btn.setAttribute("aria-label", `${project.title} ${ver} — open technical notes`);
     btn.addEventListener("click", () => openProjectDrawer(project));
 
     const verSpan = document.createElement("span");
     verSpan.className = "mono-ver";
     verSpan.textContent = ver;
 
-    nameCol.append(btn, verSpan);
+    const arrow = document.createElement("span");
+    arrow.className = "ledger-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+
+    nameCol.append(btn, verSpan, arrow);
 
     const summary = document.createElement("p");
     summary.className = "ledger-summary";
@@ -155,25 +233,72 @@ function renderLedger() {
   foot.textContent = `${parts.join(" · ")}.`;
 }
 
+function renderCodeBlock(text) {
+  const pre = document.createElement("pre");
+  pre.className = "code-block";
+  const code = document.createElement("code");
+
+  const lines = text.split("\n");
+  lines.forEach((line, idx) => {
+    if (idx > 0) code.append(document.createTextNode("\n"));
+    let last = 0;
+    CODE_TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = CODE_TOKEN_RE.exec(line)) !== null) {
+      if (m.index > last) {
+        code.append(document.createTextNode(line.slice(last, m.index)));
+      }
+      const tok = m[0];
+      const span = document.createElement("span");
+      if (tok.startsWith(";") || tok.startsWith("//")) {
+        span.className = "tok-cmt";
+      } else if (tok.startsWith('"')) {
+        span.className = "tok-str";
+      } else if (tok.startsWith("0x")) {
+        span.className = m.index === 0 ? "tok-addr" : "tok-num";
+      } else {
+        span.className = "tok-kw";
+      }
+      span.textContent = tok;
+      code.append(span);
+      last = m.index + tok.length;
+    }
+    if (last < line.length) {
+      code.append(document.createTextNode(line.slice(last)));
+    }
+  });
+
+  pre.append(code);
+  return pre;
+}
+
 function renderSampleTabs() {
   const host = document.getElementById("sample-tabs");
-  host.replaceChildren(...outputSamples.map((sample) => {
+  host.replaceChildren(...outputSamples.map((sample, idx) => {
     const active = sample.id === state.activeSample;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.role = "tab";
     btn.id = `tab-${sample.id}`;
+    btn.tabIndex = active ? 0 : -1;
     btn.setAttribute("aria-selected", String(active));
     btn.setAttribute("aria-controls", "sample-panel");
     btn.className = `tab-btn${active ? " active" : ""}`;
     btn.textContent = sample.label;
-    btn.addEventListener("click", () => {
-      state.activeSample = sample.id;
-      renderSampleTabs();
-      renderSamplePanel();
-    });
+    btn.addEventListener("click", () => selectSample(idx, false));
+    btn.addEventListener("keydown", (e) => handleTablistKeydown(e, outputSamples.length, idx, selectSample));
     return btn;
   }));
+}
+
+function selectSample(idx, moveFocus) {
+  const sample = outputSamples[(idx + outputSamples.length) % outputSamples.length];
+  state.activeSample = sample.id;
+  renderSampleTabs();
+  renderSamplePanel();
+  if (moveFocus) {
+    document.getElementById(`tab-${sample.id}`)?.focus();
+  }
 }
 
 function renderSamplePanel() {
@@ -198,15 +323,27 @@ function renderSamplePanel() {
     for (const pane of sample.panes) {
       const col = document.createElement("div");
       col.className = "code-col";
-      const lbl = document.createElement("div");
+
+      const head = document.createElement("div");
+      head.className = "code-head";
+      const lbl = document.createElement("span");
       lbl.className = "code-label";
       lbl.textContent = pane.label;
-      const pre = document.createElement("pre");
-      pre.className = "code-block";
-      const code = document.createElement("code");
-      code.textContent = pane.code;
-      pre.append(code);
-      col.append(lbl, pre);
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "code-copy";
+      copyBtn.textContent = "Copy";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pane.code);
+          copyBtn.textContent = "Copied";
+          showToast(`${pane.label} copied`);
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+        } catch {}
+      });
+      head.append(lbl, copyBtn);
+
+      col.append(head, renderCodeBlock(pane.code));
       pair.append(col);
     }
     nodes.push(pair);
@@ -228,7 +365,21 @@ function renderSamplePanel() {
       const tr = document.createElement("tr");
       const c1 = document.createElement("td");
       c1.className = "case-col";
-      c1.textContent = r.id;
+      if (r.trace) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "diff-toggle";
+        btn.setAttribute("aria-expanded", String(state.evalTraceOpen));
+        btn.textContent = `${state.evalTraceOpen ? "▾ " : "▸ "}${r.id}`;
+        btn.addEventListener("click", () => {
+          state.evalTraceOpen = !state.evalTraceOpen;
+          renderSamplePanel();
+        });
+        c1.append(btn);
+      } else {
+        c1.textContent = r.id;
+      }
+
       const c2 = document.createElement("td");
       c2.textContent = r.base;
       const c3 = document.createElement("td");
@@ -241,6 +392,16 @@ function renderSamplePanel() {
       c5.textContent = r.p50;
       tr.append(c1, c2, c3, c4, c5);
       tbody.append(tr);
+
+      if (r.trace && state.evalTraceOpen) {
+        const traceTr = document.createElement("tr");
+        traceTr.className = "diff-trace-row";
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.textContent = r.trace;
+        traceTr.append(td);
+        tbody.append(traceTr);
+      }
     }
     table.append(thead, tbody);
     nodes.push(table);
@@ -315,17 +476,29 @@ function openProjectDrawer(project, updateUrl = true) {
   const dl = document.createElement("dl");
   dl.className = "sheet-dl";
   const rows = [
-    ["Role", project.role],
-    ["Stack", project.stack]
+    ["Role", project.role, null],
+    ["Stack", project.stack, null]
   ];
-  if (meta?.ci?.conclusion === "success") rows.push(["CI", "Passing on GitHub Actions"]);
-  for (const [k, v] of rows) {
+  if (meta?.ci?.conclusion === "success") {
+    rows.push(["CI", "Passing on GitHub Actions ↗", meta.ci.url || `${project.repoUrl}/actions`]);
+  }
+  for (const [k, v, href] of rows) {
     const r = document.createElement("div");
     r.className = "sheet-dl-row";
     const dt = document.createElement("dt");
     dt.textContent = k;
     const dd = document.createElement("dd");
-    dd.textContent = v;
+    if (href) {
+      const a = document.createElement("a");
+      a.className = "u-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = v;
+      dd.append(a);
+    } else {
+      dd.textContent = v;
+    }
     r.append(dt, dd);
     dl.append(r);
   }
@@ -418,6 +591,27 @@ function openProjectDrawer(project, updateUrl = true) {
   actions.append(copyLink);
 
   children.push(actions);
+
+  const idx = allProjects.findIndex((p) => p.id === project.id);
+  if (idx >= 0) {
+    const prev = allProjects[(idx - 1 + allProjects.length) % allProjects.length];
+    const next = allProjects[(idx + 1) % allProjects.length];
+    const nav = document.createElement("div");
+    nav.className = "sheet-nav";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "sheet-nav-btn";
+    prevBtn.textContent = `← ${prev.title}`;
+    prevBtn.addEventListener("click", () => openProjectDrawer(prev, true));
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "sheet-nav-btn";
+    nextBtn.textContent = `${next.title} →`;
+    nextBtn.addEventListener("click", () => openProjectDrawer(next, true));
+    nav.append(prevBtn, nextBtn);
+    children.push(nav);
+  }
+
   const body = document.getElementById("drawer-body");
   body.scrollTop = 0;
   body.replaceChildren(...children);
@@ -432,18 +626,22 @@ function setBackgroundInert(inert) {
 }
 
 function showDrawer() {
-  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const drawer = document.getElementById("detail-drawer");
+  const alreadyOpen = drawer.getAttribute("data-open") === "true";
+  closeLightbox(false);
+  if (!alreadyOpen) {
+    state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   document.getElementById("drawer-backdrop").setAttribute("data-open", "true");
   document.getElementById("drawer-backdrop").setAttribute("aria-hidden", "false");
-  const drawer = document.getElementById("detail-drawer");
   drawer.setAttribute("data-open", "true");
   drawer.setAttribute("aria-hidden", "false");
   setBackgroundInert(true);
   document.body.style.overflow = "hidden";
-  document.getElementById("drawer-close").focus();
+  if (!alreadyOpen) document.getElementById("drawer-close").focus();
 }
 
-function closeDrawer() {
+function closeDrawer(restoreFocus = true) {
   const drawer = document.getElementById("detail-drawer");
   if (drawer.getAttribute("data-open") !== "true") return;
   document.getElementById("drawer-backdrop").setAttribute("data-open", "false");
@@ -456,12 +654,16 @@ function closeDrawer() {
   }
   setBackgroundInert(false);
   document.body.style.overflow = "";
-  state.lastFocused?.focus();
-  state.lastFocused = null;
+  if (restoreFocus) {
+    state.lastFocused?.focus();
+    state.lastFocused = null;
+  }
 }
 
 function openLightbox() {
+  closeDrawer(false);
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  syncLightboxMedia();
   const lb = document.getElementById("lightbox");
   lb.setAttribute("data-open", "true");
   lb.setAttribute("aria-hidden", "false");
@@ -470,15 +672,17 @@ function openLightbox() {
   document.getElementById("lightbox-close").focus();
 }
 
-function closeLightbox() {
+function closeLightbox(restoreFocus = true) {
   const lb = document.getElementById("lightbox");
   if (lb.getAttribute("data-open") !== "true") return;
   lb.setAttribute("data-open", "false");
   lb.setAttribute("aria-hidden", "true");
   setBackgroundInert(false);
   document.body.style.overflow = "";
-  state.lastFocused?.focus();
-  state.lastFocused = null;
+  if (restoreFocus) {
+    state.lastFocused?.focus();
+    state.lastFocused = null;
+  }
 }
 
 function trapFocus(container, e) {
@@ -541,16 +745,31 @@ function bindEvents() {
   document.getElementById("refresh-repos").addEventListener("click", () => loadRepos(true));
   document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 
-  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
-  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-close").addEventListener("click", () => closeDrawer());
+  document.getElementById("drawer-backdrop").addEventListener("click", () => closeDrawer());
   document.getElementById("detail-drawer").addEventListener("keydown", (e) => trapFocus(e.currentTarget, e));
 
   document.getElementById("shot-zoom-btn").addEventListener("click", openLightbox);
-  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("shot-expand-btn").addEventListener("click", openLightbox);
+  document.getElementById("lightbox-close").addEventListener("click", () => closeLightbox());
+  document.getElementById("lightbox-prev").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx - 1, false));
+  document.getElementById("lightbox-next").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx + 1, false));
   document.getElementById("lightbox").addEventListener("click", (e) => {
     if (e.target.id === "lightbox") closeLightbox();
   });
-  document.getElementById("lightbox").addEventListener("keydown", (e) => trapFocus(e.currentTarget, e));
+  document.getElementById("lightbox").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      selectKiwiScreen(state.activeScreenIdx - 1, false);
+      return;
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      selectKiwiScreen(state.activeScreenIdx + 1, false);
+      return;
+    }
+    trapFocus(e.currentTarget, e);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

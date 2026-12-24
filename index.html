@@ -58,12 +58,14 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="header" id="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">Lukas Seidl</a>
+      <a class="brand" href="#main-content">Lukas Seidl</a>
       <nav class="nav" aria-label="Primary">
         <a href="#work">Work</a>
         <a href="#samples">Samples</a>
@@ -81,12 +83,14 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="wrap">
+        <p class="hero-eyebrow">Salzburg, Austria · Systems &amp; Security</p>
         <h1 class="hero-name">Lukas Seidl</h1>
+        <p class="print-meta">Salzburg, Austria · kiwitweaks.net · github.com/Kxwie-Studios · lukas.seidl1304@icloud.com</p>
         <p class="hero-lead">
-          Systems and security developer based in Salzburg, Austria. I build
+          I build
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>
           for Windows, along with open-source Java/JNI and Rust obfuscators, PE32+ analysis tools, and LLM eval tooling.
         </p>
@@ -103,32 +107,34 @@
     <section class="section" id="work">
       <div class="wrap">
         <div class="feature-head">
-          <div>
-            <div class="feature-kicker">
-              <img src="./assets/kiwi-logo.svg" alt="" width="16" height="16">
-              <span>KiwiTweaks</span>
-              <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
-            </div>
-            <h2 class="feature-title">Windows tuning built around local backups and firmware safety.</h2>
-            <p class="feature-copy">
-              358 hardware-filtered tweaks across Registry, services, power plans, and GPU drivers. Reads AMI Aptio IV/V UEFI variables directly inside Windows, pins PCIe MSI-X interrupts, auto-boosts 38 games at 0.50ms timer resolution, and writes every original value to a local SQLite journal and VSS restore point before touching the system.
-            </p>
-            <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Cloudflare Workers</p>
-            <div class="feature-actions">
-              <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
-              <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Download installer</a>
-              <button type="button" class="text-btn" id="kiwi-notes-btn">Architecture notes →</button>
-            </div>
+          <div class="feature-kicker">
+            <img src="./assets/kiwi-logo.svg" alt="" width="16" height="16">
+            <span>KiwiTweaks</span>
+            <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
+          </div>
+          <h2 class="feature-title">Windows tuning built around local backups and firmware safety.</h2>
+          <p class="feature-copy">
+            358 hardware-filtered tweaks across Registry, services, power plans, and GPU drivers. Reads AMI Aptio IV/V UEFI variables directly inside Windows, pins PCIe MSI-X interrupts, auto-boosts 38 games at 0.50ms timer resolution, and writes every original value to a local SQLite journal and VSS restore point before touching the system.
+          </p>
+          <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Cloudflare Workers</p>
+          <div class="feature-actions">
+            <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
+            <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Download installer (6.9 MB)</a>
+            <button type="button" class="text-btn" id="kiwi-notes-btn">Architecture notes →</button>
           </div>
         </div>
 
         <figure class="shot">
+          <div class="shot-bar">
+            <div class="tabs" id="kiwi-shot-tabs" role="tablist" aria-label="KiwiTweaks screens"></div>
+            <button type="button" class="shot-bar-btn" id="shot-expand-btn">Full size ↗</button>
+          </div>
           <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
-            <img src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop app showing live Ryzen 7 7800X3D telemetry, Drift Shield, stock backups, and one-click presets" width="1600" height="1000" loading="eager" decoding="async">
+            <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
           </button>
           <figcaption class="shot-cap">
-            <span>KiwiTweaks desktop app (Tauri v2 + Rust). Hardened in production with kiwi-vm and kiwi-shield.</span>
-            <span class="shot-cap-hint">Click to enlarge</span>
+            <span id="kiwi-shot-caption">Overview — live CPU/GPU telemetry, Auto-Boost, Drift Shield, and stock rollback snapshots.</span>
+            <span class="shot-cap-hint">Hardened with kiwi-vm &amp; kiwi-shield</span>
           </figcaption>
         </figure>
 
@@ -193,8 +199,8 @@
             <dt>Elsewhere</dt>
             <dd>
               <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="u-link">GitHub ↗</a>
-              <span class="sep">·</span>
-              <button type="button" class="text-btn" id="print-cv-btn">Print CV</button>
+              <span class="sep no-print">·</span>
+              <button type="button" class="text-btn no-print" id="print-cv-btn">Print CV</button>
             </dd>
           </div>
         </dl>
@@ -229,16 +235,26 @@
   </aside>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="KiwiTweaks screenshot preview" data-open="false" aria-hidden="true">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    </button>
-    <img src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop app full view">
+    <div class="lightbox-frame">
+      <div class="lightbox-top">
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Previous screen">← Prev</button>
+          <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Next screen">Next →</button>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop app full view">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=12"></script>
+  <script type="module" src="./src/app.js?v=14"></script>
 </body>
 </html>

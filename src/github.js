@@ -1,7 +1,7 @@
-import { fallbackRepositories, profile } from "./data.js?v=12";
+import { fallbackRepositories, profile } from "./data.js?v=14";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v12`;
-const ETAG_KEY = `gh_etag_${profile.githubUsername}_v12`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v14`;
+const ETAG_KEY = `gh_etag_${profile.githubUsername}_v14`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`
@@ -43,7 +43,7 @@ export async function fetchGitHubState(forceRefresh = false) {
 
 async function loadSnapshot() {
   try {
-    const resp = await fetch("./src/github-snapshot.json?v=12", { cache: "no-cache" });
+    const resp = await fetch("./src/github-snapshot.json", { cache: "no-cache" });
     if (!resp.ok) return null;
     const data = await resp.json();
     if (!data || !Array.isArray(data.repos) || data.repos.length === 0) return null;

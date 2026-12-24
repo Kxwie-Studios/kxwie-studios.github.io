@@ -1,18 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
-      <stop offset="0%" stop-color="#7c98d2" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#08090a" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#08090a"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="48" y="48" width="1104" height="534" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
-  <text x="96" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#8e95a6">Salzburg, Austria · Owner of Kiwi Tweaks · Rust · Java · C · Python</text>
-  <text x="96" y="250" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="82" font-weight="600" fill="#f3f4f6" letter-spacing="-2.5">Lukas Seidl</text>
-  <text x="96" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="29" fill="#9ba1ae">Java/JNI &amp; Rust obfuscation, PE32+ reverse engineering, and applied AI.</text>
-  <line x1="96" y1="448" x2="1104" y2="448" stroke="#ffffff" stroke-opacity="0.1"/>
-  <text x="96" y="492" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19" fill="#9ba1ae">kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · pe-lens · evalspec</text>
-  <text x="96" y="534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#f3f4f6">kxwie-studios.github.io</text>
-  <text x="1104" y="534" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#34d399">kiwitweaks.net</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0c0d10"/>
+  <rect x="88" y="72" width="48" height="3" fill="#5dc29b"/>
+  <text x="88" y="114" fill="#767f90" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1.2">SALZBURG, AUSTRIA · SYSTEMS &amp; SECURITY</text>
+  <text x="86" y="218" fill="#eceef2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="-2">Lukas Seidl</text>
+  <text x="88" y="286" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Creator of KiwiTweaks for Windows. Building Java/JNI and Rust</text>
+  <text x="88" y="326" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">obfuscators, PE32+ analysis tools, and LLM eval harnesses.</text>
+  <line x1="88" y1="430" x2="1112" y2="430" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="88" y="480" fill="#9ba3b2" font-family="JetBrains Mono, Consolas, monospace" font-size="17">KiwiTweaks v2.5 · pe-lens · kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · evalspec</text>
+  <text x="88" y="550" fill="#eceef2" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kxwie-studios.github.io</text>
+  <text x="1112" y="550" text-anchor="end" fill="#5dc29b" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kiwitweaks.net</text>
 </svg>

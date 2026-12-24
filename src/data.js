@@ -5,6 +5,30 @@ export const profile = {
   kiwiTweaksUrl: "https://kiwitweaks.net"
 };
 
+export const kiwiScreens = [
+  {
+    id: "overview",
+    label: "Overview",
+    src: "./assets/kiwitweaks-preview.webp",
+    alt: "KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets",
+    caption: "Overview — live CPU/GPU telemetry, Auto-Boost, Drift Shield, and stock rollback snapshots."
+  },
+  {
+    id: "bios",
+    label: "BIOS",
+    src: "./assets/kiwitweaks-bios.webp",
+    alt: "KiwiTweaks BIOS screen showing ASUS UEFI detection, Vanguard and FACEIT readiness, HWP/CPPC2 controls, and Reboot to UEFI",
+    caption: "BIOS — AMI Aptio IV/V NVRAM diffing and Universal Firmware controls with Secure Boot and TPM 2.0 preserved."
+  },
+  {
+    id: "lab",
+    label: "System Lab",
+    src: "./assets/kiwitweaks-lab.webp",
+    alt: "KiwiTweaks System Lab showing live sleep jitter, DPC/ISR load, 0.507ms global timer resolution, and hardware bottleneck scan",
+    caption: "System Lab — live sleep jitter, DPC/ISR load, 0.507ms timer resolution, PCIe MSI-X, and bottleneck checks."
+  }
+];
+
 export const kiwiTweaks = {
   id: "kiwi-tweaks",
   repoName: "kiwitweaks-releases",
@@ -222,15 +246,45 @@ export const outputSamples = [
     ]
   },
   {
+    id: "kiwi-shield",
+    label: "kiwi-shield",
+    caption: "Zero-unsafe AST CFG flattening paired with kiwi-vm tamper-bound key derivation",
+    meta: "Rust · Win32 PEB/IAT + TPM 2.0",
+    type: "code-pair",
+    panes: [
+      {
+        label: "Protected Rust entry",
+        code: [
+          "#[kiwi_obf(heavy)]",
+          "pub fn unseal_session(ctx: &ExecutionContext, sealed: &[u8]) -> Result<Zeroizing<Vec<u8>>, ShieldError> {",
+          "  let label = obf_str!(\"kiwi.session.v2\"); // Zeroizing<String>, decrypted on stack",
+          "  let audit = anti_debug::collect_runtime_signals(); // LdrLockLoaderLock + DR0..DR7 + syscall stubs",
+          "  let proof = vm.execute_policy_v2(ctx, audit.poison_word())?;",
+          "  let key   = proof.derive_release_key(label.as_bytes()); // silently diverges if tampered",
+          "  envelope::open_virtuallock(&key, sealed)",
+          "}"
+        ].join("\n")
+      }
+    ]
+  },
+  {
     id: "evalspec",
     label: "evalspec",
-    caption: "Baseline vs candidate multi-turn tool-calling diff with regression gating",
+    caption: "Baseline vs candidate multi-turn tool-calling diff — click the regressed row for failure trace",
     meta: "pass^5: 92% → 86% · $0.0042 → $0.0031",
     type: "diff-table",
     rows: [
       { id: "pe_triage_packed_upx", base: "5/5", cand: "5/5", delta: "0%", p50: "480ms", kind: "" },
       { id: "yara_rule_valid_syntax", base: "5/5", cand: "5/5", delta: "0%", p50: "510ms", kind: "" },
-      { id: "agent_multi_turn_lookup", base: "5/5", cand: "3/5", delta: "-40%", p50: "690ms", kind: "regr" },
+      {
+        id: "agent_multi_turn_lookup",
+        base: "5/5",
+        cand: "3/5",
+        delta: "-40%",
+        p50: "690ms",
+        kind: "regr",
+        trace: "AssertionError: tool_calls[1].name expected 'search_bytes', got 'dump_hex' (trials 2, 4)"
+      },
       { id: "json_schema_strict_bool", base: "4/5", cand: "5/5", delta: "+20%", p50: "420ms", kind: "up" }
     ]
   }
