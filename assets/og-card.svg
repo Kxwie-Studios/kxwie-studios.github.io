@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0c0d10"/>
   <rect x="88" y="72" width="48" height="3" fill="#5dc29b"/>
-  <text x="88" y="114" fill="#767f90" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1.2">SALZBURG, AUSTRIA · SYSTEMS &amp; SECURITY</text>
+  <text x="88" y="114" fill="#767f90" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1">SALZBURG, AUSTRIA</text>
   <text x="86" y="218" fill="#eceef2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="-2">Lukas Seidl</text>
-  <text x="88" y="286" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Creator of KiwiTweaks for Windows. Building Java/JNI and Rust</text>
-  <text x="88" y="326" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">obfuscators, PE32+ analysis tools, and LLM eval harnesses.</text>
+  <text x="88" y="286" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Windows internals, JVM bytecode, and binary analysis.</text>
+  <text x="88" y="326" fill="#9ba3b2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Creator of KiwiTweaks, pe-lens, Kiwi Guard, and Kiwi Native.</text>
   <line x1="88" y1="430" x2="1112" y2="430" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
   <text x="88" y="480" fill="#9ba3b2" font-family="JetBrains Mono, Consolas, monospace" font-size="17">KiwiTweaks v2.5 · pe-lens · kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · evalspec</text>
   <text x="88" y="550" fill="#eceef2" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kxwie-studios.github.io</text>

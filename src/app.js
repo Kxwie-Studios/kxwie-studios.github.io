@@ -1,23 +1,20 @@
 import {
   allProjects,
+  engineeringNotes,
   kiwiScreens,
   kiwiTweaks,
-  openSourceProjects,
-  outputSamples,
-  profile
-} from "./data.js?v=14";
-import { fetchGitHubState } from "./github.js?v=14";
+  profile,
+  projectGroups
+} from "./data.js?v=16";
+import { fetchGitHubState } from "./github.js?v=16";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
-const CODE_TOKEN_RE = /("(?:[^"\\]|\\.)*"|\/\/[^\n]*$|;[^\n]*$|\b0x[0-9a-fA-F]+U?\b|\b(?:import|rule|meta|strings|condition|and|of|pub|fn|let|sub|call|add|jmp|mov|for|switch|case|break|jclass|LDC|INVOKEDYNAMIC|TABLESWITCH|ILOAD|BIPUSH|IXOR|IAND|ICONST_1|ISHL|IADD)\b)/gm;
+const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|CheckClassAdapter|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf\]|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|NCryptOpenStorageProvider|RtlAllocateHeap|FindWindowA|0xC0000005|user32\.dll|ntdll|kn_ptr_load|kn_compact_frame|derive_release_key|kiwi-guard --preset=strong|Err\(Tampered\)|if \(tampered\) return Err\(\.\.\.\)|ConstantDynamic|invokedynamic|jclass|jmethodID|--release|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
 
 const state = {
   repos: [],
-  generatedAt: null,
   activeScreenIdx: 0,
-  activeSample: outputSamples[0].id,
-  evalTraceOpen: true,
   activeProjectId: null,
   lastFocused: null,
   toastTimer: null
@@ -27,9 +24,8 @@ function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
   renderKiwiShotTabs();
   renderKiwiShot();
-  renderLedger();
-  renderSampleTabs();
-  renderSamplePanel();
+  renderProjects();
+  renderNotes();
   bindEvents();
   initScrollSpy();
   loadRepos(false);
@@ -82,11 +78,22 @@ function formatBytes(bytes) {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
-function formatMonthYear(value) {
-  if (!value) return "";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return "";
-  return new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(d);
+function appendRichText(parent, text) {
+  let last = 0;
+  INLINE_SYMBOL_RE.lastIndex = 0;
+  let m;
+  while ((m = INLINE_SYMBOL_RE.exec(text)) !== null) {
+    if (m.index > last) {
+      parent.append(document.createTextNode(text.slice(last, m.index)));
+    }
+    const code = document.createElement("code");
+    code.textContent = m[0];
+    parent.append(code);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) {
+    parent.append(document.createTextNode(text.slice(last)));
+  }
 }
 
 function handleTablistKeydown(e, count, currentIdx, onSelect) {
@@ -124,8 +131,7 @@ function selectKiwiScreen(idx, moveFocus) {
   renderKiwiShotTabs();
   renderKiwiShot();
   if (moveFocus) {
-    const active = document.getElementById(`kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`);
-    active?.focus();
+    document.getElementById(`kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`)?.focus();
   }
 }
 
@@ -167,283 +173,159 @@ function renderKiwiHeaderMeta() {
   }
 }
 
-function renderLedger() {
-  const host = document.getElementById("oss-ledger");
-  host.replaceChildren(...openSourceProjects.map((project) => {
-    const meta = getRepoMeta(project.repoName);
-    const ver = meta?.latest_release?.tag || project.version;
-    const asset = meta?.latest_release?.asset_url ? meta.latest_release : null;
-
+function renderProjects() {
+  const host = document.getElementById("project-groups");
+  host.replaceChildren(...projectGroups.map((group) => {
     const row = document.createElement("div");
-    row.className = "ledger-row";
+    row.className = "project-group";
 
-    const nameCol = document.createElement("div");
-    nameCol.className = "ledger-name-col";
+    const label = document.createElement("h3");
+    label.className = "group-label";
+    label.textContent = group.label;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "ledger-trigger";
-    btn.textContent = project.title;
-    btn.setAttribute("aria-label", `${project.title} ${ver} — open technical notes`);
-    btn.addEventListener("click", () => openProjectDrawer(project));
+    const items = document.createElement("div");
+    items.className = "group-items";
 
-    const verSpan = document.createElement("span");
-    verSpan.className = "mono-ver";
-    verSpan.textContent = ver;
+    for (const project of group.projects) {
+      const meta = getRepoMeta(project.repoName);
+      const ver = meta?.latest_release?.tag || project.version;
+      const asset = meta?.latest_release?.asset_url ? meta.latest_release : null;
 
-    const arrow = document.createElement("span");
-    arrow.className = "ledger-arrow";
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "→";
+      const article = document.createElement("article");
+      article.className = "proj-entry";
 
-    nameCol.append(btn, verSpan, arrow);
+      const top = document.createElement("div");
 
-    const summary = document.createElement("p");
-    summary.className = "ledger-summary";
-    summary.textContent = project.shortSummary;
+      const head = document.createElement("div");
+      head.className = "proj-head";
 
-    const right = document.createElement("div");
-    right.className = "ledger-meta";
+      const titleBtn = document.createElement("button");
+      titleBtn.type = "button";
+      titleBtn.className = "proj-title-btn";
+      titleBtn.textContent = project.title;
+      titleBtn.addEventListener("click", () => openProjectDrawer(project));
 
-    const lang = document.createElement("span");
-    lang.textContent = project.language;
-    right.append(lang);
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "proj-meta";
+      metaSpan.textContent = `${ver} · ${project.language}`;
 
-    if (asset && asset.asset_name) {
-      const ext = asset.asset_name.includes(".")
-        ? asset.asset_name.slice(asset.asset_name.lastIndexOf("."))
-        : "";
-      const dl = document.createElement("a");
-      dl.className = "ledger-dl";
-      dl.href = asset.asset_url;
-      dl.target = "_blank";
-      dl.rel = "noopener noreferrer";
-      dl.title = `Download ${asset.asset_name}`;
-      dl.textContent = ext ? `↓ ${ext}` : "↓ release";
-      right.append(dl);
-    } else {
+      head.append(titleBtn, metaSpan);
+
+      const p = document.createElement("p");
+      p.className = "proj-body";
+      appendRichText(p, project.blurb);
+
+      top.append(head, p);
+
+      const links = document.createElement("div");
+      links.className = "proj-links";
+
+      const notesBtn = document.createElement("button");
+      notesBtn.type = "button";
+      notesBtn.className = "text-btn";
+      notesBtn.textContent = "Notes →";
+      notesBtn.addEventListener("click", () => openProjectDrawer(project));
+
       const gh = document.createElement("a");
-      gh.className = "ledger-dl";
+      gh.className = "u-link";
       gh.href = project.repoUrl;
       gh.target = "_blank";
       gh.rel = "noopener noreferrer";
-      gh.textContent = "Source ↗";
-      right.append(gh);
+      gh.textContent = "GitHub ↗";
+
+      links.append(notesBtn, gh);
+
+      if (asset && asset.asset_name) {
+        const ext = asset.asset_name.includes(".")
+          ? asset.asset_name.slice(asset.asset_name.lastIndexOf("."))
+          : "";
+        const size = formatBytes(asset.asset_size);
+        const dl = document.createElement("a");
+        dl.className = "u-link";
+        dl.href = asset.asset_url;
+        dl.target = "_blank";
+        dl.rel = "noopener noreferrer";
+        dl.title = `Download ${asset.asset_name}`;
+        dl.textContent = size ? `Download ${ext} (${size})` : `Download ${ext}`;
+        links.append(dl);
+      } else if (project.releaseUrl) {
+        const relLink = document.createElement("a");
+        relLink.className = "u-link";
+        relLink.href = project.releaseUrl;
+        relLink.target = "_blank";
+        relLink.rel = "noopener noreferrer";
+        relLink.textContent = `Release ${ver} ↗`;
+        links.append(relLink);
+      }
+
+      article.append(top, links);
+      items.append(article);
     }
 
-    row.append(nameCol, summary, right);
+    row.append(label, items);
     return row;
   }));
-
-  const foot = document.getElementById("ledger-foot");
-  const passingCount = openSourceProjects.filter((p) => getRepoMeta(p.repoName)?.ci?.conclusion === "success").length;
-  const dateLabel = formatMonthYear(state.generatedAt);
-  const parts = [];
-  if (passingCount > 0) {
-    parts.push(`${passingCount}/${openSourceProjects.length} passing CI on GitHub Actions`);
-  }
-  if (dateLabel) {
-    parts.push(`updated ${dateLabel}`);
-  }
-  parts.push("click any row for architecture notes and CLI usage");
-  foot.textContent = `${parts.join(" · ")}.`;
 }
 
-function renderCodeBlock(text) {
-  const pre = document.createElement("pre");
-  pre.className = "code-block";
-  const code = document.createElement("code");
+function renderNotes() {
+  const host = document.getElementById("notes-list");
+  host.replaceChildren(...engineeringNotes.map((note) => {
+    const entry = document.createElement("article");
+    entry.className = "note-entry";
 
-  const lines = text.split("\n");
-  lines.forEach((line, idx) => {
-    if (idx > 0) code.append(document.createTextNode("\n"));
-    let last = 0;
-    CODE_TOKEN_RE.lastIndex = 0;
-    let m;
-    while ((m = CODE_TOKEN_RE.exec(line)) !== null) {
-      if (m.index > last) {
-        code.append(document.createTextNode(line.slice(last, m.index)));
-      }
-      const tok = m[0];
-      const span = document.createElement("span");
-      if (tok.startsWith(";") || tok.startsWith("//")) {
-        span.className = "tok-cmt";
-      } else if (tok.startsWith('"')) {
-        span.className = "tok-str";
-      } else if (tok.startsWith("0x")) {
-        span.className = m.index === 0 ? "tok-addr" : "tok-num";
-      } else {
-        span.className = "tok-kw";
-      }
-      span.textContent = tok;
-      code.append(span);
-      last = m.index + tok.length;
+    const aside = document.createElement("div");
+    aside.className = "note-aside";
+
+    const h3 = document.createElement("h3");
+    h3.className = "note-title";
+    h3.textContent = note.title;
+
+    const tags = document.createElement("p");
+    tags.className = "note-tags";
+    tags.textContent = note.tags;
+
+    aside.append(h3, tags);
+
+    const project = allProjects.find((p) => p.id === note.projectId);
+    if (project) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "text-btn note-repo";
+      btn.textContent = `Inspect ${project.title} →`;
+      btn.addEventListener("click", () => openProjectDrawer(project));
+      aside.append(btn);
     }
-    if (last < line.length) {
-      code.append(document.createTextNode(line.slice(last)));
+
+    const prose = document.createElement("div");
+    prose.className = "note-prose";
+    for (const para of note.paragraphs) {
+      const p = document.createElement("p");
+      appendRichText(p, para);
+      prose.append(p);
     }
-  });
 
-  pre.append(code);
-  return pre;
-}
-
-function renderSampleTabs() {
-  const host = document.getElementById("sample-tabs");
-  host.replaceChildren(...outputSamples.map((sample, idx) => {
-    const active = sample.id === state.activeSample;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.role = "tab";
-    btn.id = `tab-${sample.id}`;
-    btn.tabIndex = active ? 0 : -1;
-    btn.setAttribute("aria-selected", String(active));
-    btn.setAttribute("aria-controls", "sample-panel");
-    btn.className = `tab-btn${active ? " active" : ""}`;
-    btn.textContent = sample.label;
-    btn.addEventListener("click", () => selectSample(idx, false));
-    btn.addEventListener("keydown", (e) => handleTablistKeydown(e, outputSamples.length, idx, selectSample));
-    return btn;
+    entry.append(aside, prose);
+    return entry;
   }));
-}
-
-function selectSample(idx, moveFocus) {
-  const sample = outputSamples[(idx + outputSamples.length) % outputSamples.length];
-  state.activeSample = sample.id;
-  renderSampleTabs();
-  renderSamplePanel();
-  if (moveFocus) {
-    document.getElementById(`tab-${sample.id}`)?.focus();
-  }
-}
-
-function renderSamplePanel() {
-  const panel = document.getElementById("sample-panel");
-  const sample = outputSamples.find((s) => s.id === state.activeSample) || outputSamples[0];
-  panel.setAttribute("aria-labelledby", `tab-${sample.id}`);
-
-  const cap = document.createElement("div");
-  cap.className = "sample-caption";
-  const text = document.createElement("span");
-  text.textContent = sample.caption;
-  const meta = document.createElement("span");
-  meta.className = "sample-meta";
-  meta.textContent = sample.meta;
-  cap.append(text, meta);
-
-  const nodes = [cap];
-
-  if (sample.type === "code-pair") {
-    const pair = document.createElement("div");
-    pair.className = "code-pair";
-    for (const pane of sample.panes) {
-      const col = document.createElement("div");
-      col.className = "code-col";
-
-      const head = document.createElement("div");
-      head.className = "code-head";
-      const lbl = document.createElement("span");
-      lbl.className = "code-label";
-      lbl.textContent = pane.label;
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "code-copy";
-      copyBtn.textContent = "Copy";
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(pane.code);
-          copyBtn.textContent = "Copied";
-          showToast(`${pane.label} copied`);
-          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
-        } catch {}
-      });
-      head.append(lbl, copyBtn);
-
-      col.append(head, renderCodeBlock(pane.code));
-      pair.append(col);
-    }
-    nodes.push(pair);
-  } else if (sample.type === "diff-table") {
-    const table = document.createElement("table");
-    table.className = "diff-table";
-
-    const thead = document.createElement("thead");
-    const hr = document.createElement("tr");
-    for (const h of ["Case", "Base", "Cand", "Delta", "p50"]) {
-      const th = document.createElement("th");
-      th.textContent = h;
-      hr.append(th);
-    }
-    thead.append(hr);
-
-    const tbody = document.createElement("tbody");
-    for (const r of sample.rows) {
-      const tr = document.createElement("tr");
-      const c1 = document.createElement("td");
-      c1.className = "case-col";
-      if (r.trace) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "diff-toggle";
-        btn.setAttribute("aria-expanded", String(state.evalTraceOpen));
-        btn.textContent = `${state.evalTraceOpen ? "▾ " : "▸ "}${r.id}`;
-        btn.addEventListener("click", () => {
-          state.evalTraceOpen = !state.evalTraceOpen;
-          renderSamplePanel();
-        });
-        c1.append(btn);
-      } else {
-        c1.textContent = r.id;
-      }
-
-      const c2 = document.createElement("td");
-      c2.textContent = r.base;
-      const c3 = document.createElement("td");
-      c3.textContent = r.cand;
-      const c4 = document.createElement("td");
-      if (r.kind === "regr") c4.className = "delta-regr";
-      if (r.kind === "up") c4.className = "delta-up";
-      c4.textContent = r.delta;
-      const c5 = document.createElement("td");
-      c5.textContent = r.p50;
-      tr.append(c1, c2, c3, c4, c5);
-      tbody.append(tr);
-
-      if (r.trace && state.evalTraceOpen) {
-        const traceTr = document.createElement("tr");
-        traceTr.className = "diff-trace-row";
-        const td = document.createElement("td");
-        td.colSpan = 5;
-        td.textContent = r.trace;
-        traceTr.append(td);
-        tbody.append(traceTr);
-      }
-    }
-    table.append(thead, tbody);
-    nodes.push(table);
-  }
-
-  panel.replaceChildren(...nodes);
 }
 
 async function loadRepos(forceRefresh) {
   const statusEl = document.getElementById("repo-status-text");
-  if (forceRefresh) statusEl.textContent = "Refreshing…";
+  if (forceRefresh) statusEl.textContent = "Refreshing...";
 
   const result = await fetchGitHubState(forceRefresh);
   state.repos = result.repos;
-  state.generatedAt = result.generatedAt;
   renderKiwiHeaderMeta();
-  renderLedger();
+  renderProjects();
 
   if (result.rateLimited) {
-    statusEl.textContent = "Snapshot (rate limited)";
-    showToast("GitHub rate limit reached — showing snapshot");
-  } else if (result.source === "live") {
-    statusEl.textContent = "Live from GitHub";
-    if (forceRefresh) showToast("Updated from GitHub");
+    statusEl.textContent = "Rate limited (snapshot)";
+    showToast("GitHub rate limit reached");
+  } else if (result.source === "live" && forceRefresh) {
+    statusEl.textContent = "Updated";
+    showToast("Release info refreshed");
   } else {
-    statusEl.textContent = "Synced snapshot";
+    statusEl.textContent = "";
   }
 }
 
@@ -487,7 +369,7 @@ function openProjectDrawer(project, updateUrl = true) {
 
   const lead = document.createElement("p");
   lead.className = "sheet-lead";
-  lead.textContent = project.summary || project.shortSummary;
+  lead.textContent = project.summary || project.blurb;
 
   const dl = document.createElement("dl");
   dl.className = "sheet-dl";
@@ -721,7 +603,7 @@ async function copyEmail() {
   try {
     await navigator.clipboard.writeText(profile.email);
     label.textContent = "Copied email";
-    showToast("Email copied to clipboard");
+    showToast("Email copied");
     setTimeout(() => { label.textContent = profile.email; }, 1600);
   } catch {
     window.location.href = `mailto:${profile.email}`;
@@ -729,7 +611,7 @@ async function copyEmail() {
 }
 
 function initScrollSpy() {
-  const ids = ["work", "samples", "about"];
+  const ids = ["kiwitweaks", "projects", "notes", "about"];
   const links = [...document.querySelectorAll(".nav a")];
   let ticking = false;
   const update = () => {

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lukas Seidl — Systems &amp; Security</title>
-  <meta name="description" content="Lukas Seidl builds KiwiTweaks (kiwitweaks.net) for Windows, plus open-source Java/JNI and Rust obfuscators, PE32+ analysis tools, and LLM eval tooling.">
+  <title>Lukas Seidl</title>
+  <meta name="description" content="Lukas Seidl in Salzburg, Austria. Creator of KiwiTweaks for Windows, plus open-source Java/JNI and Rust obfuscators, pe-lens, and evalspec.">
   <meta name="theme-color" content="#0c0d10">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lukas Seidl — Systems &amp; Security">
-  <meta property="og:description" content="Creator of KiwiTweaks (kiwitweaks.net). Rust &amp; Java/JNI obfuscation, PE32+ tooling, Windows internals, and LLM evaluation harnesses.">
+  <meta property="og:title" content="Lukas Seidl">
+  <meta property="og:description" content="Windows internals, JVM bytecode, and binary analysis. Creator of KiwiTweaks (kiwitweaks.net), pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -40,7 +40,7 @@
     "name": "Lukas Seidl",
     "url": "https://kxwie-studios.github.io/",
     "email": "mailto:lukas.seidl1304@icloud.com",
-    "jobTitle": "Systems & Security Developer",
+    "jobTitle": "Systems and Security Developer",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Salzburg",
@@ -58,7 +58,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=16">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -67,8 +67,9 @@
     <div class="wrap header-inner">
       <a class="brand" href="#main-content">Lukas Seidl</a>
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#samples">Samples</a>
+        <a href="#kiwitweaks">KiwiTweaks</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Notes</a>
         <a href="#about">About</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -86,13 +87,13 @@
   <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="wrap">
-        <p class="hero-eyebrow">Salzburg, Austria · Systems &amp; Security</p>
+        <p class="hero-eyebrow">Salzburg, Austria</p>
         <h1 class="hero-name">Lukas Seidl</h1>
         <p class="print-meta">Salzburg, Austria · kiwitweaks.net · github.com/Kxwie-Studios · lukas.seidl1304@icloud.com</p>
         <p class="hero-lead">
-          I build
-          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>
-          for Windows, along with open-source Java/JNI and Rust obfuscators, PE32+ analysis tools, and LLM eval tooling.
+          I spend most of my time inside Windows internals, JVM bytecode, and binary analysis. My main project is
+          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>,
+          a native Windows tuning app written in Rust and Tauri. Everything else on my GitHub grew out of building and protecting it, plus a few side tools I got tired of not having.
         </p>
         <div class="hero-links">
           <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub ↗</a>
@@ -104,7 +105,7 @@
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section" id="kiwitweaks">
       <div class="wrap">
         <div class="feature-head">
           <div class="feature-kicker">
@@ -112,15 +113,18 @@
             <span>KiwiTweaks</span>
             <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
           </div>
-          <h2 class="feature-title">Windows tuning built around local backups and firmware safety.</h2>
+          <h2 class="feature-title">A Windows optimizer that backs up what it touches</h2>
           <p class="feature-copy">
-            358 hardware-filtered tweaks across Registry, services, power plans, and GPU drivers. Reads AMI Aptio IV/V UEFI variables directly inside Windows, pins PCIe MSI-X interrupts, auto-boosts 38 games at 0.50ms timer resolution, and writes every original value to a local SQLite journal and VSS restore point before touching the system.
+            Most Windows "FPS booster" packs are obfuscated batch scripts that wipe random registry keys and leave you reinstalling Windows when a cumulative update hits or Vanguard refuses to start.
+          </p>
+          <p class="feature-copy">
+            I wrote KiwiTweaks in Rust and Tauri so every registry value, service state, power setting, and AMI Aptio BIOS tweak gets saved to a local SQLite journal and a VSS restore point before anything writes. There are 358 hardware-filtered tweaks (134 free, 224 paid), live PCIe MSI-X controls, and an auto-boost mode for 38 games that locks the timer to 0.50ms and reverts cleanly when the game closes.
           </p>
           <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Cloudflare Workers</p>
           <div class="feature-actions">
             <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
             <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Download installer (6.9 MB)</a>
-            <button type="button" class="text-btn" id="kiwi-notes-btn">Architecture notes →</button>
+            <button type="button" class="text-btn" id="kiwi-notes-btn">Technical notes →</button>
           </div>
         </div>
 
@@ -133,32 +137,38 @@
             <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
           </button>
           <figcaption class="shot-cap">
-            <span id="kiwi-shot-caption">Overview — live CPU/GPU telemetry, Auto-Boost, Drift Shield, and stock rollback snapshots.</span>
-            <span class="shot-cap-hint">Hardened with kiwi-vm &amp; kiwi-shield</span>
+            <span id="kiwi-shot-caption">Main view with live hardware telemetry, Auto-Boost, Drift Shield, and local stock backups.</span>
+            <span class="shot-cap-hint">Protected with kiwi-vm &amp; kiwi-shield</span>
           </figcaption>
         </figure>
-
-        <div class="sub-block">
-          <div class="section-bar">
-            <h2 class="section-label">Open Source</h2>
-            <div class="sync-inline">
-              <span class="muted-text" id="repo-status-text">Synced snapshot</span>
-              <button type="button" class="text-btn small" id="refresh-repos">Refresh</button>
-            </div>
-          </div>
-          <div class="ledger" id="oss-ledger" aria-live="polite"></div>
-          <p class="ledger-foot" id="ledger-foot"></p>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="samples">
+    <section class="section" id="projects">
       <div class="wrap">
         <div class="section-bar">
-          <h2 class="section-label">Output Samples</h2>
-          <div class="tabs" id="sample-tabs" role="tablist" aria-label="Output samples"></div>
+          <div>
+            <h2 class="section-label">Open-source projects</h2>
+            <p class="section-sub">Six tools across Java bytecode, Rust Windows internals, binary inspection, and evals. All six build and pass CI on GitHub Actions.</p>
+          </div>
+          <div class="sync-inline">
+            <span class="muted-text" id="repo-status-text"></span>
+            <button type="button" class="text-btn small" id="refresh-repos">Refresh releases</button>
+          </div>
         </div>
-        <div id="sample-panel" role="tabpanel"></div>
+        <div class="project-groups" id="project-groups" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-label">Engineering notes</h2>
+            <p class="section-sub">Three real bugs and trade-offs that shaped how these tools are written.</p>
+          </div>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
       </div>
     </section>
 
@@ -167,20 +177,20 @@
         <div class="about-prose">
           <h2 class="section-label">About</h2>
           <p>
-            Most of my time goes into Windows internals, software protection, and tools that make binaries easier to inspect or harder to tamper with.
+            I'm Lukas Seidl, based in Salzburg, Austria. I like working close to the OS and runtime, mostly in Rust, Java, C, and Python.
           </p>
           <p>
-            The repositories here feed each other: <strong>kiwi-vm</strong> and <strong>kiwi-shield</strong> protect <strong>KiwiTweaks</strong> in production, <strong>Kiwi Guard</strong> chains directly into <strong>Kiwi Native</strong> for layered JVM protection, <strong>pe-lens</strong> inspects PE32+ and .NET executables without <code>unsafe</code> Rust, and <strong>evalspec</strong> tests multi-turn LLM and agent setups against deterministic graders.
+            Most of what is on this page connects together. <code>kiwi-vm</code> and <code>kiwi-shield</code> ship inside KiwiTweaks, Kiwi Guard chains into Kiwi Native, <code>pe-lens</code> is what I use when I need to inspect a Windows binary quickly, and <code>evalspec</code> keeps LLM tool-calling prompts from silently breaking. If you are hiring for reverse engineering, security tooling, or systems work, feel free to email me.
           </p>
         </div>
 
         <dl class="facts">
           <div class="fact-row">
-            <dt>Location</dt>
+            <dt>Based in</dt>
             <dd>Salzburg, Austria</dd>
           </div>
           <div class="fact-row">
-            <dt>Product</dt>
+            <dt>Main project</dt>
             <dd><a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a></dd>
           </div>
           <div class="fact-row">
@@ -188,15 +198,15 @@
             <dd>Rust, Java, C11, TypeScript, Python</dd>
           </div>
           <div class="fact-row">
-            <dt>Verification</dt>
-            <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, release tamper tests</dd>
+            <dt>How I test</dt>
+            <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, parallel <code>--release</code> tamper runs</dd>
           </div>
           <div class="fact-row">
-            <dt>Contact</dt>
+            <dt>Email</dt>
             <dd><a href="mailto:lukas.seidl1304@icloud.com" class="u-link">lukas.seidl1304@icloud.com</a></dd>
           </div>
           <div class="fact-row">
-            <dt>Elsewhere</dt>
+            <dt>Links</dt>
             <dd>
               <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="u-link">GitHub ↗</a>
               <span class="sep no-print">·</span>
@@ -255,6 +265,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=15"></script>
+  <script type="module" src="./src/app.js?v=16"></script>
 </body>
 </html>
