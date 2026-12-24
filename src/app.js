@@ -34,6 +34,22 @@ function init() {
   initScrollSpy();
   loadRepos(false);
   openProjectFromUrl();
+  preloadScreens();
+}
+
+function preloadScreens() {
+  const run = () => {
+    for (let i = 1; i < kiwiScreens.length; i++) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = kiwiScreens[i].src;
+    }
+  };
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(run, { timeout: 1500 });
+  } else {
+    setTimeout(run, 600);
+  }
 }
 
 function applyTheme(theme) {
