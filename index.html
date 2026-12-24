@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lukas Seidl</title>
-  <meta name="description" content="Lukas Seidl in Salzburg, Austria. Creator of KiwiTweaks for Windows, plus open-source Java/JNI and Rust obfuscators, pe-lens, and evalspec.">
+  <meta name="description" content="Lukas Seidl in Salzburg, Austria. Software engineer and cybersecurity specialist (Red Bull, Siconex). Creator of KiwiTweaks, pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
   <meta name="theme-color" content="#0c0d10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lukas Seidl">
-  <meta property="og:description" content="Windows internals, JVM bytecode, and binary analysis. Creator of KiwiTweaks (kiwitweaks.net), pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
+  <meta property="og:description" content="Software engineer and cybersecurity specialist in Salzburg (Red Bull, Siconex). Creator of KiwiTweaks, pe-lens, Kiwi Guard, and Kiwi Native.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {
+      document.documentElement.classList.add("js-motion");
       try {
         var saved = localStorage.getItem("portfolio-theme");
         var theme = saved === "light" || saved === "dark"
@@ -40,12 +41,16 @@
     "name": "Lukas Seidl",
     "url": "https://kxwie-studios.github.io/",
     "email": "mailto:lukas.seidl1304@icloud.com",
-    "jobTitle": "Systems and Security Developer",
+    "jobTitle": "Software Engineer and Cybersecurity Specialist",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Salzburg",
       "addressCountry": "AT"
     },
+    "worksFor": [
+      { "@type": "Organization", "name": "Red Bull" },
+      { "@type": "Organization", "name": "Siconex" }
+    ],
     "sameAs": [
       "https://github.com/Kxwie-Studios",
       "https://kiwitweaks.net"
@@ -58,7 +63,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -67,10 +72,11 @@
     <div class="wrap header-inner">
       <a class="brand" href="#main-content">Lukas Seidl</a>
       <nav class="nav" aria-label="Primary">
+        <a href="#experience">Experience</a>
         <a href="#kiwitweaks">KiwiTweaks</a>
         <a href="#projects">Projects</a>
         <a href="#notes">Notes</a>
-        <a href="#about">About</a>
+        <a href="./cv.html">CV</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
@@ -82,21 +88,22 @@
         </button>
       </nav>
     </div>
+    <div class="read-bar" id="read-bar" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="wrap">
-        <p class="hero-eyebrow">Salzburg, Austria</p>
-        <h1 class="hero-name">Lukas Seidl</h1>
-        <p class="print-meta">Salzburg, Austria · kiwitweaks.net · github.com/Kxwie-Studios · lukas.seidl1304@icloud.com</p>
-        <p class="hero-lead">
-          I spend most of my time inside Windows internals, JVM bytecode, and binary analysis. My main project is
-          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>,
-          a native Windows tuning app written in Rust and Tauri. Everything else on my GitHub grew out of building and protecting it, plus a few side tools I got tired of not having.
+        <p class="hero-eyebrow enter" style="--d: 0ms">Salzburg, Austria</p>
+        <h1 class="hero-name enter" style="--d: 55ms">Lukas Seidl</h1>
+        <p class="hero-lead enter" style="--d: 110ms">
+          Software engineer and cybersecurity specialist. I have worked at Red Bull and Siconex, and spend most of my own time inside Windows internals, JVM bytecode, and binary analysis. My main side product is
+          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>;
+          the open-source repos below grew out of building and protecting it.
         </p>
-        <div class="hero-links">
+        <div class="hero-links enter" style="--d: 165ms">
           <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub ↗</a>
+          <a href="./cv.html" class="btn-line">My CV →</a>
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a>
           <button type="button" id="copy-email-btn" class="text-btn">
             <span id="copy-email-label">lukas.seidl1304@icloud.com</span>
@@ -105,51 +112,63 @@
       </div>
     </section>
 
-    <section class="section" id="kiwitweaks">
+    <section class="section reveal" id="experience">
       <div class="wrap">
-        <div class="feature-head">
-          <div class="feature-kicker">
-            <img src="./assets/kiwi-logo.svg" alt="" width="16" height="16">
-            <span>KiwiTweaks</span>
-            <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
-          </div>
-          <h2 class="feature-title">A Windows optimizer that backs up what it touches</h2>
-          <p class="feature-copy">
-            Most Windows "FPS booster" packs are obfuscated batch scripts that wipe random registry keys and leave you reinstalling Windows when a cumulative update hits or Vanguard refuses to start.
-          </p>
-          <p class="feature-copy">
-            I wrote KiwiTweaks in Rust and Tauri so every registry value, service state, power setting, and AMI Aptio BIOS tweak gets saved to a local SQLite journal and a VSS restore point before anything writes. There are 358 hardware-filtered tweaks (134 free, 224 paid), live PCIe MSI-X controls, and an auto-boost mode for 38 games that locks the timer to 0.50ms and reverts cleanly when the game closes.
-          </p>
-          <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Cloudflare Workers</p>
-          <div class="feature-actions">
-            <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
-            <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Download installer (6.9 MB)</a>
-            <button type="button" class="text-btn" id="kiwi-notes-btn">Technical notes →</button>
-          </div>
+        <div class="exp-layout">
+          <h2 class="section-label">Experience</h2>
+          <div class="exp-list" id="experience-list"></div>
         </div>
-
-        <figure class="shot">
-          <div class="shot-bar">
-            <div class="tabs" id="kiwi-shot-tabs" role="tablist" aria-label="KiwiTweaks screens"></div>
-            <button type="button" class="shot-bar-btn" id="shot-expand-btn">Full size ↗</button>
-          </div>
-          <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
-            <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
-          </button>
-          <figcaption class="shot-cap">
-            <span id="kiwi-shot-caption">Main view with live hardware telemetry, Auto-Boost, Drift Shield, and local stock backups.</span>
-            <span class="shot-cap-hint">Protected with kiwi-vm &amp; kiwi-shield</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section reveal" id="kiwitweaks">
+      <div class="wrap">
+        <div class="kiwi-grid">
+          <div class="kiwi-copy-col">
+            <div class="feature-kicker">
+              <img src="./assets/kiwi-logo.svg" alt="" width="15" height="15">
+              <span>KiwiTweaks</span>
+              <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
+            </div>
+            <h2 class="feature-title">A Windows optimizer that backs up what it touches</h2>
+            <p class="feature-copy">
+              Most Windows "FPS booster" packs are obfuscated batch scripts that wipe random registry keys and leave you reinstalling Windows when an update hits or Vanguard refuses to start.
+            </p>
+            <p class="feature-copy">
+              I wrote KiwiTweaks in Rust and Tauri so every registry value, service, power setting, and AMI Aptio BIOS tweak saves to a local SQLite journal and VSS restore point before writing. It ships 358 hardware-filtered tweaks (134 free, 224 paid), PCIe MSI-X controls, and 0.50ms auto-boost across 38 games.
+            </p>
+            <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Workers</p>
+            <div class="feature-actions">
+              <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
+              <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Installer (6.9 MB)</a>
+              <button type="button" class="text-btn" id="kiwi-notes-btn">Notes <span class="arrow-shift">→</span></button>
+            </div>
+          </div>
+
+          <figure class="shot">
+            <div class="shot-bar">
+              <div class="tabs" id="kiwi-shot-tabs" role="tablist" aria-label="KiwiTweaks screens">
+                <span class="tab-ink" id="kiwi-tab-ink" aria-hidden="true"></span>
+              </div>
+              <button type="button" class="shot-bar-btn" id="shot-expand-btn">Full size ↗</button>
+            </div>
+            <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
+              <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
+            </button>
+            <figcaption class="shot-cap">
+              <span id="kiwi-shot-caption">Live telemetry, Auto-Boost, Drift Shield, and stock rollback backups.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects">
       <div class="wrap">
         <div class="section-bar">
           <div>
             <h2 class="section-label">Open-source projects</h2>
-            <p class="section-sub">Six repositories across JVM bytecode, Rust Windows internals, and tooling. All six pass CI.</p>
+            <p class="section-sub">Six repos across JVM bytecode, Rust Windows internals, and tooling. All six pass CI.</p>
           </div>
           <div class="sync-inline">
             <span class="muted-text" id="repo-status-text"></span>
@@ -160,27 +179,27 @@
       </div>
     </section>
 
-    <section class="section" id="notes">
+    <section class="section reveal" id="notes">
       <div class="wrap">
         <div class="section-bar">
           <div>
             <h2 class="section-label">Engineering notes</h2>
-            <p class="section-sub">Three real bugs and trade-offs that shaped how these tools are written.</p>
+            <p class="section-sub">Three real bugs and trade-offs from building the repos above.</p>
           </div>
         </div>
         <div class="notes-list" id="notes-list"></div>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section reveal" id="about">
       <div class="wrap about-grid">
         <div class="about-prose">
           <h2 class="section-label">About</h2>
           <p>
-            I'm Lukas Seidl, based in Salzburg, Austria. I like working close to the OS and runtime, mostly in Rust, Java, C, and Python.
+            I'm Lukas Seidl, based in Salzburg, Austria. Outside of work at Red Bull and Siconex, I like digging into OS internals, runtimes, and tools in Rust, Java, C, and Python.
           </p>
           <p>
-            Most of what is on this page connects together. <code>kiwi-vm</code> and <code>kiwi-shield</code> ship inside KiwiTweaks, Kiwi Guard chains into Kiwi Native, <code>pe-lens</code> is what I use when I need to inspect a Windows binary quickly, and <code>evalspec</code> keeps LLM tool-calling prompts from silently breaking. If you are hiring for reverse engineering, security tooling, or systems work, feel free to email me.
+            Everything on this page connects together: <code>kiwi-vm</code> and <code>kiwi-shield</code> ship inside KiwiTweaks, Kiwi Guard chains into Kiwi Native, <code>pe-lens</code> is my quick PE32+ inspector, and <code>evalspec</code> catches tool-calling prompt regressions. Email me if you want to talk systems or security roles.
           </p>
         </div>
 
@@ -190,7 +209,11 @@
             <dd>Salzburg, Austria</dd>
           </div>
           <div class="fact-row">
-            <dt>Main project</dt>
+            <dt>Experience</dt>
+            <dd>Red Bull, Siconex</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Product</dt>
             <dd><a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a></dd>
           </div>
           <div class="fact-row">
@@ -202,15 +225,13 @@
             <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, parallel <code>--release</code> tamper runs</dd>
           </div>
           <div class="fact-row">
-            <dt>Email</dt>
-            <dd><a href="mailto:lukas.seidl1304@icloud.com" class="u-link">lukas.seidl1304@icloud.com</a></dd>
-          </div>
-          <div class="fact-row">
-            <dt>Links</dt>
+            <dt>Contact</dt>
             <dd>
+              <a href="mailto:lukas.seidl1304@icloud.com" class="u-link">Email</a>
+              <span class="sep">·</span>
               <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="u-link">GitHub ↗</a>
-              <span class="sep no-print">·</span>
-              <button type="button" class="text-btn no-print" id="print-cv-btn">Print CV</button>
+              <span class="sep">·</span>
+              <a href="./cv.html" class="u-link">My CV →</a>
             </dd>
           </div>
         </dl>
@@ -222,6 +243,8 @@
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> Lukas Seidl</span>
       <span class="footer-links">
+        <a href="./cv.html">CV</a>
+        <span class="sep">·</span>
         <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net</a>
         <span class="sep">·</span>
         <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -265,6 +288,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=17"></script></script>
+  <script type="module" src="./src/app.js?v=18"></script>
 </body>
 </html>

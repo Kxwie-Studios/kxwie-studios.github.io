@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV · Lukas Seidl</title>
+  <meta name="description" content="Curriculum Vitae of Lukas Seidl, Software Engineer and Cybersecurity Specialist in Salzburg, Austria (Red Bull, Siconex, KiwiTweaks).">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="canonical" href="https://kxwie-studios.github.io/cv.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceef2'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./cv.css?v=18">
+</head>
+<body>
+  <header class="cv-bar no-print">
+    <div class="cv-bar-inner">
+      <a href="./index.html" class="cv-back">← Back to portfolio</a>
+      <div class="cv-bar-actions">
+        <button type="button" class="cv-btn" id="cv-theme">Toggle theme</button>
+        <button type="button" class="cv-btn cv-btn-primary" id="cv-print">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv-page">
+    <article class="cv-sheet">
+      <header class="cv-head">
+        <div>
+          <h1>Lukas Seidl</h1>
+          <p class="cv-role">Software Engineer · Junior Developer · Cybersecurity Specialist</p>
+        </div>
+        <div class="cv-contact">
+          <span>Salzburg, Austria</span>
+          <a href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
+          <span>
+            <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios</a>
+            ·
+            <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net</a>
+          </span>
+          <a href="https://kxwie-studios.github.io/" target="_blank" rel="noopener noreferrer">kxwie-studios.github.io</a>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2>Summary</h2>
+        <p class="cv-summary">
+          Software engineer and cybersecurity specialist based in Salzburg with industry experience at Red Bull and Siconex. Focuses on Windows internals, binary analysis, Java/JNI and Rust obfuscation, and native desktop and web systems.
+        </p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Experience</h2>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Red Bull</h3>
+            <span class="cv-loc">Salzburg</span>
+          </div>
+          <p class="cv-sub">Software Engineer · Junior Developer · Cybersecurity Specialist</p>
+          <p class="cv-desc">Software development, engineering, and cybersecurity work.</p>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Siconex</h3>
+            <span class="cv-loc">Austria</span>
+          </div>
+          <p class="cv-sub">Software Engineer · Junior Developer · Cybersecurity Specialist</p>
+          <p class="cv-desc">Software engineering, development, and security engineering.</p>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>KiwiTweaks <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="cv-inline-link">(kiwitweaks.net)</a></h3>
+            <span class="cv-loc">Independent · v2.5.0</span>
+          </div>
+          <p class="cv-sub">Creator &amp; Maintainer · Rust, Tauri v2, Win32 / UEFI, React 19, Next.js 16, Cloudflare Workers</p>
+          <ul class="cv-list">
+            <li>Built a native Windows 10/11 tuning app with 358 hardware-filtered tweaks across Registry, services, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS, snapshotting every original setting into a local WAL SQLite journal and VSS restore point before writing.</li>
+            <li>Implemented live AMI Aptio IV/V UEFI NVRAM diffing, Universal Firmware Mode keeping Secure Boot/TPM 2.0/HVCI intact, PCIe MSI-X and IRQ controls, 0.50ms auto-boost across 38 games, and runtime hardening via <code>kiwi-vm</code> and <code>kiwi-shield</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Selected open-source projects</h2>
+        <div class="cv-projects">
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/pe-lens" target="_blank" rel="noopener noreferrer"><strong>pe-lens</strong></a>
+              <span>v2.3.0 · Rust</span>
+            </div>
+            <p>Zero-unsafe PE32+ workstation and local browser UI with x86/x64/ARM64 entry-point disasm, IAT resolution, clickable CFG SVG, .NET CLR BSJB metadata, wildcard byte search, and YARA export.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-guard" target="_blank" rel="noopener noreferrer"><strong>Kiwi Guard</strong></a>
+              <span>v2.4.0 · Java 17+ / ASM 9</span>
+            </div>
+            <p>22-pass bytecode obfuscator with lazy <code>jrt:/</code> resolution, ConstantDynamic strings, state-machine CFF, Mixin/Fabric/Quilt/NeoForge guards, <code>CheckClassAdapter</code> verification, and ProGuard stack-trace retracing.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-native" target="_blank" rel="noopener noreferrer"><strong>Kiwi Native</strong></a>
+              <span>v1.3.0 · Java / C11 JNI</span>
+            </div>
+            <p>Compiles JVM bytecode to parallel C11 JNI units with private <code>$kn_cd_*</code>/<code>$kn_id_*</code> bridges for invokedynamic/condy, atomic handle caching, and loop frame compaction verified under <code>-Xcheck:jni</code>.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-vm" target="_blank" rel="noopener noreferrer"><strong>kiwi-vm</strong></a>
+              <span>v1.3.0 · Rust</span>
+            </div>
+            <p>Build-secret polymorphic bytecode VM (BLAKE3 opcodes, S-boxes, keystreams, MBA) where tamper bits fold into an ARX poison word so derived keys silently diverge with no branch to patch.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-shield" target="_blank" rel="noopener noreferrer"><strong>kiwi-shield</strong></a>
+              <span>v1.3.0 · Rust / Win32</span>
+            </div>
+            <p>Zero-unsafe AST CFG flattener (<code>#[kiwi_obf]</code>) and Windows anti-tamper crate with <code>LdrLockLoaderLock</code> + <code>LdrAddRefDll</code> PEB pinning, <code>ntdll</code> syscall and Segment Heap checks, and CNG TPM 2.0 DPoP signing.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/evalspec" target="_blank" rel="noopener noreferrer"><strong>evalspec</strong></a>
+              <span>v2.0.0 · Python</span>
+            </div>
+            <p>Zero-dependency LLM and agent eval runner with OpenAI, Anthropic, Gemini, and Ollama adapters, multi-turn mock tool loops, SQLite caching, USD cost caps, and standalone HTML diff reports.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Technical skills</h2>
+        <dl class="cv-skills">
+          <div>
+            <dt>Languages</dt>
+            <dd>Rust, Java (17/21/25), C11, TypeScript, Python, SQL</dd>
+          </div>
+          <div>
+            <dt>Systems &amp; security</dt>
+            <dd>Win32 / NTAPI, PE32+ / .NET internals, x86_64 &amp; ARM64 disasm, JVM bytecode (ASM 9), JNI, TPM 2.0, UEFI / AMI Aptio, YARA</dd>
+          </div>
+          <div>
+            <dt>Desktop &amp; web</dt>
+            <dd>Tauri v2, React 19, Next.js 16, Cloudflare Workers (Hono, Drizzle, PostgreSQL), SQLite WAL</dd>
+          </div>
+          <div>
+            <dt>Verification</dt>
+            <dd>GitHub Actions CI (Windows &amp; Linux), <code>-Xcheck:jni</code>, zero-unsafe Clippy lints, parallel <code>--release</code> red-team suites</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    document.getElementById("cv-print").addEventListener("click", function () {
+      window.print();
+    });
+    document.getElementById("cv-theme").addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      var next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

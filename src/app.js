@@ -1,12 +1,13 @@
 import {
   allProjects,
   engineeringNotes,
+  experience,
   kiwiScreens,
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=16";
-import { fetchGitHubState } from "./github.js?v=16";
+} from "./data.js?v=18";
+import { fetchGitHubState } from "./github.js?v=18";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
@@ -22,12 +23,15 @@ const state = {
 
 function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
+  renderExperience();
   renderKiwiShotTabs();
-  renderKiwiShot();
+  renderKiwiShot(false);
   renderProjects();
   renderNotes();
   bindEvents();
   initScrollSpy();
+  initReadBar();
+  initReveal();
   loadRepos(false);
   openProjectFromUrl();
   preloadScreens();
@@ -108,9 +112,39 @@ function handleTablistKeydown(e, count, currentIdx, onSelect) {
   }
 }
 
+function renderExperience() {
+  const host = document.getElementById("experience-list");
+  host.replaceChildren(...experience.map((item) => {
+    const row = document.createElement("div");
+    row.className = "exp-row";
+
+    const org = document.createElement("span");
+    org.className = "exp-org";
+    org.textContent = item.company;
+
+    const col = document.createElement("div");
+    col.className = "exp-role-col";
+    const role = document.createElement("p");
+    role.className = "exp-role";
+    role.textContent = item.role;
+    const desc = document.createElement("p");
+    desc.className = "exp-desc";
+    desc.textContent = item.summary;
+    col.append(role, desc);
+
+    const loc = document.createElement("span");
+    loc.className = "exp-loc";
+    loc.textContent = item.location;
+
+    row.append(org, col, loc);
+    return row;
+  }));
+}
+
 function renderKiwiShotTabs() {
   const host = document.getElementById("kiwi-shot-tabs");
-  host.replaceChildren(...kiwiScreens.map((screen, idx) => {
+  const ink = document.getElementById("kiwi-tab-ink");
+  const btns = kiwiScreens.map((screen, idx) => {
     const active = idx === state.activeScreenIdx;
     const btn = document.createElement("button");
     btn.type = "button";
@@ -123,25 +157,46 @@ function renderKiwiShotTabs() {
     btn.addEventListener("click", () => selectKiwiScreen(idx, false));
     btn.addEventListener("keydown", (e) => handleTablistKeydown(e, kiwiScreens.length, idx, selectKiwiScreen));
     return btn;
-  }));
+  });
+  host.replaceChildren(...btns, ink);
+  requestAnimationFrame(positionTabInk);
+}
+
+function positionTabInk() {
+  const ink = document.getElementById("kiwi-tab-ink");
+  const active = document.getElementById(`kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`);
+  if (!ink || !active) return;
+  ink.style.width = `${active.offsetWidth}px`;
+  ink.style.transform = `translateX(${active.offsetLeft}px)`;
 }
 
 function selectKiwiScreen(idx, moveFocus) {
-  state.activeScreenIdx = (idx + kiwiScreens.length) % kiwiScreens.length;
+  const next = (idx + kiwiScreens.length) % kiwiScreens.length;
+  if (next === state.activeScreenIdx) return;
+  state.activeScreenIdx = next;
   renderKiwiShotTabs();
-  renderKiwiShot();
+  renderKiwiShot(true);
   if (moveFocus) {
     document.getElementById(`kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`)?.focus();
   }
 }
 
-function renderKiwiShot() {
+function renderKiwiShot(animate) {
   const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
   const img = document.getElementById("kiwi-shot-img");
   const cap = document.getElementById("kiwi-shot-caption");
   if (img) {
-    img.src = screen.src;
-    img.alt = screen.alt;
+    if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      img.classList.add("is-swapping");
+      setTimeout(() => {
+        img.src = screen.src;
+        img.alt = screen.alt;
+        img.classList.remove("is-swapping");
+      }, 95);
+    } else {
+      img.src = screen.src;
+      img.alt = screen.alt;
+    }
   }
   if (cap) cap.textContent = screen.caption;
   syncLightboxMedia();
@@ -169,7 +224,7 @@ function renderKiwiHeaderMeta() {
   if (dlEl && rel?.asset_url) {
     dlEl.href = rel.asset_url;
     const size = formatBytes(rel.asset_size);
-    dlEl.textContent = size ? `Download installer (${size})` : "Download installer";
+    dlEl.textContent = size ? `Installer (${size})` : "Installer";
   }
 }
 
@@ -223,7 +278,11 @@ function renderProjects() {
       const notesBtn = document.createElement("button");
       notesBtn.type = "button";
       notesBtn.className = "text-btn";
-      notesBtn.textContent = "Notes →";
+      notesBtn.append(document.createTextNode("Notes "));
+      const arrow = document.createElement("span");
+      arrow.className = "arrow-shift";
+      arrow.textContent = "→";
+      notesBtn.append(arrow);
       notesBtn.addEventListener("click", () => openProjectDrawer(project));
 
       const gh = document.createElement("a");
@@ -291,7 +350,11 @@ function renderNotes() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "text-btn note-repo";
-      btn.textContent = `Inspect ${project.title} →`;
+      btn.append(document.createTextNode(`Inspect ${project.title} `));
+      const arr = document.createElement("span");
+      arr.className = "arrow-shift";
+      arr.textContent = "→";
+      btn.append(arr);
       btn.addEventListener("click", () => openProjectDrawer(project));
       aside.append(btn);
     }
@@ -611,12 +674,12 @@ async function copyEmail() {
 }
 
 function initScrollSpy() {
-  const ids = ["kiwitweaks", "projects", "notes", "about"];
-  const links = [...document.querySelectorAll(".nav a")];
+  const ids = ["experience", "kiwitweaks", "projects", "notes"];
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   let ticking = false;
   const update = () => {
     ticking = false;
-    const pos = window.scrollY + 120;
+    const pos = window.scrollY + 110;
     let active = "";
     for (const id of ids) {
       const el = document.getElementById(id);
@@ -633,6 +696,45 @@ function initScrollSpy() {
   update();
 }
 
+function initReadBar() {
+  const bar = document.getElementById("read-bar");
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
+}
+
+function initReveal() {
+  const nodes = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    nodes.forEach((n) => n.classList.add("visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+  );
+  nodes.forEach((n) => io.observe(n));
+}
+
 function bindEvents() {
   document.getElementById("theme-toggle").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
@@ -641,7 +743,6 @@ function bindEvents() {
   document.getElementById("copy-email-btn").addEventListener("click", copyEmail);
   document.getElementById("kiwi-notes-btn").addEventListener("click", () => openProjectDrawer(kiwiTweaks));
   document.getElementById("refresh-repos").addEventListener("click", () => loadRepos(true));
-  document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 
   document.getElementById("drawer-close").addEventListener("click", () => closeDrawer());
   document.getElementById("drawer-backdrop").addEventListener("click", () => closeDrawer());
@@ -668,6 +769,8 @@ function bindEvents() {
     }
     trapFocus(e.currentTarget, e);
   });
+
+  window.addEventListener("resize", positionTabInk);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
