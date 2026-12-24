@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#08090a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lukas Seidl">
-  <meta property="og:description" content="Systems, reverse engineering, and applied AI developer in Salzburg, Austria. Java &amp; Rust obfuscators, PE32+ binary analysis, and LLM evaluation tooling.">
+  <meta property="og:description" content="Systems, reverse engineering, and applied AI developer in Salzburg, Austria. Java/JNI &amp; Rust obfuscators, PE32+ binary analysis, and LLM evaluation tooling.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <header class="header">
@@ -31,15 +31,26 @@
         <a href="#certificates">Certificates</a>
       </nav>
 
-      <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/>
-          <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick menu (Ctrl+K)">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
+            <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <span>Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <nav class="mobile-nav container" aria-label="Mobile sections">
       <a href="#projects">Projects</a>
@@ -47,12 +58,17 @@
       <a href="#focus">Focus</a>
       <a href="#certificates">Certificates</a>
     </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
     <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container">
-        <p class="hero-meta">Salzburg, Austria &middot; Owner of Kiwi Tweaks &middot; Rust · Java · C · Python</p>
+        <div class="hero-status">
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Salzburg, Austria</span>
+          <span class="hero-meta-text">Owner of Kiwi Tweaks &middot; Systems, Security &amp; Applied AI</span>
+        </div>
         <h1 class="hero-title">Lukas Seidl</h1>
         <p class="hero-lead" id="hero-bio"></p>
 
@@ -73,22 +89,44 @@
             </svg>
             <span id="copy-email-label">lukas.seidl1304@icloud.com</span>
           </button>
-          <a class="hero-link" href="#projects">Projects ↓</a>
+          <a class="hero-link" href="#projects">Explore work ↓</a>
+        </div>
+
+        <div class="hero-strip" aria-label="Snapshot">
+          <div class="strip-cell">
+            <span class="strip-k">Open Source</span>
+            <span class="strip-v"><span id="stat-repos">6</span> public tools</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-k">Languages</span>
+            <span class="strip-v">Rust · Java · C · Python</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-k">Focus</span>
+            <span class="strip-v">Obfuscation · RE · AI</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-k">Releases</span>
+            <span class="strip-v">CI-verified binaries</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section reveal" id="projects">
       <div class="container">
         <div class="section-head">
-          <h2>Projects</h2>
-          <span class="section-note">Select a project for technical notes</span>
+          <div>
+            <h2>Projects</h2>
+            <p class="section-sub">Select any card for architecture notes and quick-start commands</p>
+          </div>
+          <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by domain"></div>
         </div>
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="repositories">
+    <section class="section reveal" id="repositories">
       <div class="container">
         <div class="section-head">
           <h2>Open Source</h2>
@@ -111,7 +149,7 @@
               <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
               <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
             </svg>
-            <input type="search" id="repo-search" placeholder="Search repositories…" autocomplete="off">
+            <input type="search" id="repo-search" placeholder="Search repositories… (press /)" autocomplete="off">
           </label>
           <div class="filter-group" id="repo-lang-filters" role="group" aria-label="Filter repositories by language"></div>
         </div>
@@ -120,7 +158,7 @@
       </div>
     </section>
 
-    <section class="section" id="focus">
+    <section class="section reveal" id="focus">
       <div class="container">
         <div class="section-head">
           <h2>Focus</h2>
@@ -130,7 +168,7 @@
       </div>
     </section>
 
-    <section class="section" id="certificates">
+    <section class="section reveal" id="certificates">
       <div class="container">
         <div class="section-head">
           <h2>Certificates</h2>
@@ -140,7 +178,7 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact">
+    <section class="section reveal contact" id="contact">
       <div class="container contact-row">
         <div>
           <h2>Get in touch</h2>
@@ -157,7 +195,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> Lukas Seidl</span>
-      <span>Salzburg, Austria</span>
+      <span class="footer-hint">Salzburg, Austria &middot; Press <kbd>Ctrl K</kbd> to jump</span>
     </div>
   </footer>
 
@@ -174,6 +212,20 @@
     <div class="sheet-body" id="drawer-body"></div>
   </aside>
 
-  <script type="module" src="./src/app.js?v=6"></script>
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command menu" data-open="false" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-head">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
+          <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="cmd-input" placeholder="Search projects, sections, or actions…" autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=7"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { certificates, featuredProjects, focusAreas, profile } from "./data.js?v=6";
-import { fetchGitHubState } from "./github.js?v=6";
+import { certificates, featuredProjects, focusAreas, profile, repoReleases } from "./data.js?v=7";
+import { fetchGitHubState } from "./github.js?v=7";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -21,9 +21,12 @@ const FOCUS_ICONS = {
 
 const state = {
   repos: [],
+  projectDomain: "All",
   repoQuery: "",
   repoLang: "All",
   certTrack: "All",
+  cmdQuery: "",
+  cmdIndex: 0,
   lastFocused: null
 };
 
@@ -32,6 +35,8 @@ function init() {
   renderStatic();
   bindEvents();
   initScrollSpy();
+  initScrollProgress();
+  initReveal();
   loadRepositories(false);
 }
 
@@ -61,17 +66,40 @@ function attachSheen(el) {
 function renderStatic() {
   document.getElementById("hero-bio").textContent = profile.bio;
   document.getElementById("year").textContent = String(new Date().getFullYear());
+  renderProjectFilters();
   renderProjects();
   renderFocus();
   renderCertificateFilters();
   renderCertificates();
 }
 
+function renderProjectFilters() {
+  const container = document.getElementById("project-filters");
+  const domains = ["All", ...new Set(featuredProjects.map((p) => p.domain))];
+  container.replaceChildren(...domains.map((domain) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `filter-pill${state.projectDomain === domain ? " active" : ""}`;
+    btn.textContent = domain;
+    btn.addEventListener("click", () => {
+      state.projectDomain = domain;
+      renderProjectFilters();
+      renderProjects();
+    });
+    return btn;
+  }));
+}
+
 function renderProjects() {
   const grid = document.getElementById("project-grid");
-  grid.replaceChildren(...featuredProjects.map((project) => {
+  const filtered = state.projectDomain === "All"
+    ? featuredProjects
+    : featuredProjects.filter((p) => p.domain === state.projectDomain);
+
+  grid.replaceChildren(...filtered.map((project, idx) => {
+    const isWide = Boolean(project.wide) && (state.projectDomain === "All" || (filtered.length % 2 === 1 && idx === filtered.length - 1));
     const card = document.createElement("article");
-    card.className = `surface-card project-card${project.wide ? " project-card--wide" : ""}`;
+    card.className = `surface-card project-card${isWide ? " project-card--wide" : ""}`;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `${project.title} — ${project.category}`);
@@ -84,12 +112,14 @@ function renderProjects() {
     role.textContent = project.category;
 
     const version = document.createElement("span");
-    version.className = "project-version";
+    version.className = `project-version${project.version === "Active" ? " active" : ""}`;
     version.textContent = project.version;
 
     top.append(role, version);
 
     const body = document.createElement("div");
+    body.className = "project-body";
+
     const h3 = document.createElement("h3");
     h3.className = "project-title";
     h3.textContent = project.title;
@@ -123,7 +153,11 @@ function renderProjects() {
     source.textContent = "GitHub ↗";
     source.addEventListener("click", (e) => e.stopPropagation());
 
-    links.append(source);
+    const inspect = document.createElement("span");
+    inspect.className = "card-inspect";
+    inspect.textContent = "Notes →";
+
+    links.append(source, inspect);
     foot.append(tags, links);
     card.append(body, foot);
 
@@ -148,9 +182,18 @@ function renderFocus() {
 
     const body = document.createElement("div");
 
+    const head = document.createElement("div");
+    head.className = "focus-card-head";
+
     const icon = document.createElement("div");
     icon.className = "focus-icon";
     icon.innerHTML = FOCUS_ICONS[area.icon] || FOCUS_ICONS.cpu;
+
+    const idx = document.createElement("span");
+    idx.className = "focus-index";
+    idx.textContent = area.index;
+
+    head.append(icon, idx);
 
     const h3 = document.createElement("h3");
     h3.textContent = area.title;
@@ -159,7 +202,7 @@ function renderFocus() {
     summary.className = "focus-summary";
     summary.textContent = area.summary;
 
-    body.append(icon, h3, summary);
+    body.append(head, h3, summary);
 
     const chips = document.createElement("div");
     chips.className = "focus-chips";
@@ -210,7 +253,7 @@ function renderCertificates() {
   grid.replaceChildren(...filtered.map((cert) => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "surface-card cert-card";
+    card.className = `surface-card cert-card cert-card--${cert.status}`;
 
     const body = document.createElement("div");
 
@@ -279,6 +322,11 @@ async function loadRepositories(forceRefresh) {
   const result = await fetchGitHubState(forceRefresh);
   state.repos = result.repos;
 
+  const statRepos = document.getElementById("stat-repos");
+  if (statRepos) {
+    statRepos.textContent = String(result.repos.length);
+  }
+
   renderRepoLanguageFilters();
   renderRepositories();
 
@@ -344,6 +392,9 @@ function renderRepositories() {
     row.target = "_blank";
     row.rel = "noopener noreferrer";
 
+    const nameWrap = document.createElement("div");
+    nameWrap.className = "repo-name-wrap";
+
     const name = document.createElement("span");
     name.className = "repo-name";
     name.append(document.createTextNode(repo.name));
@@ -352,6 +403,16 @@ function renderRepositories() {
     arrow.className = "repo-arrow";
     arrow.textContent = "↗";
     name.append(arrow);
+
+    nameWrap.append(name);
+
+    const relTag = repoReleases[repo.name.toLowerCase()];
+    if (relTag) {
+      const badge = document.createElement("span");
+      badge.className = "repo-ver";
+      badge.textContent = relTag;
+      nameWrap.append(badge);
+    }
 
     const desc = document.createElement("p");
     desc.className = "repo-desc";
@@ -378,7 +439,7 @@ function renderRepositories() {
     updated.textContent = formatMonthYear(repo.pushed_at);
     meta.append(updated);
 
-    row.append(name, desc, meta);
+    row.append(nameWrap, desc, meta);
     return row;
   }));
 }
@@ -407,6 +468,7 @@ function openProjectDrawer(project) {
   for (const [k, v] of [
     ["Role", project.role],
     ["Version", project.version],
+    ["Domain", project.domain],
     ["Stack", project.stack.join(", ")]
   ]) {
     const item = document.createElement("div");
@@ -421,6 +483,34 @@ function openProjectDrawer(project) {
     meta.append(item);
   }
 
+  const children = [title, summary, meta];
+
+  if (project.quickCommand) {
+    const cmdBox = document.createElement("div");
+    cmdBox.className = "sheet-section";
+    const h4 = document.createElement("h4");
+    h4.textContent = "Quick Start";
+    const row = document.createElement("div");
+    row.className = "cmd-snippet";
+    const code = document.createElement("code");
+    code.textContent = project.quickCommand;
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "cmd-copy";
+    copyBtn.textContent = "Copy";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(project.quickCommand);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+      } catch {
+      }
+    });
+    row.append(code, copyBtn);
+    cmdBox.append(h4, row);
+    children.push(cmdBox);
+  }
+
   const notes = document.createElement("div");
   notes.className = "sheet-section";
   const h4 = document.createElement("h4");
@@ -433,6 +523,7 @@ function openProjectDrawer(project) {
     ul.append(li);
   }
   notes.append(h4, ul);
+  children.push(notes);
 
   const actions = document.createElement("div");
   actions.className = "sheet-actions";
@@ -455,7 +546,8 @@ function openProjectDrawer(project) {
     actions.append(relBtn);
   }
 
-  body.replaceChildren(title, summary, meta, notes, actions);
+  children.push(actions);
+  body.replaceChildren(...children);
   showDrawer();
 }
 
@@ -523,6 +615,7 @@ function openCertificateDrawer(cert) {
 }
 
 function showDrawer() {
+  closeCommandPalette();
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const backdrop = document.getElementById("drawer-backdrop");
   const drawer = document.getElementById("detail-drawer");
@@ -542,6 +635,156 @@ function closeDrawer() {
   backdrop.setAttribute("aria-hidden", "true");
   drawer.setAttribute("data-open", "false");
   drawer.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  state.lastFocused?.focus();
+  state.lastFocused = null;
+}
+
+function buildCommands() {
+  const list = [];
+  for (const p of featuredProjects) {
+    list.push({
+      group: "Projects",
+      label: p.title,
+      hint: `${p.category} · ${p.version}`,
+      keywords: `${p.title} ${p.category} ${p.stack.join(" ")} ${p.version}`,
+      run: () => openProjectDrawer(p)
+    });
+  }
+  list.push(
+    {
+      group: "Navigate",
+      label: "Jump to Projects",
+      hint: "#projects",
+      keywords: "projects work portfolio",
+      run: () => scrollToSection("projects")
+    },
+    {
+      group: "Navigate",
+      label: "Jump to Open Source",
+      hint: "#repositories",
+      keywords: "open source repositories github",
+      run: () => scrollToSection("repositories")
+    },
+    {
+      group: "Navigate",
+      label: "Jump to Focus",
+      hint: "#focus",
+      keywords: "focus stack skills",
+      run: () => scrollToSection("focus")
+    },
+    {
+      group: "Navigate",
+      label: "Jump to Certificates",
+      hint: "#certificates",
+      keywords: "certificates credentials tracks",
+      run: () => scrollToSection("certificates")
+    },
+    {
+      group: "Actions",
+      label: "Copy email address",
+      hint: profile.email,
+      keywords: "email contact copy mail",
+      run: () => copyEmail()
+    },
+    {
+      group: "Actions",
+      label: "Open GitHub profile",
+      hint: "github.com/Kxwie-Studios ↗",
+      keywords: "github profile kxwie studios",
+      run: () => window.open(profile.githubUrl, "_blank", "noopener,noreferrer")
+    },
+    {
+      group: "Actions",
+      label: "Toggle Dark / Light theme",
+      hint: "Appearance",
+      keywords: "theme dark light mode appearance",
+      run: () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "light" ? "dark" : "light");
+      }
+    }
+  );
+  return list;
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function filteredCommands() {
+  const q = state.cmdQuery.trim().toLowerCase();
+  const all = buildCommands();
+  if (!q) return all;
+  return all.filter((c) => `${c.group} ${c.label} ${c.hint} ${c.keywords}`.toLowerCase().includes(q));
+}
+
+function renderCommandList() {
+  const listEl = document.getElementById("cmd-list");
+  const items = filteredCommands();
+  if (state.cmdIndex >= items.length) state.cmdIndex = 0;
+  if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No matching commands.";
+    listEl.replaceChildren(empty);
+    return;
+  }
+
+  let lastGroup = "";
+  const nodes = [];
+  items.forEach((item, idx) => {
+    if (item.group !== lastGroup) {
+      lastGroup = item.group;
+      const heading = document.createElement("div");
+      heading.className = "cmd-group";
+      heading.textContent = item.group;
+      nodes.push(heading);
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `cmd-item${idx === state.cmdIndex ? " active" : ""}`;
+    const lbl = document.createElement("span");
+    lbl.className = "cmd-item-label";
+    lbl.textContent = item.label;
+    const hint = document.createElement("span");
+    hint.className = "cmd-item-hint";
+    hint.textContent = item.hint;
+    btn.append(lbl, hint);
+    btn.addEventListener("mouseenter", () => {
+      state.cmdIndex = idx;
+      listEl.querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("active", i === idx));
+    });
+    btn.addEventListener("click", () => {
+      closeCommandPalette();
+      item.run();
+    });
+    nodes.push(btn);
+  });
+  listEl.replaceChildren(...nodes);
+}
+
+function openCommandPalette() {
+  closeDrawer();
+  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  state.cmdQuery = "";
+  state.cmdIndex = 0;
+  const modal = document.getElementById("cmd-modal");
+  const input = document.getElementById("cmd-input");
+  input.value = "";
+  renderCommandList();
+  modal.setAttribute("data-open", "true");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  input.focus();
+}
+
+function closeCommandPalette() {
+  const modal = document.getElementById("cmd-modal");
+  if (!modal || modal.getAttribute("data-open") !== "true") return;
+  modal.setAttribute("data-open", "false");
+  modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   state.lastFocused?.focus();
   state.lastFocused = null;
@@ -585,11 +828,72 @@ function initScrollSpy() {
   }
 }
 
+function initScrollProgress() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = `${pct.toFixed(2)}%`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function initReveal() {
+  const nodes = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    nodes.forEach((n) => n.classList.add("visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.06 }
+  );
+  nodes.forEach((n) => io.observe(n));
+}
+
 function bindEvents() {
   document.getElementById("theme-toggle").addEventListener("click", (e) => {
     const current = document.documentElement.getAttribute("data-theme");
     applyTheme(current === "light" ? "dark" : "light");
     e.currentTarget.blur();
+  });
+
+  document.getElementById("cmd-trigger").addEventListener("click", openCommandPalette);
+  document.getElementById("cmd-modal").addEventListener("click", (e) => {
+    if (e.target.id === "cmd-modal") closeCommandPalette();
+  });
+
+  const cmdInput = document.getElementById("cmd-input");
+  cmdInput.addEventListener("input", (e) => {
+    state.cmdQuery = e.target.value;
+    state.cmdIndex = 0;
+    renderCommandList();
+  });
+  cmdInput.addEventListener("keydown", (e) => {
+    const items = filteredCommands();
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      state.cmdIndex = items.length ? (state.cmdIndex + 1) % items.length : 0;
+      renderCommandList();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      state.cmdIndex = items.length ? (state.cmdIndex - 1 + items.length) % items.length : 0;
+      renderCommandList();
+    } else if (e.key === "Enter" && items[state.cmdIndex]) {
+      e.preventDefault();
+      const chosen = items[state.cmdIndex];
+      closeCommandPalette();
+      chosen.run();
+    }
   });
 
   document.getElementById("copy-email-btn").addEventListener("click", copyEmail);
@@ -607,7 +911,18 @@ function bindEvents() {
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
 
   document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const modal = document.getElementById("cmd-modal");
+      if (modal.getAttribute("data-open") === "true") {
+        closeCommandPalette();
+      } else {
+        openCommandPalette();
+      }
+      return;
+    }
     if (e.key === "Escape") {
+      closeCommandPalette();
       closeDrawer();
       return;
     }
