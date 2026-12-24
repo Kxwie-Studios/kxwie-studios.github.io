@@ -10,7 +10,7 @@ import { fetchGitHubState } from "./github.js?v=16";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
-const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|CheckClassAdapter|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf\]|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|NCryptOpenStorageProvider|RtlAllocateHeap|FindWindowA|0xC0000005|user32\.dll|ntdll|kn_ptr_load|kn_compact_frame|derive_release_key|kiwi-guard --preset=strong|Err\(Tampered\)|if \(tampered\) return Err\(\.\.\.\)|ConstantDynamic|invokedynamic|jclass|jmethodID|--release|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
+const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|CheckClassAdapter|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf\]|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|NCryptOpenStorageProvider|RtlAllocateHeap|FindWindowA|0xC0000005|user32\.dll|ntdll|kn_ptr_load|kn_compact_frame|derive_release_key|--preset=strong|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|--release|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
 
 const state = {
   repos: [],
