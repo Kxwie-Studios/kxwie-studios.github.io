@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI</title>
-  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Creator of KiwiTweaks (kiwitweaks.net) and author of pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
-  <meta name="theme-color" content="#090b0f">
+  <title>Lukas Seidl — Systems &amp; Security</title>
+  <meta name="description" content="Lukas Seidl builds KiwiTweaks (kiwitweaks.net) for Windows, plus open-source Java/JNI and Rust obfuscators, PE32+ analysis tools, and LLM eval tooling.">
+  <meta name="theme-color" content="#0c0d10">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI">
-  <meta property="og:description" content="Creator of KiwiTweaks (kiwitweaks.net). Rust &amp; Java/JNI obfuscation, PE32+ reverse-engineering tooling, Windows optimization &amp; anti-tamper, and LLM evaluation harnesses.">
+  <meta property="og:title" content="Lukas Seidl — Systems &amp; Security">
+  <meta property="og:description" content="Creator of KiwiTweaks (kiwitweaks.net). Rust &amp; Java/JNI obfuscation, PE32+ tooling, Windows internals, and LLM evaluation harnesses.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -16,13 +16,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <link rel="canonical" href="https://kxwie-studios.github.io/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2334d399' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceff4'%3ELS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceef2'%3ELS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     (function () {
-      document.documentElement.classList.add("js-anim");
       try {
         var saved = localStorage.getItem("portfolio-theme");
         var theme = saved === "light" || saved === "dark"
@@ -30,7 +29,7 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fbfcfd" : "#090b0f");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#0c0d10");
       } catch (e) {}
     })();
   </script>
@@ -41,7 +40,7 @@
     "name": "Lukas Seidl",
     "url": "https://kxwie-studios.github.io/",
     "email": "mailto:lukas.seidl1304@icloud.com",
-    "jobTitle": "Systems, Reverse Engineering & Applied AI Developer",
+    "jobTitle": "Systems & Security Developer",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Salzburg",
@@ -59,266 +58,187 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <header class="header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Lukas Seidl</span>
-      </a>
-
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Lukas Seidl</a>
       <nav class="nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#workbench">Workbench</a>
-        <a href="#repositories">Open Source</a>
-        <a href="#focus">Architecture</a>
-        <a href="#rigor">Rigor</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick menu">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
-            <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-          </svg>
-          <span>Jump</span>
-          <kbd id="cmd-shortcut">Ctrl K</kbd>
-        </button>
-
-        <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <a href="#work">Work</a>
+        <a href="#samples">Samples</a>
+        <a href="#about">About</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/>
-            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M12.6 3.4l-1.05 1.05M4.45 11.55 3.4 12.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
           <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
           </svg>
         </button>
-      </div>
+      </nav>
     </div>
-    <nav class="mobile-nav container" aria-label="Mobile sections">
-      <a href="#projects">Projects</a>
-      <a href="#workbench">Workbench</a>
-      <a href="#repositories">Open Source</a>
-      <a href="#focus">Architecture</a>
-      <a href="#rigor">Rigor</a>
-    </nav>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-status">
-          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Salzburg, Austria</span>
-          <span class="hero-meta-text">
-            Creator of <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">KiwiTweaks ↗</a> &middot; Systems, Security &amp; Applied AI
-          </span>
-        </div>
-        <h1 class="hero-title">Lukas Seidl</h1>
-        <p class="hero-lead" id="hero-bio"></p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-            </svg>
-            GitHub
-          </a>
-          <a class="btn btn-accent" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/kiwi-logo.svg" alt="" width="15" height="15" class="btn-logo">
-            kiwitweaks.net ↗
-          </a>
-          <button class="btn btn-secondary" type="button" id="copy-email-btn">
-            <svg class="icon-mail" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.75" stroke="currentColor" stroke-width="1.3"/>
-              <path d="m2.5 4.25 5.5 4.25 5.5-4.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <svg class="icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.25 8.5 6.5 11.75 12.75 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      <div class="wrap">
+        <h1 class="hero-name">Lukas Seidl</h1>
+        <p class="hero-lead">
+          Systems and security developer based in Salzburg, Austria. I build
+          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>
+          for Windows, along with open-source Java/JNI and Rust obfuscators, PE32+ analysis tools, and LLM eval tooling.
+        </p>
+        <div class="hero-links">
+          <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub ↗</a>
+          <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a>
+          <button type="button" id="copy-email-btn" class="text-btn">
             <span id="copy-email-label">lukas.seidl1304@icloud.com</span>
           </button>
-          <a class="hero-link" href="#projects">Explore work ↓</a>
-        </div>
-
-        <div class="hero-strip" aria-label="Snapshot">
-          <div class="strip-cell">
-            <span class="strip-k">Flagship Product</span>
-            <span class="strip-v"><a class="strip-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">KiwiTweaks v2.5 ↗</a></span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-k">Open Source</span>
-            <span class="strip-v"><span id="stat-repos">7</span> repos · <span id="stat-ci">6</span> CI ✓</span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-k">Core Stack</span>
-            <span class="strip-v">Rust · Java · C · Python</span>
-          </div>
-          <div class="strip-cell">
-            <span class="strip-k">Specialties</span>
-            <span class="strip-v">Win32 · JVM · AI Evals</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="projects">
-      <div class="container">
-        <div class="section-head">
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="feature-head">
           <div>
-            <h2>Selected Work</h2>
-            <p class="section-sub">Flagship Windows suite and open-source engineering tools — select any card for architecture notes</p>
+            <div class="feature-kicker">
+              <img src="./assets/kiwi-logo.svg" alt="" width="16" height="16">
+              <span>KiwiTweaks</span>
+              <span class="mono-ver" id="kiwi-ver">v2.5.0</span>
+            </div>
+            <h2 class="feature-title">Windows tuning built around local backups and firmware safety.</h2>
+            <p class="feature-copy">
+              358 hardware-filtered tweaks across Registry, services, power plans, and GPU drivers. Reads AMI Aptio IV/V UEFI variables directly inside Windows, pins PCIe MSI-X interrupts, auto-boosts 38 games at 0.50ms timer resolution, and writes every original value to a local SQLite journal and VSS restore point before touching the system.
+            </p>
+            <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Cloudflare Workers</p>
+            <div class="feature-actions">
+              <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
+              <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Download installer</a>
+              <button type="button" class="text-btn" id="kiwi-notes-btn">Architecture notes →</button>
+            </div>
           </div>
-          <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by domain"></div>
         </div>
-        <div class="project-grid" id="project-grid"></div>
+
+        <figure class="shot">
+          <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
+            <img src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop app showing live Ryzen 7 7800X3D telemetry, Drift Shield, stock backups, and one-click presets" width="1600" height="1000" loading="eager" decoding="async">
+          </button>
+          <figcaption class="shot-cap">
+            <span>KiwiTweaks desktop app (Tauri v2 + Rust). Hardened in production with kiwi-vm and kiwi-shield.</span>
+            <span class="shot-cap-hint">Click to enlarge</span>
+          </figcaption>
+        </figure>
+
+        <div class="sub-block">
+          <div class="section-bar">
+            <h2 class="section-label">Open Source</h2>
+            <div class="sync-inline">
+              <span class="muted-text" id="repo-status-text">Synced snapshot</span>
+              <button type="button" class="text-btn small" id="refresh-repos">Refresh</button>
+            </div>
+          </div>
+          <div class="ledger" id="oss-ledger" aria-live="polite"></div>
+          <p class="ledger-foot" id="ledger-foot"></p>
+        </div>
       </div>
     </section>
 
-    <section class="section reveal" id="workbench">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Systems Workbench</h2>
-            <p class="section-sub">Interactive technical snapshots from each shipped stack</p>
-          </div>
-          <div class="filter-group" id="workbench-tabs" role="tablist" aria-label="Systems workbench views"></div>
+    <section class="section" id="samples">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 class="section-label">Output Samples</h2>
+          <div class="tabs" id="sample-tabs" role="tablist" aria-label="Output samples"></div>
         </div>
-        <div class="workbench-shell" id="workbench-stage" role="tabpanel"></div>
+        <div id="sample-panel" role="tabpanel"></div>
       </div>
     </section>
 
-    <section class="section reveal" id="repositories">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Open Source &amp; Releases</h2>
-            <p class="section-sub">Direct release binaries, CI verification, and repository activity from Kxwie-Studios</p>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-prose">
+          <h2 class="section-label">About</h2>
+          <p>
+            Most of my time goes into Windows internals, software protection, and tools that make binaries easier to inspect or harder to tamper with.
+          </p>
+          <p>
+            The repositories here feed each other: <strong>kiwi-vm</strong> and <strong>kiwi-shield</strong> protect <strong>KiwiTweaks</strong> in production, <strong>Kiwi Guard</strong> chains directly into <strong>Kiwi Native</strong> for layered JVM protection, <strong>pe-lens</strong> inspects PE32+ and .NET executables without <code>unsafe</code> Rust, and <strong>evalspec</strong> tests multi-turn LLM and agent setups against deterministic graders.
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div class="fact-row">
+            <dt>Location</dt>
+            <dd>Salzburg, Austria</dd>
           </div>
-          <div class="sync-group">
-            <span class="sync-status" id="repo-status">
-              <span class="sync-dot" aria-hidden="true"></span>
-              <span id="repo-status-text">Loading…</span>
-            </span>
-            <button class="refresh-btn" type="button" id="refresh-repos" aria-label="Refresh GitHub repositories" title="Refresh from GitHub">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M13.5 8a5.5 5.5 0 1 1-1.36-3.62M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
+          <div class="fact-row">
+            <dt>Product</dt>
+            <dd><a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a></dd>
           </div>
-        </div>
-
-        <div class="repo-toolbar">
-          <label class="search-field">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
-              <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-            </svg>
-            <input type="search" id="repo-search" placeholder="Search repositories… (press /)" autocomplete="off">
-          </label>
-          <div class="filter-group" id="repo-lang-filters" role="group" aria-label="Filter repositories by language"></div>
-        </div>
-
-        <div class="list-card" id="repo-list" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section reveal" id="focus">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Architecture &amp; Focus</h2>
-            <p class="section-sub">Three connected toolchains — select any node to inspect its architecture</p>
+          <div class="fact-row">
+            <dt>Languages</dt>
+            <dd>Rust, Java, C11, TypeScript, Python</dd>
           </div>
-          <span class="section-note">Java/JNI · Rust/Win32 · Analysis/AI</span>
-        </div>
-        <div class="arch-card" id="ecosystem-diagram"></div>
-        <div class="focus-grid" id="focus-grid"></div>
-      </div>
-    </section>
-
-    <section class="section reveal" id="rigor">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Engineering Rigor &amp; Study Tracks</h2>
-            <p class="section-sub">Verification standards across shipped software and active specialization tracks</p>
+          <div class="fact-row">
+            <dt>Verification</dt>
+            <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, release tamper tests</dd>
           </div>
-          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter study tracks"></div>
-        </div>
-        <div class="rigor-strip" id="rigor-grid"></div>
-        <div class="cert-grid" id="cert-grid"></div>
-      </div>
-    </section>
-
-    <section class="section reveal contact" id="contact">
-      <div class="container contact-row">
-        <div>
-          <h2>Get in touch</h2>
-          <p class="contact-copy">Open to reverse engineering, systems security tooling, and applied AI roles.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn btn-secondary" href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
-          <a class="btn btn-ghost" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios ↗</a>
-          <button class="btn btn-ghost" type="button" id="print-cv-btn">Print CV</button>
-        </div>
+          <div class="fact-row">
+            <dt>Contact</dt>
+            <dd><a href="mailto:lukas.seidl1304@icloud.com" class="u-link">lukas.seidl1304@icloud.com</a></dd>
+          </div>
+          <div class="fact-row">
+            <dt>Elsewhere</dt>
+            <dd>
+              <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="u-link">GitHub ↗</a>
+              <span class="sep">·</span>
+              <button type="button" class="text-btn" id="print-cv-btn">Print CV</button>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer class="footer" id="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Lukas Seidl &middot; <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net</a></span>
-      <span class="footer-hint">Salzburg, Austria &middot; Press <kbd id="footer-shortcut">Ctrl K</kbd> to jump</span>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Lukas Seidl</span>
+      <span class="footer-links">
+        <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep">·</span>
+        <a href="mailto:lukas.seidl1304@icloud.com">Email</a>
+      </span>
     </div>
   </footer>
 
   <div class="backdrop" id="drawer-backdrop" data-open="false" aria-hidden="true"></div>
   <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-open="false" aria-hidden="true">
     <div class="sheet-head">
-      <div class="sheet-head-meta">
-        <span class="sheet-kicker" id="drawer-kicker"></span>
-        <span class="sheet-head-badges" id="drawer-badges"></span>
-      </div>
+      <span class="sheet-kicker" id="drawer-kicker"></span>
       <button class="sheet-close" type="button" id="drawer-close" aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
     <div class="sheet-body" id="drawer-body"></div>
   </aside>
 
-  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command menu" data-open="false" aria-hidden="true">
-    <div class="cmd-dialog">
-      <div class="cmd-head">
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
-          <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-        </svg>
-        <input
-          type="search"
-          id="cmd-input"
-          role="combobox"
-          aria-expanded="false"
-          aria-controls="cmd-list"
-          aria-autocomplete="list"
-          placeholder="Search projects, sections, or actions…"
-          autocomplete="off"
-        >
-        <kbd>ESC</kbd>
-      </div>
-      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></div>
-    </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="KiwiTweaks screenshot preview" data-open="false" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <img src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop app full view">
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=11"></script>
+  <script type="module" src="./src/app.js?v=12"></script>
 </body>
 </html>

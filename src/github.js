@@ -1,44 +1,38 @@
-import { fallbackRepositories, profile } from "./data.js?v=11";
+import { fallbackRepositories, profile } from "./data.js?v=12";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v11`;
-const ETAG_KEY = `gh_etag_${profile.githubUsername}_v11`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v12`;
+const ETAG_KEY = `gh_etag_${profile.githubUsername}_v12`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`
 ]);
 
 let snapshotRepos = null;
+let snapshotDate = null;
 let lastGoodRepos = null;
 let inflight = null;
 
 export async function fetchGitHubState(forceRefresh = false) {
   if (!snapshotRepos) {
-    snapshotRepos = await loadSnapshot();
+    const snap = await loadSnapshot();
+    if (snap) {
+      snapshotRepos = snap.repos;
+      snapshotDate = snap.generatedAt;
+    }
   }
 
   if (!forceRefresh) {
     const cached = readCache();
     if (cached && Array.isArray(cached.repos) && cached.repos.length > 0) {
       lastGoodRepos = mergeWithBase(cached.repos, snapshotRepos || fallbackRepositories);
-      return {
-        repos: lastGoodRepos,
-        generatedAt: cached.fetchedAt,
-        source: "cache"
-      };
+      return { repos: lastGoodRepos, generatedAt: cached.fetchedAt, source: "cache" };
     }
     const base = snapshotRepos || fallbackRepositories;
     lastGoodRepos = base;
-    return {
-      repos: base,
-      generatedAt: snapshotRepos ? snapshotRepos._generatedAt || null : null,
-      source: snapshotRepos ? "snapshot" : "fallback"
-    };
+    return { repos: base, generatedAt: snapshotDate, source: snapshotRepos ? "snapshot" : "fallback" };
   }
 
-  if (inflight) {
-    return inflight;
-  }
-
+  if (inflight) return inflight;
   inflight = runLiveRefresh();
   try {
     return await inflight;
@@ -49,13 +43,14 @@ export async function fetchGitHubState(forceRefresh = false) {
 
 async function loadSnapshot() {
   try {
-    const resp = await fetch("./src/github-snapshot.json?v=11", { cache: "no-cache" });
+    const resp = await fetch("./src/github-snapshot.json?v=12", { cache: "no-cache" });
     if (!resp.ok) return null;
     const data = await resp.json();
     if (!data || !Array.isArray(data.repos) || data.repos.length === 0) return null;
-    const list = data.repos.map((r) => normalizeRepo(r, fallbackRepositories));
-    list._generatedAt = data.generated_at || null;
-    return list;
+    return {
+      repos: data.repos.map((r) => normalizeRepo(r, fallbackRepositories)),
+      generatedAt: data.generated_at || null
+    };
   } catch {
     return null;
   }
@@ -66,9 +61,7 @@ async function runLiveRefresh() {
   try {
     const headers = { Accept: "application/vnd.github+json" };
     const prevEtag = readEtag();
-    if (prevEtag) {
-      headers["If-None-Match"] = prevEtag;
-    }
+    if (prevEtag) headers["If-None-Match"] = prevEtag;
 
     const resp = await fetch(
       `https://api.github.com/users/${profile.githubUsername}/repos?sort=updated&per_page=100`,
@@ -76,25 +69,16 @@ async function runLiveRefresh() {
     );
 
     if (resp.status === 304) {
-      return {
-        repos: base,
-        generatedAt: Date.now(),
-        source: "live"
-      };
+      return { repos: base, generatedAt: Date.now(), source: "live" };
     }
-
-    if (!resp.ok) {
-      throw new Error(`GitHub API HTTP ${resp.status}`);
-    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
     const nextEtag = resp.headers.get("ETag");
-    if (nextEtag) {
-      writeEtag(nextEtag);
-    }
+    if (nextEtag) writeEtag(nextEtag);
 
     const rawRepos = await resp.json();
     if (!Array.isArray(rawRepos) || rawRepos.length === 0) {
-      return { repos: base, generatedAt: Date.now(), source: "snapshot" };
+      return { repos: base, generatedAt: snapshotDate, source: "snapshot" };
     }
 
     const filtered = rawRepos
@@ -104,19 +88,9 @@ async function runLiveRefresh() {
     const merged = mergeWithBase(filtered, base);
     lastGoodRepos = merged;
     writeCache({ repos: merged, fetchedAt: Date.now() });
-
-    return {
-      repos: merged,
-      generatedAt: Date.now(),
-      source: "live"
-    };
+    return { repos: merged, generatedAt: Date.now(), source: "live" };
   } catch {
-    return {
-      repos: base,
-      generatedAt: null,
-      source: snapshotRepos ? "snapshot" : "fallback",
-      rateLimited: true
-    };
+    return { repos: base, generatedAt: snapshotDate, source: "snapshot", rateLimited: true };
   }
 }
 
@@ -128,7 +102,6 @@ function mergeWithBase(incoming, base) {
     return {
       ...prev,
       ...repo,
-      description: repo.description || prev.description || "",
       latest_release: repo.latest_release || prev.latest_release || null,
       ci: repo.ci || prev.ci || null
     };
@@ -142,11 +115,8 @@ function normalizeRepo(repo, baseList) {
     name: repo.name,
     full_name: repo.full_name || `${profile.githubUsername}/${repo.name}`,
     html_url: repo.html_url || `https://github.com/${profile.githubUsername}/${repo.name}`,
-    description: repo.description || fallback?.description || "",
     language: repo.language || fallback?.language || "Other",
-    stargazers_count: repo.stargazers_count ?? fallback?.stargazers_count ?? 0,
     pushed_at: repo.pushed_at || repo.updated_at || fallback?.pushed_at || null,
-    topics: Array.isArray(repo.topics) ? repo.topics : (fallback?.topics || []),
     latest_release: repo.latest_release || fallback?.latest_release || null,
     ci: repo.ci !== undefined ? repo.ci : (fallback?.ci || null)
   };
