@@ -1,4 +1,4 @@
-import { fallbackRepositories, profile } from "./data.js?v=10";
+import { fallbackRepositories, profile } from "./data.js?v=11";
 
 const CACHE_KEY = `gh_repos_${profile.githubUsername}_v11`;
 const ETAG_KEY = `gh_etag_${profile.githubUsername}_v11`;
@@ -49,7 +49,7 @@ export async function fetchGitHubState(forceRefresh = false) {
 
 async function loadSnapshot() {
   try {
-    const resp = await fetch("./src/github-snapshot.json?v=10", { cache: "no-cache" });
+    const resp = await fetch("./src/github-snapshot.json?v=11", { cache: "no-cache" });
     if (!resp.ok) return null;
     const data = await resp.json();
     if (!data || !Array.isArray(data.repos) || data.repos.length === 0) return null;

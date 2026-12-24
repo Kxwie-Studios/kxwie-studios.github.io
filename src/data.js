@@ -20,7 +20,7 @@ export const featuredProjects = [
     flagship: true,
     logoSrc: "./assets/kiwi-logo.svg",
     previewSrc: "./assets/kiwitweaks-preview.webp",
-    previewCaption: "Tauri v2 + Rust Desktop · Live telemetry & hardware-matched presets",
+    previewCaption: "Tauri v2 + Rust Desktop",
     websiteUrl: "https://kiwitweaks.net",
     repoUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases",
     releaseUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.0",

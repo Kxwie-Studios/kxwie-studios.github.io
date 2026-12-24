@@ -5,8 +5,8 @@ import {
   profile,
   rigorPractices,
   workbenchTabs
-} from "./data.js?v=10";
-import { fetchGitHubState } from "./github.js?v=10";
+} from "./data.js?v=11";
+import { fetchGitHubState } from "./github.js?v=11";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
