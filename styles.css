@@ -546,8 +546,8 @@ code {
 
 .code-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
 }
 
 .code-col {
@@ -847,8 +847,8 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
+  gap: 1.25rem;
+  padding: 0.75rem 0.9rem;
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--bg);
@@ -867,16 +867,19 @@ code {
 
 .cmd-copy {
   flex-shrink: 0;
+  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: var(--ink-2);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
 .cmd-copy:hover {
   color: var(--ink);
+  border-color: var(--ink-3);
+  background: var(--hover-bg);
 }
 
 .sheet-list {
