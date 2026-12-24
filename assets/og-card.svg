@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <radialGradient id="glow" cx="50%" cy="0%" r="75%">
-      <stop offset="0%" stop-color="#7c98d2" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#7c98d2" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#08090a" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="#08090a"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="48" y="48" width="1104" height="534" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.1"/>
-  <text x="96" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#646a78">Salzburg, Austria · Rust · Java · C · Python</text>
-  <text x="96" y="254" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="82" font-weight="600" fill="#f3f4f6" letter-spacing="-2.5">Lukas Seidl</text>
-  <text x="96" y="328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" fill="#9ba1ae">Java &amp; Rust obfuscation, visual PE32+ analysis, and applied AI.</text>
-  <text x="96" y="514" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#9ba1ae">kxwie-studios.github.io</text>
-  <text x="1104" y="514" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#646a78">kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · pe-lens · evalspec</text>
+  <rect x="48" y="48" width="1104" height="534" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="96" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#8e95a6">Salzburg, Austria · Owner of Kiwi Tweaks · Rust · Java · C · Python</text>
+  <text x="96" y="250" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="82" font-weight="600" fill="#f3f4f6" letter-spacing="-2.5">Lukas Seidl</text>
+  <text x="96" y="324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="29" fill="#9ba1ae">Java/JNI &amp; Rust obfuscation, PE32+ reverse engineering, and applied AI.</text>
+  <line x1="96" y1="448" x2="1104" y2="448" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="96" y="492" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19" fill="#9ba1ae">kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · pe-lens · evalspec</text>
+  <text x="96" y="534" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#f3f4f6">kxwie-studios.github.io</text>
+  <text x="1104" y="534" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#34d399">kiwitweaks.net</text>
 </svg>

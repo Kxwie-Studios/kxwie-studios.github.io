@@ -1,5 +1,12 @@
-import { certificates, featuredProjects, focusAreas, profile, repoReleases } from "./data.js?v=8";
-import { fetchGitHubState } from "./github.js?v=8";
+import {
+  certificates,
+  featuredProjects,
+  focusAreas,
+  profile,
+  rigorPractices,
+  workbenchTabs
+} from "./data.js?v=9";
+import { fetchGitHubState } from "./github.js?v=9";
 
 const LANGUAGE_COLORS = {
   Java: "#e07a5f",
@@ -10,7 +17,7 @@ const LANGUAGE_COLORS = {
   C: "#8a94a6",
   "C++": "#f34b7d",
   PowerShell: "#5391fe",
-  Other: "#7b8190"
+  Other: "#8e95a6"
 };
 
 const FOCUS_ICONS = {
@@ -22,37 +29,64 @@ const FOCUS_ICONS = {
 const state = {
   repos: [],
   projectDomain: "All",
+  workbenchTab: "pe-lens",
+  peSubView: "disasm",
+  tamperActive: false,
+  evalTraceOpen: true,
   repoQuery: "",
   repoLang: "All",
   certTrack: "All",
   cmdQuery: "",
   cmdIndex: 0,
-  lastFocused: null
+  activeProjectId: null,
+  lastFocused: null,
+  toastTimer: null
 };
 
+const LANDMARK_IDS = ["site-header", "top", "site-footer"];
+
 function init() {
-  initTheme();
+  initShortcutLabels();
   renderStatic();
   bindEvents();
   initScrollSpy();
   initScrollProgress();
   initReveal();
   loadRepositories(false);
+  openProjectFromUrl();
 }
 
-function initTheme() {
-  const saved = localStorage.getItem("portfolio-theme");
-  const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  applyTheme(saved || preferred);
+function initShortcutLabels() {
+  const isMac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent || "");
+  const text = isMac ? "⌘ K" : "Ctrl K";
+  const a = document.getElementById("cmd-shortcut");
+  const b = document.getElementById("footer-shortcut");
+  if (a) a.textContent = text;
+  if (b) b.textContent = text;
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, persist) {
   document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("portfolio-theme", theme);
+  if (persist) {
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {}
+  }
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
     themeMeta.setAttribute("content", theme === "light" ? "#fcfcfd" : "#08090a");
   }
+}
+
+function showToast(message) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.setAttribute("data-visible", "true");
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => {
+    el.setAttribute("data-visible", "false");
+  }, 2100);
 }
 
 function attachSheen(el) {
@@ -63,12 +97,28 @@ function attachSheen(el) {
   });
 }
 
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  return `${Math.round(bytes / 1024)} KB`;
+}
+
+function getRepoMeta(repoName) {
+  if (!repoName) return null;
+  const key = repoName.toLowerCase();
+  return state.repos.find((r) => r.name.toLowerCase() === key) || null;
+}
+
 function renderStatic() {
   document.getElementById("hero-bio").textContent = profile.bio;
   document.getElementById("year").textContent = String(new Date().getFullYear());
   renderProjectFilters();
   renderProjects();
+  renderWorkbenchTabs();
+  renderWorkbenchStage();
+  renderEcosystemDiagram();
   renderFocus();
+  renderRigorPractices();
   renderCertificateFilters();
   renderCertificates();
 }
@@ -77,9 +127,11 @@ function renderProjectFilters() {
   const container = document.getElementById("project-filters");
   const domains = ["All", ...new Set(featuredProjects.map((p) => p.domain))];
   container.replaceChildren(...domains.map((domain) => {
+    const active = state.projectDomain === domain;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `filter-pill${state.projectDomain === domain ? " active" : ""}`;
+    btn.className = `filter-pill${active ? " active" : ""}`;
+    btn.setAttribute("aria-pressed", String(active));
     btn.textContent = domain;
     btn.addEventListener("click", () => {
       state.projectDomain = domain;
@@ -97,12 +149,15 @@ function renderProjects() {
     : featuredProjects.filter((p) => p.domain === state.projectDomain);
 
   grid.replaceChildren(...filtered.map((project, idx) => {
-    const isWide = Boolean(project.wide) && (state.projectDomain === "All" || (filtered.length % 2 === 1 && idx === filtered.length - 1));
+    const isWide = state.projectDomain === "All"
+      ? Boolean(project.wide)
+      : (filtered.length % 2 === 1 && idx === filtered.length - 1);
+
+    const repoMeta = getRepoMeta(project.repoName);
+    const liveVer = repoMeta?.latest_release?.tag || project.version;
+
     const card = document.createElement("article");
     card.className = `surface-card project-card${isWide ? " project-card--wide" : ""}`;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `${project.title} — ${project.category}`);
 
     const top = document.createElement("div");
     top.className = "project-top";
@@ -111,18 +166,37 @@ function renderProjects() {
     role.className = "project-role";
     role.textContent = project.category;
 
-    const version = document.createElement("span");
-    version.className = `project-version${project.version === "Active" ? " active" : ""}`;
-    version.textContent = project.version;
+    const topRight = document.createElement("div");
+    topRight.className = "project-top-right";
 
-    top.append(role, version);
+    if (repoMeta?.ci?.conclusion === "success") {
+      const ci = document.createElement("span");
+      ci.className = "ci-pill ci-pass";
+      ci.title = "Latest CI workflow passing";
+      ci.textContent = "CI ✓";
+      topRight.append(ci);
+    }
+
+    const version = document.createElement("span");
+    version.className = `project-version${project.websiteUrl ? " active" : ""}`;
+    version.textContent = liveVer;
+    topRight.append(version);
+
+    top.append(role, topRight);
 
     const body = document.createElement("div");
     body.className = "project-body";
 
     const h3 = document.createElement("h3");
     h3.className = "project-title";
-    h3.textContent = project.title;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "card-trigger";
+    trigger.textContent = project.title;
+    trigger.setAttribute("aria-label", `${project.title} — open technical notes`);
+    trigger.addEventListener("click", () => openProjectDrawer(project));
+    h3.append(trigger);
 
     const summary = document.createElement("p");
     summary.className = "project-summary";
@@ -145,16 +219,26 @@ function renderProjects() {
     const links = document.createElement("div");
     links.className = "card-links";
 
+    if (project.websiteUrl) {
+      const site = document.createElement("a");
+      site.className = "card-source card-source--accent";
+      site.href = project.websiteUrl;
+      site.target = "_blank";
+      site.rel = "noopener noreferrer";
+      site.textContent = "kiwitweaks.net ↗";
+      links.append(site);
+    }
+
     const source = document.createElement("a");
     source.className = "card-source";
     source.href = project.repoUrl;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
-    source.textContent = "GitHub ↗";
-    source.addEventListener("click", (e) => e.stopPropagation());
+    source.textContent = project.websiteUrl ? "Releases ↗" : "GitHub ↗";
 
     const inspect = document.createElement("span");
     inspect.className = "card-inspect";
+    inspect.setAttribute("aria-hidden", "true");
     inspect.textContent = "Notes →";
 
     links.append(source, inspect);
@@ -162,15 +246,330 @@ function renderProjects() {
     card.append(body, foot);
 
     attachSheen(card);
-    card.addEventListener("click", () => openProjectDrawer(project));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openProjectDrawer(project);
-      }
-    });
-
     return card;
+  }));
+}
+
+function renderWorkbenchTabs() {
+  const container = document.getElementById("workbench-tabs");
+  container.replaceChildren(...workbenchTabs.map((tab) => {
+    const active = state.workbenchTab === tab.id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.id = `wb-tab-${tab.id}`;
+    btn.setAttribute("aria-selected", String(active));
+    btn.setAttribute("aria-controls", "workbench-stage");
+    btn.className = `filter-pill${active ? " active" : ""}`;
+    btn.textContent = tab.label;
+    btn.addEventListener("click", () => {
+      state.workbenchTab = tab.id;
+      renderWorkbenchTabs();
+      renderWorkbenchStage();
+    });
+    return btn;
+  }));
+}
+
+function renderWorkbenchStage() {
+  const stage = document.getElementById("workbench-stage");
+  const tab = workbenchTabs.find((t) => t.id === state.workbenchTab) || workbenchTabs[0];
+  stage.setAttribute("aria-labelledby", `wb-tab-${tab.id}`);
+
+  const head = document.createElement("div");
+  head.className = "wb-head";
+
+  const titleWrap = document.createElement("div");
+  const h3 = document.createElement("h3");
+  h3.className = "wb-title";
+  h3.textContent = tab.title;
+  const sub = document.createElement("p");
+  sub.className = "wb-sub";
+  sub.textContent = tab.subtitle;
+  titleWrap.append(h3, sub);
+
+  const controls = document.createElement("div");
+  controls.className = "wb-controls";
+
+  if (tab.id === "pe-lens") {
+    for (const [key, label] of [["disasm", "Disasm"], ["cfg", "CFG Blocks"], ["yara", "YARA"]]) {
+      const active = state.peSubView === key;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `wb-pill${active ? " active" : ""}`;
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        state.peSubView = key;
+        renderWorkbenchStage();
+      });
+      controls.append(btn);
+    }
+  } else if (tab.id === "rust-shield") {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = `wb-tamper-btn${state.tamperActive ? " active" : ""}`;
+    toggle.setAttribute("aria-pressed", String(state.tamperActive));
+    toggle.textContent = state.tamperActive ? "Tamper Active (Reset)" : "Simulate Inline Hook";
+    toggle.addEventListener("click", () => {
+      state.tamperActive = !state.tamperActive;
+      renderWorkbenchStage();
+    });
+    controls.append(toggle);
+  }
+
+  head.append(titleWrap, controls);
+
+  const metrics = document.createElement("div");
+  metrics.className = "wb-metrics";
+  for (const m of tab.metrics) {
+    const cell = document.createElement("div");
+    cell.className = "wb-metric";
+    const k = document.createElement("span");
+    k.className = "wb-metric-k";
+    k.textContent = m.k;
+    const v = document.createElement("span");
+    v.className = "wb-metric-v";
+    v.textContent = m.v;
+    cell.append(k, v);
+    metrics.append(cell);
+  }
+
+  const body = document.createElement("div");
+  body.className = "wb-body";
+
+  if (tab.id === "pe-lens") {
+    const pre = document.createElement("pre");
+    pre.className = "wb-code";
+    const code = document.createElement("code");
+    code.textContent = (tab.subViews[state.peSubView] || tab.subViews.disasm).join("\n");
+    pre.append(code);
+
+    const bars = document.createElement("div");
+    bars.className = "wb-entropy";
+    for (const sec of tab.entropy) {
+      const row = document.createElement("div");
+      row.className = "wb-ent-row";
+      const name = document.createElement("span");
+      name.className = "wb-ent-name";
+      name.textContent = `${sec.name} (${sec.flag})`;
+      const track = document.createElement("div");
+      track.className = "wb-ent-track";
+      const fill = document.createElement("div");
+      fill.className = `wb-ent-fill${sec.val >= 7.0 ? " high" : ""}`;
+      fill.style.width = `${Math.min(100, (sec.val / 8) * 100).toFixed(1)}%`;
+      track.append(fill);
+      const val = document.createElement("span");
+      val.className = "wb-ent-val";
+      val.textContent = `${sec.val.toFixed(2)} b/B`;
+      row.append(name, track, val);
+      bars.append(row);
+    }
+
+    body.append(pre, bars);
+  } else if (tab.id === "java-chain") {
+    const split = document.createElement("div");
+    split.className = "wb-split";
+    for (const st of tab.stages) {
+      const pane = document.createElement("div");
+      pane.className = "wb-pane";
+      const lbl = document.createElement("div");
+      lbl.className = "wb-pane-label";
+      lbl.textContent = st.label;
+      const pre = document.createElement("pre");
+      pre.className = "wb-code";
+      const code = document.createElement("code");
+      code.textContent = st.code.join("\n");
+      pre.append(code);
+      pane.append(lbl, pre);
+      split.append(pane);
+    }
+    body.append(split);
+  } else if (tab.id === "rust-shield") {
+    const steps = state.tamperActive ? tab.tamperedSteps : tab.cleanSteps;
+    const flow = document.createElement("div");
+    flow.className = "wb-pipeline";
+    for (const step of steps) {
+      const item = document.createElement("div");
+      item.className = `wb-step wb-step--${step.state}`;
+      const top = document.createElement("div");
+      top.className = "wb-step-head";
+      const name = document.createElement("span");
+      name.className = "wb-step-name";
+      name.textContent = step.stage;
+      const badge = document.createElement("span");
+      badge.className = `wb-step-badge wb-step-badge--${step.state}`;
+      badge.textContent = step.state === "ok" ? "CLEAN" : step.state === "warn" ? "POISONED" : "FAIL-CLOSED";
+      top.append(name, badge);
+      const detail = document.createElement("p");
+      detail.className = "wb-step-detail";
+      detail.textContent = step.detail;
+      item.append(top, detail);
+      flow.append(item);
+    }
+    body.append(flow);
+  } else if (tab.id === "evalspec") {
+    const table = document.createElement("div");
+    table.className = "wb-table";
+
+    const header = document.createElement("div");
+    header.className = "wb-trow wb-thead";
+    for (const h of ["Case", "Base", "Cand", "Delta", "p50"]) {
+      const s = document.createElement("span");
+      s.textContent = h;
+      header.append(s);
+    }
+    table.append(header);
+
+    for (const c of tab.cases) {
+      const rowWrap = document.createElement("div");
+      rowWrap.className = "wb-case-wrap";
+
+      const row = document.createElement(c.trace ? "button" : "div");
+      if (c.trace) {
+        row.type = "button";
+        row.setAttribute("aria-expanded", String(state.evalTraceOpen));
+        row.addEventListener("click", () => {
+          state.evalTraceOpen = !state.evalTraceOpen;
+          renderWorkbenchStage();
+        });
+      }
+      row.className = `wb-trow wb-trow--${c.status}${c.trace ? " wb-trow--clickable" : ""}`;
+
+      const idEl = document.createElement("span");
+      idEl.className = "wb-case-id";
+      idEl.textContent = c.trace ? `${state.evalTraceOpen ? "▾ " : "▸ "}${c.id}` : c.id;
+      const baseEl = document.createElement("span");
+      baseEl.textContent = c.base;
+      const candEl = document.createElement("span");
+      candEl.textContent = c.cand;
+      const deltaEl = document.createElement("span");
+      deltaEl.className = `wb-delta wb-delta--${c.status}`;
+      deltaEl.textContent = c.delta;
+      const p50El = document.createElement("span");
+      p50El.textContent = c.p50;
+
+      row.append(idEl, baseEl, candEl, deltaEl, p50El);
+      rowWrap.append(row);
+
+      if (c.trace && state.evalTraceOpen) {
+        const trace = document.createElement("div");
+        trace.className = "wb-trace";
+        trace.textContent = c.trace;
+        rowWrap.append(trace);
+      }
+
+      table.append(rowWrap);
+    }
+    body.append(table);
+  }
+
+  const foot = document.createElement("div");
+  foot.className = "wb-foot";
+  const targetProject = featuredProjects.find((p) => p.id === tab.projectId);
+  if (targetProject) {
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "wb-action";
+    openBtn.textContent = `Inspect ${targetProject.title} architecture →`;
+    openBtn.addEventListener("click", () => openProjectDrawer(targetProject));
+    foot.append(openBtn);
+
+    const ghLink = document.createElement("a");
+    ghLink.className = "wb-action";
+    ghLink.href = targetProject.releaseUrl || targetProject.repoUrl;
+    ghLink.target = "_blank";
+    ghLink.rel = "noopener noreferrer";
+    ghLink.textContent = `Release ${targetProject.version} ↗`;
+    foot.append(ghLink);
+  }
+
+  stage.replaceChildren(head, metrics, body, foot);
+}
+
+function renderEcosystemDiagram() {
+  const host = document.getElementById("ecosystem-diagram");
+  const lanes = [
+    {
+      title: "Java / JNI Protection",
+      nodes: [
+        { id: "kiwi-guard", name: "Kiwi Guard", ver: "v2.4.0", role: "22-pass ASM 9 bytecode" },
+        { arrow: "→", label: "chains into" },
+        { id: "kiwi-native", name: "Kiwi Native", ver: "v1.3.0", role: "C11 JNI multi-TU" }
+      ]
+    },
+    {
+      title: "Rust & Windows Defense",
+      nodes: [
+        { id: "kiwi-vm", name: "kiwi-vm", ver: "v1.3.0", role: "Polymorphic bytecode VM" },
+        { arrow: "↔", label: "attests" },
+        { id: "kiwi-shield", name: "kiwi-shield", ver: "v1.3.0", role: "PE/IAT & TPM 2.0" },
+        { arrow: "·", label: "companion" },
+        { id: "kiwi-tweaks", name: "Kiwi Tweaks", ver: "v2.5.0", role: "kiwitweaks.net" }
+      ]
+    },
+    {
+      title: "Binary Analysis & AI",
+      nodes: [
+        { id: "pe-lens", name: "pe-lens", ver: "v2.3.0", role: "PE32+ disasm & CFG" },
+        { arrow: "→", label: "JSON feeds" },
+        { id: "evalspec", name: "evalspec", ver: "v2.0.0", role: "LLM & agent evals" }
+      ]
+    }
+  ];
+
+  host.replaceChildren(...lanes.map((lane) => {
+    const row = document.createElement("div");
+    row.className = "arch-lane";
+
+    const label = document.createElement("span");
+    label.className = "arch-lane-title";
+    label.textContent = lane.title;
+
+    const flow = document.createElement("div");
+    flow.className = "arch-flow";
+
+    for (const item of lane.nodes) {
+      if (item.arrow) {
+        const edge = document.createElement("span");
+        edge.className = "arch-edge";
+        edge.setAttribute("aria-hidden", "true");
+        const sym = document.createElement("span");
+        sym.className = "arch-edge-sym";
+        sym.textContent = item.arrow;
+        const cap = document.createElement("span");
+        cap.className = "arch-edge-cap";
+        cap.textContent = item.label;
+        edge.append(sym, cap);
+        flow.append(edge);
+      } else {
+        const project = featuredProjects.find((p) => p.id === item.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "arch-node";
+        btn.setAttribute("aria-label", `Inspect ${item.name} ${item.ver}`);
+        const top = document.createElement("span");
+        top.className = "arch-node-top";
+        const name = document.createElement("span");
+        name.className = "arch-node-name";
+        name.textContent = item.name;
+        const ver = document.createElement("span");
+        ver.className = "arch-node-ver";
+        ver.textContent = item.ver;
+        top.append(name, ver);
+        const role = document.createElement("span");
+        role.className = "arch-node-role";
+        role.textContent = item.role;
+        btn.append(top, role);
+        if (project) {
+          btn.addEventListener("click", () => openProjectDrawer(project));
+        }
+        flow.append(btn);
+      }
+    }
+
+    row.append(label, flow);
+    return row;
   }));
 }
 
@@ -219,13 +618,38 @@ function renderFocus() {
   }));
 }
 
+function renderRigorPractices() {
+  const grid = document.getElementById("rigor-grid");
+  grid.replaceChildren(...rigorPractices.map((item) => {
+    const tile = document.createElement("div");
+    tile.className = "rigor-tile";
+
+    const k = document.createElement("span");
+    k.className = "rigor-k";
+    k.textContent = item.label;
+
+    const v = document.createElement("span");
+    v.className = "rigor-v";
+    v.textContent = item.value;
+
+    const d = document.createElement("p");
+    d.className = "rigor-d";
+    d.textContent = item.detail;
+
+    tile.append(k, v, d);
+    return tile;
+  }));
+}
+
 function renderCertificateFilters() {
   const container = document.getElementById("cert-filters");
   const tracks = ["All", ...new Set(certificates.map((c) => c.track))];
   container.replaceChildren(...tracks.map((track) => {
+    const active = state.certTrack === track;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `filter-pill${state.certTrack === track ? " active" : ""}`;
+    btn.className = `filter-pill${active ? " active" : ""}`;
+    btn.setAttribute("aria-pressed", String(active));
     btn.textContent = track;
     btn.addEventListener("click", () => {
       state.certTrack = track;
@@ -245,7 +669,7 @@ function renderCertificates() {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No certificates in this track yet.";
+    empty.textContent = "No study tracks match this filter.";
     grid.replaceChildren(empty);
     return;
   }
@@ -317,7 +741,9 @@ function renderCertificates() {
 async function loadRepositories(forceRefresh) {
   const statusWrap = document.getElementById("repo-status");
   const statusText = document.getElementById("repo-status-text");
-  statusText.textContent = "Syncing…";
+  if (forceRefresh) {
+    statusText.textContent = "Refreshing…";
+  }
 
   const result = await fetchGitHubState(forceRefresh);
   state.repos = result.repos;
@@ -327,15 +753,24 @@ async function loadRepositories(forceRefresh) {
     statRepos.textContent = String(result.repos.length);
   }
 
+  renderProjects();
   renderRepoLanguageFilters();
   renderRepositories();
 
-  if (result.source === "fallback") {
+  if (result.rateLimited) {
     statusWrap.classList.add("offline");
-    statusText.textContent = `${result.repos.length} repositories`;
-  } else {
+    statusText.textContent = `Snapshot · ${result.repos.length} public`;
+    showToast("GitHub API rate limit hit — showing verified snapshot");
+  } else if (result.source === "live") {
+    statusWrap.classList.remove("offline");
+    statusText.textContent = `Live · ${result.repos.length} public`;
+    if (forceRefresh) showToast("Repository data refreshed from GitHub");
+  } else if (result.source === "snapshot" || result.source === "cache") {
     statusWrap.classList.remove("offline");
     statusText.textContent = `Synced · ${result.repos.length} public`;
+  } else {
+    statusWrap.classList.add("offline");
+    statusText.textContent = `${result.repos.length} repositories`;
   }
 }
 
@@ -347,9 +782,11 @@ function renderRepoLanguageFilters() {
   }
 
   container.replaceChildren(...langs.map((lang) => {
+    const active = state.repoLang === lang;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `filter-pill${state.repoLang === lang ? " active" : ""}`;
+    btn.className = `filter-pill${active ? " active" : ""}`;
+    btn.setAttribute("aria-pressed", String(active));
     btn.textContent = lang;
     btn.addEventListener("click", () => {
       state.repoLang = lang;
@@ -386,37 +823,66 @@ function renderRepositories() {
   }
 
   list.replaceChildren(...items.map((repo) => {
-    const row = document.createElement("a");
+    const row = document.createElement("div");
     row.className = "repo-row";
-    row.href = repo.html_url;
-    row.target = "_blank";
-    row.rel = "noopener noreferrer";
 
     const nameWrap = document.createElement("div");
     nameWrap.className = "repo-name-wrap";
 
-    const name = document.createElement("span");
-    name.className = "repo-name";
-    name.append(document.createTextNode(repo.name));
+    const nameLink = document.createElement("a");
+    nameLink.className = "repo-name";
+    nameLink.href = repo.html_url;
+    nameLink.target = "_blank";
+    nameLink.rel = "noopener noreferrer";
+    nameLink.append(document.createTextNode(repo.name));
 
     const arrow = document.createElement("span");
     arrow.className = "repo-arrow";
     arrow.textContent = "↗";
-    name.append(arrow);
+    nameLink.append(arrow);
 
-    nameWrap.append(name);
+    nameWrap.append(nameLink);
 
-    const relTag = repoReleases[repo.name.toLowerCase()];
-    if (relTag) {
-      const badge = document.createElement("span");
+    const rel = repo.latest_release;
+    if (rel?.tag) {
+      const badge = document.createElement("a");
       badge.className = "repo-ver";
-      badge.textContent = relTag;
+      badge.href = rel.url || `${repo.html_url}/releases/latest`;
+      badge.target = "_blank";
+      badge.rel = "noopener noreferrer";
+      badge.textContent = rel.tag;
       nameWrap.append(badge);
     }
+
+    if (repo.ci?.conclusion === "success") {
+      const ciLink = document.createElement("a");
+      ciLink.className = "ci-pill ci-pass";
+      ciLink.href = repo.ci.url || `${repo.html_url}/actions`;
+      ciLink.target = "_blank";
+      ciLink.rel = "noopener noreferrer";
+      ciLink.title = "Latest CI run passed";
+      ciLink.textContent = "CI ✓";
+      nameWrap.append(ciLink);
+    }
+
+    const descCol = document.createElement("div");
+    descCol.className = "repo-desc-col";
 
     const desc = document.createElement("p");
     desc.className = "repo-desc";
     desc.textContent = repo.description;
+    descCol.append(desc);
+
+    if (rel?.asset_url && rel?.asset_name) {
+      const dl = document.createElement("a");
+      dl.className = "repo-asset-link";
+      dl.href = rel.asset_url;
+      dl.target = "_blank";
+      dl.rel = "noopener noreferrer";
+      const sizeStr = formatBytes(rel.asset_size);
+      dl.textContent = sizeStr ? `↓ ${rel.asset_name} (${sizeStr})` : `↓ ${rel.asset_name}`;
+      descCol.append(dl);
+    }
 
     const meta = document.createElement("div");
     meta.className = "repo-meta";
@@ -439,7 +905,7 @@ function renderRepositories() {
     updated.textContent = formatMonthYear(repo.pushed_at);
     meta.append(updated);
 
-    row.append(nameWrap, desc, meta);
+    row.append(nameWrap, descCol, meta);
     return row;
   }));
 }
@@ -451,7 +917,35 @@ function formatMonthYear(iso) {
   return new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(d);
 }
 
-function openProjectDrawer(project) {
+function setUrlProjectParam(projectId) {
+  try {
+    const url = new URL(window.location.href);
+    if (projectId) {
+      url.searchParams.set("project", projectId);
+    } else {
+      url.searchParams.delete("project");
+    }
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  } catch {}
+}
+
+function openProjectFromUrl() {
+  try {
+    const id = new URLSearchParams(window.location.search).get("project");
+    if (!id) return;
+    const match = featuredProjects.find((p) => p.id.toLowerCase() === id.toLowerCase());
+    if (match) openProjectDrawer(match, false);
+  } catch {}
+}
+
+function openProjectDrawer(project, updateUrl = true) {
+  state.activeProjectId = project.id;
+  if (updateUrl) setUrlProjectParam(project.id);
+
+  const repoMeta = getRepoMeta(project.repoName);
+  const liveVer = repoMeta?.latest_release?.tag || project.version;
+  const asset = repoMeta?.latest_release?.asset_url ? repoMeta.latest_release : null;
+
   const kicker = document.getElementById("drawer-kicker");
   const body = document.getElementById("drawer-body");
   kicker.textContent = project.category;
@@ -467,7 +961,7 @@ function openProjectDrawer(project) {
   meta.className = "sheet-meta";
   for (const [k, v] of [
     ["Role", project.role],
-    ["Version", project.version],
+    ["Version", liveVer],
     ["Domain", project.domain],
     ["Stack", project.stack.join(", ")]
   ]) {
@@ -502,9 +996,9 @@ function openProjectDrawer(project) {
       try {
         await navigator.clipboard.writeText(project.quickCommand);
         copyBtn.textContent = "Copied";
+        showToast("Quick-start command copied");
         setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
-      } catch {
-      }
+      } catch {}
     });
     row.append(code, copyBtn);
     cmdBox.append(h4, row);
@@ -528,23 +1022,55 @@ function openProjectDrawer(project) {
   const actions = document.createElement("div");
   actions.className = "sheet-actions";
 
+  if (project.websiteUrl) {
+    const siteBtn = document.createElement("a");
+    siteBtn.className = "btn btn-primary";
+    siteBtn.href = project.websiteUrl;
+    siteBtn.target = "_blank";
+    siteBtn.rel = "noopener noreferrer";
+    siteBtn.textContent = "Visit kiwitweaks.net ↗";
+    actions.append(siteBtn);
+  }
+
   const repoBtn = document.createElement("a");
-  repoBtn.className = "btn btn-primary";
+  repoBtn.className = project.websiteUrl ? "btn btn-secondary" : "btn btn-primary";
   repoBtn.href = project.repoUrl;
   repoBtn.target = "_blank";
   repoBtn.rel = "noopener noreferrer";
-  repoBtn.textContent = "View on GitHub ↗";
+  repoBtn.textContent = project.websiteUrl ? "Installers & SHA-256 ↗" : "View on GitHub ↗";
   actions.append(repoBtn);
 
-  if (project.releaseUrl) {
+  if (asset) {
+    const dlBtn = document.createElement("a");
+    dlBtn.className = "btn btn-secondary";
+    dlBtn.href = asset.asset_url;
+    dlBtn.target = "_blank";
+    dlBtn.rel = "noopener noreferrer";
+    const sizeStr = formatBytes(asset.asset_size);
+    dlBtn.textContent = sizeStr ? `Download ${asset.tag} (${sizeStr})` : `Download ${asset.tag}`;
+    actions.append(dlBtn);
+  } else if (project.releaseUrl) {
     const relBtn = document.createElement("a");
     relBtn.className = "btn btn-secondary";
     relBtn.href = project.releaseUrl;
     relBtn.target = "_blank";
     relBtn.rel = "noopener noreferrer";
-    relBtn.textContent = `Release ${project.version} ↗`;
+    relBtn.textContent = `Release ${liveVer} ↗`;
     actions.append(relBtn);
   }
+
+  const shareBtn = document.createElement("button");
+  shareBtn.type = "button";
+  shareBtn.className = "btn btn-ghost";
+  shareBtn.textContent = "Copy link";
+  shareBtn.addEventListener("click", async () => {
+    try {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?project=${encodeURIComponent(project.id)}`;
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(`Direct link to ${project.title} copied`);
+    } catch {}
+  });
+  actions.append(shareBtn);
 
   children.push(actions);
   body.replaceChildren(...children);
@@ -552,6 +1078,7 @@ function openProjectDrawer(project) {
 }
 
 function openCertificateDrawer(cert) {
+  state.activeProjectId = null;
   const kicker = document.getElementById("drawer-kicker");
   const body = document.getElementById("drawer-body");
   kicker.textContent = cert.track;
@@ -590,9 +1117,7 @@ function openCertificateDrawer(cert) {
   const h4 = document.createElement("h4");
   h4.textContent = "Track Scope";
   const p = document.createElement("p");
-  p.style.margin = "0";
-  p.style.color = "var(--ink-2)";
-  p.style.fontSize = "0.9rem";
+  p.className = "sheet-note-copy";
   p.textContent = cert.notes;
   notes.append(h4, p);
 
@@ -614,8 +1139,42 @@ function openCertificateDrawer(cert) {
   showDrawer();
 }
 
+function setBackgroundInert(inert) {
+  for (const id of LANDMARK_IDS) {
+    const el = document.getElementById(id);
+    if (el) el.inert = inert;
+  }
+}
+
+function getFocusable(container) {
+  return [...container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter((el) => el.offsetParent !== null);
+}
+
+function trapDialogFocus(container, e) {
+  if (e.key !== "Tab") return;
+  const items = getFocusable(container);
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+function isAnyModalOpen() {
+  const drawer = document.getElementById("detail-drawer");
+  const modal = document.getElementById("cmd-modal");
+  return drawer.getAttribute("data-open") === "true" || modal.getAttribute("data-open") === "true";
+}
+
 function showDrawer() {
-  closeCommandPalette();
+  closeCommandPalette(false);
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const backdrop = document.getElementById("drawer-backdrop");
   const drawer = document.getElementById("detail-drawer");
@@ -623,11 +1182,12 @@ function showDrawer() {
   backdrop.setAttribute("aria-hidden", "false");
   drawer.setAttribute("data-open", "true");
   drawer.setAttribute("aria-hidden", "false");
+  setBackgroundInert(true);
   document.body.style.overflow = "hidden";
   document.getElementById("drawer-close").focus();
 }
 
-function closeDrawer() {
+function closeDrawer(restoreFocus = true) {
   const drawer = document.getElementById("detail-drawer");
   if (drawer.getAttribute("data-open") !== "true") return;
   const backdrop = document.getElementById("drawer-backdrop");
@@ -635,9 +1195,16 @@ function closeDrawer() {
   backdrop.setAttribute("aria-hidden", "true");
   drawer.setAttribute("data-open", "false");
   drawer.setAttribute("aria-hidden", "true");
+  if (state.activeProjectId) {
+    state.activeProjectId = null;
+    setUrlProjectParam(null);
+  }
+  setBackgroundInert(false);
   document.body.style.overflow = "";
-  state.lastFocused?.focus();
-  state.lastFocused = null;
+  if (restoreFocus) {
+    state.lastFocused?.focus();
+    state.lastFocused = null;
+  }
 }
 
 function buildCommands() {
@@ -661,24 +1228,38 @@ function buildCommands() {
     },
     {
       group: "Navigate",
+      label: "Jump to Systems Workbench",
+      hint: "#workbench",
+      keywords: "workbench interactive demo disasm tamper diff",
+      run: () => scrollToSection("workbench")
+    },
+    {
+      group: "Navigate",
       label: "Jump to Open Source",
       hint: "#repositories",
-      keywords: "open source repositories github",
+      keywords: "open source repositories github releases",
       run: () => scrollToSection("repositories")
     },
     {
       group: "Navigate",
-      label: "Jump to Focus",
+      label: "Jump to Architecture & Focus",
       hint: "#focus",
-      keywords: "focus stack skills",
+      keywords: "architecture ecosystem focus stack skills",
       run: () => scrollToSection("focus")
     },
     {
       group: "Navigate",
-      label: "Jump to Certificates",
-      hint: "#certificates",
-      keywords: "certificates credentials tracks",
-      run: () => scrollToSection("certificates")
+      label: "Jump to Engineering Rigor",
+      hint: "#rigor",
+      keywords: "rigor verification certificates credentials tracks",
+      run: () => scrollToSection("rigor")
+    },
+    {
+      group: "Actions",
+      label: "Open Kiwi Tweaks website",
+      hint: "kiwitweaks.net ↗",
+      keywords: "kiwi tweaks website windows optimization product",
+      run: () => window.open(profile.kiwiTweaksUrl, "_blank", "noopener,noreferrer")
     },
     {
       group: "Actions",
@@ -696,12 +1277,19 @@ function buildCommands() {
     },
     {
       group: "Actions",
+      label: "Print / Save 1-page CV",
+      hint: "PDF / Print",
+      keywords: "print cv resume pdf export",
+      run: () => window.print()
+    },
+    {
+      group: "Actions",
       label: "Toggle Dark / Light theme",
       hint: "Appearance",
       keywords: "theme dark light mode appearance",
       run: () => {
         const cur = document.documentElement.getAttribute("data-theme");
-        applyTheme(cur === "light" ? "dark" : "light");
+        applyTheme(cur === "light" ? "dark" : "light", true);
       }
     }
   );
@@ -722,9 +1310,12 @@ function filteredCommands() {
 
 function renderCommandList() {
   const listEl = document.getElementById("cmd-list");
+  const input = document.getElementById("cmd-input");
   const items = filteredCommands();
   if (state.cmdIndex >= items.length) state.cmdIndex = 0;
+
   if (items.length === 0) {
+    input.removeAttribute("aria-activedescendant");
     const empty = document.createElement("div");
     empty.className = "empty-state";
     empty.textContent = "No matching commands.";
@@ -742,9 +1333,13 @@ function renderCommandList() {
       heading.textContent = item.group;
       nodes.push(heading);
     }
+    const active = idx === state.cmdIndex;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `cmd-item${idx === state.cmdIndex ? " active" : ""}`;
+    btn.id = `cmd-opt-${idx}`;
+    btn.role = "option";
+    btn.setAttribute("aria-selected", String(active));
+    btn.className = `cmd-item${active ? " active" : ""}`;
     const lbl = document.createElement("span");
     lbl.className = "cmd-item-label";
     lbl.textContent = item.label;
@@ -754,7 +1349,7 @@ function renderCommandList() {
     btn.append(lbl, hint);
     btn.addEventListener("mouseenter", () => {
       state.cmdIndex = idx;
-      listEl.querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("active", i === idx));
+      syncActiveCommandItem();
     });
     btn.addEventListener("click", () => {
       closeCommandPalette();
@@ -763,31 +1358,59 @@ function renderCommandList() {
     nodes.push(btn);
   });
   listEl.replaceChildren(...nodes);
+  syncActiveCommandItem();
+}
+
+function syncActiveCommandItem() {
+  const listEl = document.getElementById("cmd-list");
+  const input = document.getElementById("cmd-input");
+  const opts = listEl.querySelectorAll(".cmd-item");
+  let activeEl = null;
+  opts.forEach((el, i) => {
+    const isActive = i === state.cmdIndex;
+    el.classList.toggle("active", isActive);
+    el.setAttribute("aria-selected", String(isActive));
+    if (isActive) activeEl = el;
+  });
+  if (activeEl) {
+    input.setAttribute("aria-activedescendant", activeEl.id);
+    activeEl.scrollIntoView({ block: "nearest" });
+  } else {
+    input.removeAttribute("aria-activedescendant");
+  }
 }
 
 function openCommandPalette() {
-  closeDrawer();
+  closeDrawer(false);
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   state.cmdQuery = "";
   state.cmdIndex = 0;
   const modal = document.getElementById("cmd-modal");
   const input = document.getElementById("cmd-input");
   input.value = "";
+  input.setAttribute("aria-expanded", "true");
   renderCommandList();
   modal.setAttribute("data-open", "true");
   modal.setAttribute("aria-hidden", "false");
+  setBackgroundInert(true);
   document.body.style.overflow = "hidden";
   input.focus();
 }
 
-function closeCommandPalette() {
+function closeCommandPalette(restoreFocus = true) {
   const modal = document.getElementById("cmd-modal");
   if (!modal || modal.getAttribute("data-open") !== "true") return;
+  const input = document.getElementById("cmd-input");
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
   modal.setAttribute("data-open", "false");
   modal.setAttribute("aria-hidden", "true");
+  setBackgroundInert(false);
   document.body.style.overflow = "";
-  state.lastFocused?.focus();
-  state.lastFocused = null;
+  if (restoreFocus) {
+    state.lastFocused?.focus();
+    state.lastFocused = null;
+  }
 }
 
 async function copyEmail() {
@@ -797,6 +1420,7 @@ async function copyEmail() {
     await navigator.clipboard.writeText(profile.email);
     btn.classList.add("copied");
     label.textContent = "Copied to clipboard";
+    showToast("Email copied to clipboard");
     setTimeout(() => {
       btn.classList.remove("copied");
       label.textContent = profile.email;
@@ -807,36 +1431,51 @@ async function copyEmail() {
 }
 
 function initScrollSpy() {
-  if (!("IntersectionObserver" in window)) return;
-  const sectionIds = ["projects", "repositories", "focus", "certificates"];
-  const links = document.querySelectorAll(".nav a, .mobile-nav a");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const target = `#${entry.target.id}`;
-        for (const a of links) {
-          a.classList.toggle("active", a.getAttribute("href") === target);
-        }
+  const sectionIds = ["projects", "workbench", "repositories", "focus", "rigor"];
+  const links = [...document.querySelectorAll(".nav a, .mobile-nav a")];
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const offset = window.scrollY + 130;
+    let activeId = "";
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= offset) {
+        activeId = id;
       }
-    },
-    { rootMargin: "-15% 0px -65% 0px" }
-  );
-  for (const id of sectionIds) {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  }
+    }
+    const target = activeId ? `#${activeId}` : "";
+    for (const a of links) {
+      a.classList.toggle("active", a.getAttribute("href") === target);
+    }
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
 }
 
 function initScrollProgress() {
   const bar = document.getElementById("scroll-progress");
   if (!bar) return;
+  let ticking = false;
   const update = () => {
+    ticking = false;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
     bar.style.width = `${pct.toFixed(2)}%`;
   };
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   update();
 }
 
@@ -855,22 +1494,23 @@ function initReveal() {
         }
       }
     },
-    { threshold: 0.06 }
+    { threshold: 0.05 }
   );
   nodes.forEach((n) => io.observe(n));
 }
 
 function bindEvents() {
-  document.getElementById("theme-toggle").addEventListener("click", (e) => {
+  document.getElementById("theme-toggle").addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme");
-    applyTheme(current === "light" ? "dark" : "light");
-    e.currentTarget.blur();
+    applyTheme(current === "light" ? "dark" : "light", true);
   });
 
   document.getElementById("cmd-trigger").addEventListener("click", openCommandPalette);
-  document.getElementById("cmd-modal").addEventListener("click", (e) => {
+  const cmdModal = document.getElementById("cmd-modal");
+  cmdModal.addEventListener("click", (e) => {
     if (e.target.id === "cmd-modal") closeCommandPalette();
   });
+  cmdModal.addEventListener("keydown", (e) => trapDialogFocus(cmdModal, e));
 
   const cmdInput = document.getElementById("cmd-input");
   cmdInput.addEventListener("input", (e) => {
@@ -883,11 +1523,11 @@ function bindEvents() {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       state.cmdIndex = items.length ? (state.cmdIndex + 1) % items.length : 0;
-      renderCommandList();
+      syncActiveCommandItem();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       state.cmdIndex = items.length ? (state.cmdIndex - 1 + items.length) % items.length : 0;
-      renderCommandList();
+      syncActiveCommandItem();
     } else if (e.key === "Enter" && items[state.cmdIndex]) {
       e.preventDefault();
       const chosen = items[state.cmdIndex];
@@ -897,6 +1537,7 @@ function bindEvents() {
   });
 
   document.getElementById("copy-email-btn").addEventListener("click", copyEmail);
+  document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 
   document.getElementById("repo-search").addEventListener("input", (e) => {
     state.repoQuery = e.target.value;
@@ -907,14 +1548,15 @@ function bindEvents() {
     loadRepositories(true);
   });
 
-  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
-  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  const drawer = document.getElementById("detail-drawer");
+  document.getElementById("drawer-close").addEventListener("click", () => closeDrawer());
+  document.getElementById("drawer-backdrop").addEventListener("click", () => closeDrawer());
+  drawer.addEventListener("keydown", (e) => trapDialogFocus(drawer, e));
 
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      const modal = document.getElementById("cmd-modal");
-      if (modal.getAttribute("data-open") === "true") {
+      if (cmdModal.getAttribute("data-open") === "true") {
         closeCommandPalette();
       } else {
         openCommandPalette();
@@ -926,8 +1568,12 @@ function bindEvents() {
       closeDrawer();
       return;
     }
-    const activeTag = document.activeElement?.tagName;
-    if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+    if (isAnyModalOpen()) return;
+    const active = document.activeElement;
+    const activeTag = active?.tagName;
+    if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT" || active?.isContentEditable) {
+      return;
+    }
     if (e.key === "/") {
       e.preventDefault();
       const input = document.getElementById("repo-search");

@@ -3,42 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lukas Seidl</title>
-  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Author of Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, pe-lens, evalspec, and maintainer of Kiwi Tweaks.">
+  <title>Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI</title>
+  <meta name="description" content="Lukas Seidl — systems, reverse engineering, and applied AI developer in Salzburg, Austria. Owner of Kiwi Tweaks (kiwitweaks.net) and author of pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
   <meta name="theme-color" content="#08090a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lukas Seidl">
-  <meta property="og:description" content="Systems, reverse engineering, and applied AI developer in Salzburg, Austria. Java/JNI &amp; Rust obfuscators, PE32+ binary analysis, and LLM evaluation tooling.">
+  <meta property="og:title" content="Lukas Seidl — Systems, Reverse Engineering &amp; Applied AI">
+  <meta property="og:description" content="Owner of Kiwi Tweaks (kiwitweaks.net). Java/JNI &amp; Rust obfuscation, PE32+ reverse-engineering tooling, Windows anti-tamper, and LLM evaluation harnesses.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
-  <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.svg">
+  <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <link rel="canonical" href="https://kxwie-studios.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090a'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%23ffffff' stroke-opacity='0.18'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23f3f4f6'%3ELS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js-anim");
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#fcfcfd" : "#08090a");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lukas Seidl",
+    "url": "https://kxwie-studios.github.io/",
+    "email": "mailto:lukas.seidl1304@icloud.com",
+    "jobTitle": "Systems, Reverse Engineering & Applied AI Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Salzburg",
+      "addressCountry": "AT"
+    },
+    "sameAs": [
+      "https://github.com/Kxwie-Studios",
+      "https://kiwitweaks.net"
+    ],
+    "owns": {
+      "@type": "WebSite",
+      "name": "Kiwi Tweaks",
+      "url": "https://kiwitweaks.net"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
-  <header class="header">
+  <header class="header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">Lukas Seidl</a>
 
       <nav class="nav" aria-label="Primary">
         <a href="#projects">Projects</a>
+        <a href="#workbench">Workbench</a>
         <a href="#repositories">Open Source</a>
-        <a href="#focus">Focus</a>
-        <a href="#certificates">Certificates</a>
+        <a href="#focus">Architecture</a>
+        <a href="#rigor">Rigor</a>
       </nav>
 
       <div class="header-actions">
-        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick menu (Ctrl+K)">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick command menu" title="Quick menu">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
             <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
           </svg>
           <span>Jump</span>
-          <kbd>Ctrl K</kbd>
+          <kbd id="cmd-shortcut">Ctrl K</kbd>
         </button>
 
         <button class="icon-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -54,9 +96,10 @@
     </div>
     <nav class="mobile-nav container" aria-label="Mobile sections">
       <a href="#projects">Projects</a>
+      <a href="#workbench">Workbench</a>
       <a href="#repositories">Open Source</a>
-      <a href="#focus">Focus</a>
-      <a href="#certificates">Certificates</a>
+      <a href="#focus">Architecture</a>
+      <a href="#rigor">Rigor</a>
     </nav>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -67,7 +110,9 @@
       <div class="container">
         <div class="hero-status">
           <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Salzburg, Austria</span>
-          <span class="hero-meta-text">Owner of Kiwi Tweaks &middot; Systems, Security &amp; Applied AI</span>
+          <span class="hero-meta-text">
+            Owner of <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">Kiwi Tweaks ↗</a> &middot; Systems, Security &amp; Applied AI
+          </span>
         </div>
         <h1 class="hero-title">Lukas Seidl</h1>
         <p class="hero-lead" id="hero-bio"></p>
@@ -78,6 +123,13 @@
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
             </svg>
             GitHub
+          </a>
+          <a class="btn btn-secondary" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2.2 8h11.6M8 2a9.2 9.2 0 0 1 2.3 6A9.2 9.2 0 0 1 8 14a9.2 9.2 0 0 1-2.3-6A9.2 9.2 0 0 1 8 2Z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            kiwitweaks.net ↗
           </a>
           <button class="btn btn-secondary" type="button" id="copy-email-btn">
             <svg class="icon-mail" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -95,19 +147,19 @@
         <div class="hero-strip" aria-label="Snapshot">
           <div class="strip-cell">
             <span class="strip-k">Open Source</span>
-            <span class="strip-v"><span id="stat-repos">6</span> public tools</span>
+            <span class="strip-v"><span id="stat-repos">7</span> public repos</span>
           </div>
           <div class="strip-cell">
             <span class="strip-k">Languages</span>
             <span class="strip-v">Rust · Java · C · Python</span>
           </div>
           <div class="strip-cell">
-            <span class="strip-k">Focus</span>
-            <span class="strip-v">Obfuscation · RE · AI</span>
+            <span class="strip-k">Product</span>
+            <span class="strip-v"><a class="strip-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net ↗</a></span>
           </div>
           <div class="strip-cell">
-            <span class="strip-k">Releases</span>
-            <span class="strip-v">CI-verified binaries</span>
+            <span class="strip-k">Verification</span>
+            <span class="strip-v">CI-tested releases</span>
           </div>
         </div>
       </div>
@@ -118,7 +170,7 @@
         <div class="section-head">
           <div>
             <h2>Projects</h2>
-            <p class="section-sub">Select any card for architecture notes and quick-start commands</p>
+            <p class="section-sub">Open any card for architecture notes, direct downloads, and quick-start commands</p>
           </div>
           <div class="filter-group" id="project-filters" role="group" aria-label="Filter projects by domain"></div>
         </div>
@@ -126,14 +178,30 @@
       </div>
     </section>
 
+    <section class="section reveal" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Systems Workbench</h2>
+            <p class="section-sub">Interactive snapshots from each shipped stack</p>
+          </div>
+          <div class="filter-group" id="workbench-tabs" role="tablist" aria-label="Systems workbench views"></div>
+        </div>
+        <div class="workbench-shell" id="workbench-stage" role="tabpanel"></div>
+      </div>
+    </section>
+
     <section class="section reveal" id="repositories">
       <div class="container">
         <div class="section-head">
-          <h2>Open Source</h2>
+          <div>
+            <h2>Open Source</h2>
+            <p class="section-sub">Release binaries, CI status, and repository activity from Kxwie-Studios</p>
+          </div>
           <div class="sync-group">
             <span class="sync-status" id="repo-status">
               <span class="sync-dot" aria-hidden="true"></span>
-              <span id="repo-status-text">Syncing…</span>
+              <span id="repo-status-text">Loading…</span>
             </span>
             <button class="refresh-btn" type="button" id="refresh-repos" aria-label="Refresh GitHub repositories" title="Refresh from GitHub">
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -161,19 +229,27 @@
     <section class="section reveal" id="focus">
       <div class="container">
         <div class="section-head">
-          <h2>Focus</h2>
-          <span class="section-note">Core engineering domains &amp; stack</span>
+          <div>
+            <h2>Architecture &amp; Focus</h2>
+            <p class="section-sub">Three connected toolchains — click any node to inspect its architecture</p>
+          </div>
+          <span class="section-note">Java/JNI · Rust/Win32 · Analysis/AI</span>
         </div>
+        <div class="arch-card" id="ecosystem-diagram"></div>
         <div class="focus-grid" id="focus-grid"></div>
       </div>
     </section>
 
-    <section class="section reveal" id="certificates">
+    <section class="section reveal" id="rigor">
       <div class="container">
         <div class="section-head">
-          <h2>Certificates</h2>
-          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter certificates by track"></div>
+          <div>
+            <h2>Engineering Rigor &amp; Study Tracks</h2>
+            <p class="section-sub">Verification practices across shipped repos and active certification tracks</p>
+          </div>
+          <div class="filter-group" id="cert-filters" role="group" aria-label="Filter study tracks"></div>
         </div>
+        <div class="rigor-strip" id="rigor-grid"></div>
         <div class="cert-grid" id="cert-grid"></div>
       </div>
     </section>
@@ -182,20 +258,22 @@
       <div class="container contact-row">
         <div>
           <h2>Get in touch</h2>
-          <p class="contact-copy">Open to reverse engineering, security tooling, and applied AI work.</p>
+          <p class="contact-copy">Open to reverse engineering, systems security tooling, and applied AI roles.</p>
         </div>
         <div class="contact-actions">
           <a class="btn btn-secondary" href="mailto:lukas.seidl1304@icloud.com">lukas.seidl1304@icloud.com</a>
+          <a class="btn btn-ghost" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net ↗</a>
           <a class="btn btn-ghost" href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer">github.com/Kxwie-Studios ↗</a>
+          <button class="btn btn-ghost" type="button" id="print-cv-btn">Print CV</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Lukas Seidl</span>
-      <span class="footer-hint">Salzburg, Austria &middot; Press <kbd>Ctrl K</kbd> to jump</span>
+      <span>© <span id="year"></span> Lukas Seidl &middot; <a class="inline-link" href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer">kiwitweaks.net</a></span>
+      <span class="footer-hint">Salzburg, Austria &middot; Press <kbd id="footer-shortcut">Ctrl K</kbd> to jump</span>
     </div>
   </footer>
 
@@ -219,13 +297,24 @@
           <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
           <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
         </svg>
-        <input type="search" id="cmd-input" placeholder="Search projects, sections, or actions…" autocomplete="off">
+        <input
+          type="search"
+          id="cmd-input"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="cmd-list"
+          aria-autocomplete="list"
+          placeholder="Search projects, sections, or actions…"
+          autocomplete="off"
+        >
         <kbd>ESC</kbd>
       </div>
-      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></div>
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=8"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js?v=9"></script>
 </body>
 </html>
