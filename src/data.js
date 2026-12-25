@@ -226,33 +226,6 @@ export const projectGroups = [
 export const openSourceProjects = projectGroups.flatMap((g) => g.projects);
 export const allProjects = [kiwiTweaks, ...openSourceProjects];
 
-export const engineeringNotes = [
-  {
-    title: "Pinning DLLs during PEB walks",
-    tags: "kiwi-shield · Win32",
-    projectId: "kiwi-shield",
-    paragraphs: [
-      "Walking the PEB to resolve FindWindowA worked fine in debug builds, then crashed randomly with 0xC0000005 inside RtlAllocateHeap under parallel --release runs. Windows CNG (NCryptOpenStorageProvider) transiently loads and unloads user32.dll on worker threads, so calling mid-unload jumped into unmapped memory. The resolver now takes LdrLockLoaderLock, skips entries without LDRP_PROCESS_ATTACH_CALLED, and pins the DLL via LdrAddRefDll / LdrUnloadDll."
-    ]
-  },
-  {
-    title: "Chaining bytecode obfuscation into C11 JNI",
-    tags: "kiwi-guard → kiwi-native · JVM",
-    projectId: "kiwi-native",
-    paragraphs: [
-      "Obfuscating before JNI compilation normally breaks ConstantDynamic and custom invokedynamic because JNI cannot invoke bootstrap handles across class access checks, and tight compiled loops leak local refs under -Xcheck:jni. Kiwi Native emits private $kn_cd_* / $kn_id_* bridges on the source class, caches jclass/jmethodID atomically (kn_ptr_load), and runs kn_compact_frame on loop backedges so --preset=strong output runs clean on JDK 17 and 21."
-    ]
-  },
-  {
-    title: "Failing without a branch to patch",
-    tags: "kiwi-vm · Rust",
-    projectId: "kiwi-vm",
-    paragraphs: [
-      "Returning Err(Tampered) after an anti-debug check takes seconds to patch out with a flipped jump. In kiwi-vm, runtime signals get OR'd into a sticky word and mixed through an ARX accumulator inside the VM loop. No branch changes direction; derive_release_key simply produces the wrong key and ChaCha20-Poly1305 fails downstream."
-    ]
-  }
-];
-
 export const fallbackRepositories = [
   {
     name: "pe-lens",

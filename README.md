@@ -17,6 +17,6 @@ Then open `http://localhost:8080` (or `/cv.html` for the printable CV).
 - `index.html`, `styles.css`: compact editorial layout, subtle entrance and scroll animations, sliding tab underline, dark/light themes, notes drawer, and screenshot lightbox.
 - `cv.html`, `cv.css`: dedicated 1-page printable A4 CV page covering Siconnex, Red Bull IT (2027), KiwiTweaks, open-source projects, and technical skills.
 - `404.html`: matching dark/light fallback page linking back to `/` and `/cv.html`.
-- `src/data.js`: experience, KiwiTweaks details, grouped open-source projects, engineering notes, and fallback release metadata.
-- `src/github.js`: reads `src/github-snapshot.json` (updated every 6 hours by `.github/workflows/sync-github.yml`) and supports ETag-backed live refresh.
-- `src/app.js`: renders experience, projects, notes, animated tab switcher, lightbox, scroll reveal, and `?project=<id>` deep-linked drawer.
+- `src/data.js`: experience, KiwiTweaks details, grouped open-source projects, and fallback release metadata.
+- `src/github.js`: reads `src/github-snapshot.json` (updated every 6 hours by `.github/workflows/sync-github.yml`) and fetches `/releases/latest` on live refresh.
+- `src/app.js`: renders experience, projects, animated tab switcher, lightbox, scroll reveal, and `?project=<id>` deep-linked drawer.

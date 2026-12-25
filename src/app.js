@@ -1,13 +1,12 @@
 import {
   allProjects,
-  engineeringNotes,
   experience,
   kiwiScreens,
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=20";
-import { fetchGitHubState } from "./github.js?v=20";
+} from "./data.js?v=21";
+import { fetchGitHubState } from "./github.js?v=21";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
@@ -30,7 +29,6 @@ function init() {
   renderKiwiShotTabs();
   renderKiwiShot(false);
   renderProjects();
-  renderNotes();
   bindEvents();
   initScrollSpy();
   initReadBar();
@@ -379,52 +377,6 @@ function renderProjects() {
 
     row.append(label, items);
     return row;
-  }));
-}
-
-function renderNotes() {
-  const host = document.getElementById("notes-list");
-  host.replaceChildren(...engineeringNotes.map((note) => {
-    const entry = document.createElement("article");
-    entry.className = "note-entry";
-
-    const aside = document.createElement("div");
-    aside.className = "note-aside";
-
-    const h3 = document.createElement("h3");
-    h3.className = "note-title";
-    h3.textContent = note.title;
-
-    const tags = document.createElement("p");
-    tags.className = "note-tags";
-    tags.textContent = note.tags;
-
-    aside.append(h3, tags);
-
-    const project = allProjects.find((p) => p.id === note.projectId);
-    if (project) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "text-btn note-repo";
-      btn.append(document.createTextNode(`Inspect ${project.title} `));
-      const arr = document.createElement("span");
-      arr.className = "arrow-shift";
-      arr.textContent = "→";
-      btn.append(arr);
-      btn.addEventListener("click", () => openProjectDrawer(project));
-      aside.append(btn);
-    }
-
-    const prose = document.createElement("div");
-    prose.className = "note-prose";
-    for (const para of note.paragraphs) {
-      const p = document.createElement("p");
-      appendRichText(p, para);
-      prose.append(p);
-    }
-
-    entry.append(aside, prose);
-    return entry;
   }));
 }
 
@@ -800,7 +752,7 @@ async function copyEmail() {
 }
 
 function initScrollSpy() {
-  const ids = ["experience", "kiwitweaks", "projects", "notes"];
+  const ids = ["experience", "kiwitweaks", "projects"];
   const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   let ticking = false;
   const update = () => {
