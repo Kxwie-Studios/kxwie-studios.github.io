@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 · Lukas Seidl</title>
-  <meta name="theme-color" content="#0c0d10">
+  <meta name="theme-color" content="#0a0c0e">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceef2'%3ELS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,31 +18,31 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#0c0d10");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8f7" : "#0a0c0e");
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0c0d10;
-      --ink: #eceef2;
-      --ink-2: #9ba3b2;
-      --ink-3: #767f90;
-      --line: rgba(255, 255, 255, 0.16);
-      --accent: #5dc29b;
-      --btn-bg: #eceef2;
-      --btn-ink: #0c0d10;
+      --bg: #0a0c0e;
+      --ink: #f1f5f4;
+      --ink-2: #a0aab2;
+      --ink-3: #717d86;
+      --line: rgba(226, 238, 234, 0.165);
+      --accent: #3ecf8e;
+      --btn-bg: #f1f5f4;
+      --btn-ink: #0a0c0e;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #fafafa;
-      --ink: #111318;
-      --ink-2: #4b5262;
-      --ink-3: #687082;
-      --line: rgba(17, 19, 24, 0.22);
-      --accent: #047857;
-      --btn-bg: #111318;
+      --bg: #f6f8f7;
+      --ink: #0f1615;
+      --ink-2: #44504e;
+      --ink-3: #647270;
+      --line: rgba(15, 23, 22, 0.18);
+      --accent: #057a55;
+      --btn-bg: #0f1615;
       --btn-ink: #ffffff;
     }
     * { box-sizing: border-box; }
