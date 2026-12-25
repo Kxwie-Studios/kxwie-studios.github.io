@@ -8,15 +8,15 @@ export const profile = {
 export const experience = [
   {
     company: "Red Bull",
-    role: "Software Engineer · Junior Developer · Cybersecurity Specialist",
-    location: "Salzburg",
-    summary: "Software development, engineering, and cybersecurity work."
+    role: "IT (Incoming)",
+    location: "2027 · Salzburg",
+    summary: "Joining Red Bull IT in 2027."
   },
   {
-    company: "Siconex",
-    role: "Software Engineer · Junior Developer · Cybersecurity Specialist",
-    location: "Austria",
-    summary: "Software engineering, development, and security engineering."
+    company: "Siconnex",
+    role: "Software Engineering & Application Security",
+    location: "Summer 2026 · Austria",
+    summary: "Built their visitor management system from scratch (frontend and backend), shipped a custom internal AI agent grounded in company data to answer questions for sales staff, and worked on application security."
   }
 ];
 
@@ -48,6 +48,7 @@ export const kiwiTweaks = {
   id: "kiwi-tweaks",
   repoName: "kiwitweaks-releases",
   title: "KiwiTweaks",
+  logo: "./assets/kiwi-logo.svg",
   category: "Windows product",
   version: "v2.5.0",
   role: "Creator & maintainer",
@@ -74,6 +75,7 @@ export const projectGroups = [
         id: "kiwi-guard",
         repoName: "kiwi-guard",
         title: "Kiwi Guard",
+        logo: "./assets/logos/kiwi-guard.svg",
         category: "Java obfuscator",
         version: "v2.4.0",
         language: "Java",
@@ -94,6 +96,7 @@ export const projectGroups = [
         id: "kiwi-native",
         repoName: "kiwi-native",
         title: "Kiwi Native",
+        logo: "./assets/logos/kiwi-native.svg",
         category: "Java-to-JNI compiler",
         version: "v1.3.0",
         language: "Java / C11",
@@ -120,6 +123,7 @@ export const projectGroups = [
         id: "kiwi-vm",
         repoName: "kiwi-vm",
         title: "kiwi-vm",
+        logo: "./assets/logos/kiwi-vm.svg",
         category: "Rust bytecode VM",
         version: "v1.3.0",
         language: "Rust",
@@ -140,6 +144,7 @@ export const projectGroups = [
         id: "kiwi-shield",
         repoName: "kiwi-shield",
         title: "kiwi-shield",
+        logo: "./assets/logos/kiwi-shield.svg",
         category: "Windows anti-tamper",
         version: "v1.3.0",
         language: "Rust / Win32",
@@ -166,6 +171,7 @@ export const projectGroups = [
         id: "pe-lens",
         repoName: "pe-lens",
         title: "pe-lens",
+        logo: "./assets/logos/pe-lens.svg",
         category: "PE32+ workstation",
         version: "v2.3.0",
         language: "Rust",
@@ -174,6 +180,11 @@ export const projectGroups = [
         releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
         stack: "Rust, PE32+ / .NET, x86_64 / ARM64",
         quickCommand: "pe-lens ui sample.exe",
+        preview: {
+          src: "./assets/pe-lens-preview.webp",
+          alt: "pe-lens v2.3.0 browser workstation inspecting pe-lens.exe with triage score, PE memory and section map, sliding-window entropy curve, and DLL to API capability graph",
+          caption: "pe-lens v2.3.0 inspecting a PE32+ binary: triage score, section map, sliding-window entropy, and DLL capability graph."
+        },
         blurb: "PE32+ inspector and local browser UI with zero unsafe Rust. Drop any .exe, .dll, or .sys for x86/x64/ARM64 disasm, entry-point CFG graph, .NET CLR metadata, and YARA export.",
         details: [
           "Disassembles x86, x86_64, and ARM64 entry points with RIP-relative and absolute IAT symbol lookup, and draws a clickable basic-block CFG SVG right in the browser UI.",
@@ -186,6 +197,7 @@ export const projectGroups = [
         id: "evalspec",
         repoName: "evalspec",
         title: "evalspec",
+        logo: "./assets/logos/evalspec.svg",
         category: "LLM eval runner",
         version: "v2.0.0",
         language: "Python",
@@ -194,6 +206,11 @@ export const projectGroups = [
         releaseUrl: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",
         stack: "Python 3.11+, stdlib only",
         quickCommand: "python evalspec-2.0.0.pyz run suite.json --trials 5 --cache eval.db --html report.html",
+        preview: {
+          src: "./assets/evalspec-preview.webp",
+          alt: "evalspec standalone HTML run report showing Pass^2 rate, p50 and p95 latency, token cost, case reliability bars, and filterable case table",
+          caption: "evalspec standalone HTML report: pass^k rate, p50/p95 latency, USD cost tracking, and filterable case results."
+        },
         blurb: "Zero-dependency Python runner for testing LLM and agent prompts before shipping. Multi-turn mock tool loops across OpenAI, Anthropic, Gemini, and Ollama with SQLite cache and USD caps.",
         details: [
           "Talks natively to OpenAI-compatible endpoints, Anthropic Messages, Google Gemini, Ollama, and local servers with 429/5xx backoff retries and zero third-party packages.",
@@ -242,7 +259,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/pe-lens",
     html_url: "https://github.com/Kxwie-Studios/pe-lens",
     language: "Rust",
-    pushed_at: "2026-12-24T19:04:22Z",
+    pushed_at: "2026-12-24T20:54:07Z",
     latest_release: {
       tag: "v2.3.0",
       url: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
@@ -257,7 +274,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-guard",
     html_url: "https://github.com/Kxwie-Studios/kiwi-guard",
     language: "Java",
-    pushed_at: "2026-12-24T19:15:03Z",
+    pushed_at: "2026-12-24T20:45:00Z",
     latest_release: {
       tag: "v2.4.0",
       url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.4.0",
@@ -272,7 +289,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-native",
     html_url: "https://github.com/Kxwie-Studios/kiwi-native",
     language: "Java",
-    pushed_at: "2026-12-24T19:24:46Z",
+    pushed_at: "2026-12-24T20:45:00Z",
     latest_release: {
       tag: "v1.3.0",
       url: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.3.0",
@@ -287,7 +304,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-vm",
     html_url: "https://github.com/Kxwie-Studios/kiwi-vm",
     language: "Rust",
-    pushed_at: "2026-12-24T18:45:18Z",
+    pushed_at: "2026-12-24T20:45:00Z",
     latest_release: {
       tag: "v1.3.0",
       url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.3.0",
@@ -302,7 +319,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-shield",
     html_url: "https://github.com/Kxwie-Studios/kiwi-shield",
     language: "Rust",
-    pushed_at: "2026-12-24T19:33:00Z",
+    pushed_at: "2026-12-24T20:51:00Z",
     latest_release: {
       tag: "v1.3.0",
       url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.3.0",
@@ -317,7 +334,7 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/evalspec",
     html_url: "https://github.com/Kxwie-Studios/evalspec",
     language: "Python",
-    pushed_at: "2026-12-24T19:10:04Z",
+    pushed_at: "2026-12-24T20:45:00Z",
     latest_release: {
       tag: "v2.0.0",
       url: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",

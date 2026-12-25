@@ -1,7 +1,6 @@
-import { fallbackRepositories, profile } from "./data.js?v=18";
+import { fallbackRepositories, profile } from "./data.js?v=20";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v18`;
-const ETAG_KEY = `gh_etag_${profile.githubUsername}_v18`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v20`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`
@@ -56,25 +55,41 @@ async function loadSnapshot() {
   }
 }
 
+async function fetchLatestRelease(owner, repoName) {
+  const resp = await fetch(
+    `https://api.github.com/repos/${owner}/${repoName}/releases/latest`,
+    { headers: { Accept: "application/vnd.github+json" } }
+  );
+  if (resp.status === 404) return { release: null, rateLimited: false };
+  if (resp.status === 403 || resp.status === 429) return { release: undefined, rateLimited: true };
+  if (!resp.ok) return { release: undefined, rateLimited: false };
+
+  const rel = await resp.json();
+  const assets = Array.isArray(rel.assets) ? rel.assets : [];
+  const primary = assets.find((a) => /\.(exe|jar|pyz|msi|zip)$/i.test(String(a.name || ""))) || assets[0] || null;
+  return {
+    release: {
+      tag: rel.tag_name || null,
+      url: rel.html_url || null,
+      asset_name: primary?.name || null,
+      asset_url: primary?.browser_download_url || null,
+      asset_size: primary?.size || 0
+    },
+    rateLimited: false
+  };
+}
+
 async function runLiveRefresh() {
   const base = lastGoodRepos || snapshotRepos || fallbackRepositories;
   try {
-    const headers = { Accept: "application/vnd.github+json" };
-    const prevEtag = readEtag();
-    if (prevEtag) headers["If-None-Match"] = prevEtag;
-
     const resp = await fetch(
       `https://api.github.com/users/${profile.githubUsername}/repos?sort=updated&per_page=100`,
-      { headers }
+      { headers: { Accept: "application/vnd.github+json" } }
     );
-
-    if (resp.status === 304) {
-      return { repos: base, generatedAt: Date.now(), source: "live" };
+    if (resp.status === 403 || resp.status === 429) {
+      return { repos: base, generatedAt: snapshotDate, source: "snapshot", rateLimited: true };
     }
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-
-    const nextEtag = resp.headers.get("ETag");
-    if (nextEtag) writeEtag(nextEtag);
 
     const rawRepos = await resp.json();
     if (!Array.isArray(rawRepos) || rawRepos.length === 0) {
@@ -85,10 +100,30 @@ async function runLiveRefresh() {
       .filter((r) => !r.fork && !HIDDEN_REPOS.has(String(r.name || "").toLowerCase()))
       .map((r) => normalizeRepo(r, base));
 
-    const merged = mergeWithBase(filtered, base);
+    const tracked = new Set(fallbackRepositories.map((r) => r.name.toLowerCase()));
+    let rateLimited = false;
+
+    const enriched = await Promise.all(
+      filtered.map(async (repo) => {
+        if (!tracked.has(repo.name.toLowerCase())) return repo;
+        try {
+          const res = await fetchLatestRelease(profile.githubUsername, repo.name);
+          if (res.rateLimited) {
+            rateLimited = true;
+            return repo;
+          }
+          if (res.release !== undefined) {
+            return { ...repo, latest_release: res.release };
+          }
+        } catch {}
+        return repo;
+      })
+    );
+
+    const merged = mergeWithBase(enriched, base);
     lastGoodRepos = merged;
     writeCache({ repos: merged, fetchedAt: Date.now() });
-    return { repos: merged, generatedAt: Date.now(), source: "live" };
+    return { repos: merged, generatedAt: Date.now(), source: "live", rateLimited };
   } catch {
     return { repos: base, generatedAt: snapshotDate, source: "snapshot", rateLimited: true };
   }
@@ -102,7 +137,7 @@ function mergeWithBase(incoming, base) {
     return {
       ...prev,
       ...repo,
-      latest_release: repo.latest_release || prev.latest_release || null,
+      latest_release: repo.latest_release !== undefined ? (repo.latest_release || prev.latest_release || null) : (prev.latest_release || null),
       ci: repo.ci || prev.ci || null
     };
   });
@@ -138,19 +173,5 @@ function readCache() {
 function writeCache(payload) {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
-  } catch {}
-}
-
-function readEtag() {
-  try {
-    return localStorage.getItem(ETAG_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writeEtag(etag) {
-  try {
-    localStorage.setItem(ETAG_KEY, etag);
   } catch {}
 }

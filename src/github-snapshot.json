@@ -1,216 +1,214 @@
 {
-    "generated_at":  "2026-12-24T19:46:19Z",
-    "login":  "Kxwie-Studios",
-    "repos":  [
-                  {
-                      "name":  "kiwi-vm",
-                      "full_name":  "Kxwie-Studios/kiwi-vm",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-vm",
-                      "description":  "Rust bytecode VM \u0026 obfuscator. Build-secret polymorphic ISA, 30-slot v2 policies, key-release proofs, Dijkstra CFG floor, and silent tamper diffusion.",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T18:45:18Z",
-                      "topics":  [
-                                     "bytecode",
-                                     "mba",
-                                     "obfuscation",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "security",
-                                     "vm"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.3.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.3.0",
-                                             "asset_name":  null,
-                                             "asset_url":  null,
-                                             "asset_size":  0,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/51646504750"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-native",
-                      "full_name":  "Kxwie-Studios/kiwi-native",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-native",
-                      "description":  "Java-to-Native (JNI) compiler for JDK 17+. Atomic JNI handle pool, loop frame compaction, indy/condy bridges, C CFG flattening, and multi-TU native builds.",
-                      "language":  "Java",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:41:29Z",
-                      "topics":  [
-                                     "asm",
-                                     "c",
-                                     "compiler",
-                                     "java",
-                                     "jni",
-                                     "jvm",
-                                     "obfuscator",
-                                     "reverse-engineering",
-                                     "security"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.3.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.3.0",
-                                             "asset_name":  "kiwi-native-1.3.0.jar",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.3.0/kiwi-native-1.3.0.jar",
-                                             "asset_size":  499974,
-                                             "downloads":  1
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/51654856631"
-                             }
-                  },
-                  {
-                      "name":  "pe-lens",
-                      "full_name":  "Kxwie-Studios/pe-lens",
-                      "html_url":  "https://github.com/Kxwie-Studios/pe-lens",
-                      "description":  "PE32+ reverse-engineering workstation in pure safe Rust. EntryPoint x86/x64/ARM64 disasm + CFG SVG, .NET CLR metadata, live pattern search, and YARA export.",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:04:22Z",
-                      "topics":  [
-                                     "binary-analysis",
-                                     "gui",
-                                     "obfuscation",
-                                     "pe32",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "security"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.3.0",
-                                             "url":  "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
-                                             "asset_name":  "pe-lens-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.3.0/pe-lens-windows-x86_64.exe",
-                                             "asset_size":  1317888,
-                                             "downloads":  1
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/pe-lens/actions/runs/51649359622"
-                             }
-                  },
-                  {
-                      "name":  "evalspec",
-                      "full_name":  "Kxwie-Studios/evalspec",
-                      "html_url":  "https://github.com/Kxwie-Studios/evalspec",
-                      "description":  "Zero-dependency Python LLM \u0026 agent evaluation harness. OpenAI/Anthropic/Gemini/Ollama adapters, multi-turn tool loops, USD cost caps, SQLite cache, and HTML dashboards.",
-                      "language":  "Python",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:10:04Z",
-                      "topics":  [
-                                     "agents",
-                                     "ai-engineering",
-                                     "benchmark",
-                                     "cli",
-                                     "evals",
-                                     "llm",
-                                     "python"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.0.0",
-                                             "url":  "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",
-                                             "asset_name":  "evalspec-2.0.0.pyz",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.0.0/evalspec-2.0.0.pyz",
-                                             "asset_size":  113347,
-                                             "downloads":  1
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/evalspec/actions/runs/51650212153"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-guard",
-                      "full_name":  "Kxwie-Studios/kiwi-guard",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-guard",
-                      "description":  "Java obfuscator for JDK 17+. 22-pass ASM 9 protection with Condy strings, bijective switches, MBA, Quilt/Fabric/NeoForge/Mixin guards, and ProGuard retrace.",
-                      "language":  "Java",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:15:03Z",
-                      "topics":  [
-                                     "asm",
-                                     "bytecode",
-                                     "java",
-                                     "jvm",
-                                     "minecraft",
-                                     "obfuscator",
-                                     "reverse-engineering",
-                                     "security"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.4.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.4.0",
-                                             "asset_name":  "kiwi-guard-2.4.0.jar",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.4.0/kiwi-guard-2.4.0.jar",
-                                             "asset_size":  1038992,
-                                             "downloads":  1
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/51650966748"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-shield",
-                      "full_name":  "Kxwie-Studios/kiwi-shield",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-shield",
-                      "description":  "Rust obfuscator \u0026 Windows anti-tamper crate. Zero-unsafe AST CFG flattening, PE/IAT/PEB integrity, Segment Heap \u0026 syscall checks, and TPM 2.0 attestation.",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:40:11Z",
-                      "topics":  [
-                                     "anti-tamper",
-                                     "obfuscation",
-                                     "pe-integrity",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "security",
-                                     "windows"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.3.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.3.0",
-                                             "asset_name":  null,
-                                             "asset_url":  null,
-                                             "asset_size":  0,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/51654660098"
-                             }
-                  },
-                  {
-                      "name":  "kiwitweaks-releases",
-                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
-                      "language":  "Other",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-24T19:02:55Z",
-                      "topics":  [
-
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.5.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.0",
-                                             "asset_name":  "KiwiTweaks-v2.5.0-Setup.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe",
-                                             "asset_size":  7196739,
-                                             "downloads":  1
-                                         },
-                      "ci":  null
-                  }
-              ]
+  "generated_at": "2026-12-25T00:32:35Z",
+  "login": "Kxwie-Studios",
+  "repos": [
+    {
+      "name": "evalspec",
+      "full_name": "Kxwie-Studios/evalspec",
+      "html_url": "https://github.com/Kxwie-Studios/evalspec",
+      "description": "Zero-dependency Python LLM & agent evaluation harness. OpenAI/Anthropic/Gemini/Ollama adapters, multi-turn tool loops, USD cost caps, SQLite cache, and HTML dashboards.",
+      "language": "Python",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:48:08Z",
+      "topics": [
+        "agents",
+        "ai-engineering",
+        "benchmark",
+        "cli",
+        "evals",
+        "llm",
+        "python"
+      ],
+      "latest_release": {
+        "tag": "v2.0.0",
+        "url": "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",
+        "asset_name": "evalspec-2.0.0.pyz",
+        "asset_url": "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.0.0/evalspec-2.0.0.pyz",
+        "asset_size": 113347,
+        "downloads": 1
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/evalspec/actions/runs/51664463298"
+      }
+    },
+    {
+      "name": "kiwi-shield",
+      "full_name": "Kxwie-Studios/kiwi-shield",
+      "html_url": "https://github.com/Kxwie-Studios/kiwi-shield",
+      "description": "Rust obfuscator & Windows anti-tamper crate. Zero-unsafe AST CFG flattening, PE/IAT/PEB integrity, Segment Heap & syscall checks, and TPM 2.0 attestation.",
+      "language": "Rust",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:50:43Z",
+      "topics": [
+        "anti-tamper",
+        "obfuscation",
+        "pe-integrity",
+        "reverse-engineering",
+        "rust",
+        "security",
+        "windows"
+      ],
+      "latest_release": {
+        "tag": "v1.3.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.3.0",
+        "asset_name": null,
+        "asset_url": null,
+        "asset_size": 0,
+        "downloads": 0
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/51664820566"
+      }
+    },
+    {
+      "name": "kiwi-vm",
+      "full_name": "Kxwie-Studios/kiwi-vm",
+      "html_url": "https://github.com/Kxwie-Studios/kiwi-vm",
+      "description": "Rust bytecode VM & obfuscator. Build-secret polymorphic ISA, 30-slot v2 policies, key-release proofs, Dijkstra CFG floor, and silent tamper diffusion.",
+      "language": "Rust",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:48:02Z",
+      "topics": [
+        "bytecode",
+        "mba",
+        "obfuscation",
+        "reverse-engineering",
+        "rust",
+        "security",
+        "vm"
+      ],
+      "latest_release": {
+        "tag": "v1.3.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.3.0",
+        "asset_name": null,
+        "asset_url": null,
+        "asset_size": 0,
+        "downloads": 0
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/51664448247"
+      }
+    },
+    {
+      "name": "kiwi-native",
+      "full_name": "Kxwie-Studios/kiwi-native",
+      "html_url": "https://github.com/Kxwie-Studios/kiwi-native",
+      "description": "Java-to-Native (JNI) compiler for JDK 17+. Atomic JNI handle pool, loop frame compaction, indy/condy bridges, C CFG flattening, and multi-TU native builds.",
+      "language": "Java",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:48:00Z",
+      "topics": [
+        "asm",
+        "c",
+        "compiler",
+        "java",
+        "jni",
+        "jvm",
+        "obfuscator",
+        "reverse-engineering",
+        "security"
+      ],
+      "latest_release": {
+        "tag": "v1.3.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.3.0",
+        "asset_name": "kiwi-native-1.3.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.3.0/kiwi-native-1.3.0.jar",
+        "asset_size": 499974,
+        "downloads": 1
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/51664444325"
+      }
+    },
+    {
+      "name": "pe-lens",
+      "full_name": "Kxwie-Studios/pe-lens",
+      "html_url": "https://github.com/Kxwie-Studios/pe-lens",
+      "description": "PE32+ reverse-engineering workstation in pure safe Rust. EntryPoint x86/x64/ARM64 disasm + CFG SVG, .NET CLR metadata, live pattern search, and YARA export.",
+      "language": "Rust",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:53:56Z",
+      "topics": [
+        "binary-analysis",
+        "gui",
+        "obfuscation",
+        "pe32",
+        "reverse-engineering",
+        "rust",
+        "security"
+      ],
+      "latest_release": {
+        "tag": "v2.3.0",
+        "url": "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
+        "asset_name": "pe-lens-windows-x86_64.exe",
+        "asset_url": "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.3.0/pe-lens-windows-x86_64.exe",
+        "asset_size": 1317888,
+        "downloads": 1
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/pe-lens/actions/runs/51665264024"
+      }
+    },
+    {
+      "name": "kiwi-guard",
+      "full_name": "Kxwie-Studios/kiwi-guard",
+      "html_url": "https://github.com/Kxwie-Studios/kiwi-guard",
+      "description": "Java obfuscator for JDK 17+. 22-pass ASM 9 protection with Condy strings, bijective switches, MBA, Quilt/Fabric/NeoForge/Mixin guards, and ProGuard retrace.",
+      "language": "Java",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-24T20:47:58Z",
+      "topics": [
+        "asm",
+        "bytecode",
+        "java",
+        "jvm",
+        "minecraft",
+        "obfuscator",
+        "reverse-engineering",
+        "security"
+      ],
+      "latest_release": {
+        "tag": "v2.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.4.0",
+        "asset_name": "kiwi-guard-2.4.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.4.0/kiwi-guard-2.4.0.jar",
+        "asset_size": 1038992,
+        "downloads": 2
+      },
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/51664439774"
+      }
+    },
+    {
+      "name": "kiwitweaks-releases",
+      "full_name": "Kxwie-Studios/kiwitweaks-releases",
+      "html_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases",
+      "description": "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
+      "language": "Other",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-24T19:02:55Z",
+      "topics": [],
+      "latest_release": {
+        "tag": "v2.5.0",
+        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.0",
+        "asset_name": "KiwiTweaks-v2.5.0-Setup.exe",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe",
+        "asset_size": 7196739,
+        "downloads": 8
+      },
+      "ci": null
+    }
+  ]
 }

@@ -689,18 +689,29 @@ main:focus {
 
 .proj-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
 .proj-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
   text-align: left;
   transition: color 0.14s ease;
+}
+
+.proj-logo {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
 }
 
 .proj-title-btn:hover {
@@ -953,9 +964,53 @@ main:focus {
 
 .sheet-title-line {
   display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.5rem;
   flex-wrap: wrap;
+}
+
+.sheet-logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.sheet-shot {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sheet-shot-btn {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  transition: border-color 0.16s ease, transform 0.18s var(--ease-out);
+}
+
+.sheet-shot-btn:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.sheet-shot-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.sheet-shot-cap {
+  font-size: 0.74rem;
+  line-height: 1.44;
+  color: var(--ink-3);
 }
 
 .sheet-body h3 {
@@ -1055,6 +1110,12 @@ main:focus {
 
 .sheet-list li {
   overflow-wrap: break-word;
+}
+
+.sheet-list code,
+.sheet-lead code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .sheet-actions {
@@ -1277,5 +1338,59 @@ main:focus {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+@media print {
+  :root,
+  html,
+  body {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #111318 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  * {
+    background: transparent !important;
+    color: #111318 !important;
+    box-shadow: none !important;
+  }
+
+  .header,
+  .skip-link,
+  .backdrop,
+  .sheet,
+  .lightbox,
+  .toast,
+  .sync-inline,
+  .shot-bar,
+  .hero-links,
+  .feature-actions {
+    display: none !important;
+  }
+
+  .js-motion .enter,
+  .js-motion .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: none;
+  }
+
+  .section {
+    padding: 12pt 0;
+    border-top: 0.5pt solid #ccc;
+    break-inside: avoid;
   }
 }

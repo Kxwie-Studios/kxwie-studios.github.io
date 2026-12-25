@@ -6,17 +6,20 @@ import {
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=18";
-import { fetchGitHubState } from "./github.js?v=18";
+} from "./data.js?v=20";
+import { fetchGitHubState } from "./github.js?v=20";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
-const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|CheckClassAdapter|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf\]|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|NCryptOpenStorageProvider|RtlAllocateHeap|FindWindowA|0xC0000005|user32\.dll|ntdll|kn_ptr_load|kn_compact_frame|derive_release_key|--preset=strong|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|--release|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
+const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|quilt\.mod\.json|CheckClassAdapter|KiwiNativeLoader|JNI_OnUnload|kn_unit_\*\.c|kn_rt_key|kn_flow_mask|kn_ptr_load(?:\/cas\/swap)?|kn_compact_frame|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf(?:\(heavy\))?\]|obf_(?:str|bytes|wstr|cstr)!|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|KUSER_SHARED_DATA|NCryptOpenStorageProvider|SRSetRestorePointW|RtlAllocateHeap|FindWindowA|VirtualLock|VS_VERSION_INFO|RT_MANIFEST|KIWI_VM_BUILD_SECRET|KIWI_VM_REQUIRE_SECRET=1|derive_release_key|seal_release_digest|kiwi-engine|\/api\/search|X-PE-Lens-Token|pe\.entry_point|mock_tools|max_turns|llm_judge|max_cost_usd|\{\{var\}\}|0xC0000005|user32\.dll|ntdll|jrt:\/|--preset=strong|--verify|--retrace|--mapOut|--seed|--cache|--html|--github-summary|--release|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|DR0-DR3|DR7|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
 
 const state = {
   repos: [],
   activeScreenIdx: 0,
   activeProjectId: null,
+  lightboxMode: "kiwi",
+  lightboxSingle: null,
+  lightboxReturnDrawer: false,
   lastFocused: null,
   toastTimer: null
 };
@@ -112,6 +115,29 @@ function handleTablistKeydown(e, count, currentIdx, onSelect) {
   }
 }
 
+function attachHorizontalSwipe(el, onLeft, onRight) {
+  if (!el) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  el.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  el.addEventListener("touchend", (e) => {
+    if (!tracking || e.changedTouches.length !== 1) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) onLeft();
+      else onRight();
+    }
+  }, { passive: true });
+}
+
 function renderExperience() {
   const host = document.getElementById("experience-list");
   host.replaceChildren(...experience.map((item) => {
@@ -199,20 +225,37 @@ function renderKiwiShot(animate) {
     }
   }
   if (cap) cap.textContent = screen.caption;
-  syncLightboxMedia();
+  if (state.lightboxMode === "kiwi") syncLightboxMedia();
 }
 
 function syncLightboxMedia() {
-  const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
   const title = document.getElementById("lightbox-title");
   const img = document.getElementById("lightbox-img");
   const cap = document.getElementById("lightbox-cap");
+  const prev = document.getElementById("lightbox-prev");
+  const next = document.getElementById("lightbox-next");
+
+  if (state.lightboxMode === "single" && state.lightboxSingle) {
+    if (title) title.textContent = state.lightboxSingle.title;
+    if (img) {
+      img.src = state.lightboxSingle.src;
+      img.alt = state.lightboxSingle.alt;
+    }
+    if (cap) cap.textContent = state.lightboxSingle.caption;
+    if (prev) prev.hidden = true;
+    if (next) next.hidden = true;
+    return;
+  }
+
+  const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
   if (title) title.textContent = `KiwiTweaks · ${screen.label} (${state.activeScreenIdx + 1}/${kiwiScreens.length})`;
   if (img) {
     img.src = screen.src;
     img.alt = screen.alt;
   }
   if (cap) cap.textContent = screen.caption;
+  if (prev) prev.hidden = false;
+  if (next) next.hidden = false;
 }
 
 function renderKiwiHeaderMeta() {
@@ -257,7 +300,20 @@ function renderProjects() {
       const titleBtn = document.createElement("button");
       titleBtn.type = "button";
       titleBtn.className = "proj-title-btn";
-      titleBtn.textContent = project.title;
+      if (project.logo) {
+        const icon = document.createElement("img");
+        icon.className = "proj-logo";
+        icon.src = project.logo;
+        icon.alt = "";
+        icon.width = 18;
+        icon.height = 18;
+        icon.loading = "lazy";
+        icon.decoding = "async";
+        titleBtn.append(icon);
+      }
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = project.title;
+      titleBtn.append(titleSpan);
       titleBtn.addEventListener("click", () => openProjectDrawer(project));
 
       const metaSpan = document.createElement("span");
@@ -386,7 +442,7 @@ async function loadRepos(forceRefresh) {
     showToast("GitHub rate limit reached");
   } else if (result.source === "live" && forceRefresh) {
     statusEl.textContent = "Updated";
-    showToast("Release info refreshed");
+    showToast("Releases refreshed");
   } else {
     statusEl.textContent = "";
   }
@@ -410,6 +466,14 @@ function openProjectFromUrl() {
   } catch {}
 }
 
+function stepDrawerProject(delta) {
+  if (!state.activeProjectId) return;
+  const idx = allProjects.findIndex((p) => p.id === state.activeProjectId);
+  if (idx < 0) return;
+  const target = allProjects[(idx + delta + allProjects.length) % allProjects.length];
+  openProjectDrawer(target, true);
+}
+
 function openProjectDrawer(project, updateUrl = true) {
   state.activeProjectId = project.id;
   if (updateUrl) setUrlProjectParam(project.id);
@@ -422,6 +486,16 @@ function openProjectDrawer(project, updateUrl = true) {
 
   const titleLine = document.createElement("div");
   titleLine.className = "sheet-title-line";
+  if (project.logo) {
+    const icon = document.createElement("img");
+    icon.className = "sheet-logo";
+    icon.src = project.logo;
+    icon.alt = "";
+    icon.width = 22;
+    icon.height = 22;
+    icon.decoding = "async";
+    titleLine.append(icon);
+  }
   const h3 = document.createElement("h3");
   h3.id = "drawer-title";
   h3.textContent = project.title;
@@ -432,7 +506,7 @@ function openProjectDrawer(project, updateUrl = true) {
 
   const lead = document.createElement("p");
   lead.className = "sheet-lead";
-  lead.textContent = project.summary || project.blurb;
+  appendRichText(lead, project.summary || project.blurb);
 
   const dl = document.createElement("dl");
   dl.className = "sheet-dl";
@@ -465,6 +539,36 @@ function openProjectDrawer(project, updateUrl = true) {
   }
 
   const children = [titleLine, lead, dl];
+
+  if (project.preview) {
+    const fig = document.createElement("figure");
+    fig.className = "sheet-shot";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sheet-shot-btn";
+    btn.setAttribute("aria-label", `View ${project.title} screenshot full size`);
+    const img = document.createElement("img");
+    img.src = project.preview.src;
+    img.alt = project.preview.alt;
+    img.width = 1440;
+    img.height = 900;
+    img.loading = "lazy";
+    img.decoding = "async";
+    btn.append(img);
+    btn.addEventListener("click", () => {
+      openSingleLightbox({
+        title: `${project.title} · ${ver}`,
+        src: project.preview.src,
+        alt: project.preview.alt,
+        caption: project.preview.caption
+      }, true);
+    });
+    const cap = document.createElement("figcaption");
+    cap.className = "sheet-shot-cap";
+    cap.textContent = project.preview.caption;
+    fig.append(btn, cap);
+    children.push(fig);
+  }
 
   if (project.quickCommand) {
     const sec = document.createElement("div");
@@ -500,7 +604,7 @@ function openProjectDrawer(project, updateUrl = true) {
   ul.className = "sheet-list";
   for (const item of project.details) {
     const li = document.createElement("li");
-    li.textContent = item;
+    appendRichText(li, item);
     ul.append(li);
   }
   notes.append(nh4, ul);
@@ -622,8 +726,24 @@ function closeDrawer(restoreFocus = true) {
 }
 
 function openLightbox() {
+  state.lightboxMode = "kiwi";
+  state.lightboxSingle = null;
+  state.lightboxReturnDrawer = false;
   closeDrawer(false);
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  syncLightboxMedia();
+  const lb = document.getElementById("lightbox");
+  lb.setAttribute("data-open", "true");
+  lb.setAttribute("aria-hidden", "false");
+  setBackgroundInert(true);
+  document.body.style.overflow = "hidden";
+  document.getElementById("lightbox-close").focus();
+}
+
+function openSingleLightbox(media, returnToDrawer = false) {
+  state.lightboxMode = "single";
+  state.lightboxSingle = media;
+  state.lightboxReturnDrawer = returnToDrawer;
   syncLightboxMedia();
   const lb = document.getElementById("lightbox");
   lb.setAttribute("data-open", "true");
@@ -638,6 +758,12 @@ function closeLightbox(restoreFocus = true) {
   if (lb.getAttribute("data-open") !== "true") return;
   lb.setAttribute("data-open", "false");
   lb.setAttribute("aria-hidden", "true");
+  const keepDrawer = state.lightboxReturnDrawer && document.getElementById("detail-drawer").getAttribute("data-open") === "true";
+  state.lightboxReturnDrawer = false;
+  if (keepDrawer) {
+    if (restoreFocus) document.getElementById("drawer-close").focus();
+    return;
+  }
   setBackgroundInert(false);
   document.body.style.overflow = "";
   if (restoreFocus) {
@@ -746,36 +872,67 @@ function bindEvents() {
 
   document.getElementById("drawer-close").addEventListener("click", () => closeDrawer());
   document.getElementById("drawer-backdrop").addEventListener("click", () => closeDrawer());
-  document.getElementById("detail-drawer").addEventListener("keydown", (e) => trapFocus(e.currentTarget, e));
-
-  document.getElementById("shot-zoom-btn").addEventListener("click", openLightbox);
-  document.getElementById("shot-expand-btn").addEventListener("click", openLightbox);
-  document.getElementById("lightbox-close").addEventListener("click", () => closeLightbox());
-  document.getElementById("lightbox-prev").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx - 1, false));
-  document.getElementById("lightbox-next").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx + 1, false));
-  document.getElementById("lightbox").addEventListener("click", (e) => {
-    if (e.target.id === "lightbox") closeLightbox();
-  });
-  document.getElementById("lightbox").addEventListener("keydown", (e) => {
+  document.getElementById("detail-drawer").addEventListener("keydown", (e) => {
+    if (document.getElementById("lightbox").getAttribute("data-open") === "true") return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      selectKiwiScreen(state.activeScreenIdx - 1, false);
+      stepDrawerProject(-1);
       return;
     }
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      selectKiwiScreen(state.activeScreenIdx + 1, false);
+      stepDrawerProject(1);
       return;
     }
     trapFocus(e.currentTarget, e);
   });
 
+  const shotZoom = document.getElementById("shot-zoom-btn");
+  shotZoom.addEventListener("click", openLightbox);
+  document.getElementById("shot-expand-btn").addEventListener("click", openLightbox);
+  attachHorizontalSwipe(
+    shotZoom,
+    () => selectKiwiScreen(state.activeScreenIdx + 1, false),
+    () => selectKiwiScreen(state.activeScreenIdx - 1, false)
+  );
+
+  const lightbox = document.getElementById("lightbox");
+  document.getElementById("lightbox-close").addEventListener("click", () => closeLightbox());
+  document.getElementById("lightbox-prev").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx - 1, false));
+  document.getElementById("lightbox-next").addEventListener("click", () => selectKiwiScreen(state.activeScreenIdx + 1, false));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target.id === "lightbox") closeLightbox();
+  });
+  lightbox.addEventListener("keydown", (e) => {
+    if (state.lightboxMode === "kiwi") {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectKiwiScreen(state.activeScreenIdx - 1, false);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        selectKiwiScreen(state.activeScreenIdx + 1, false);
+        return;
+      }
+    }
+    trapFocus(e.currentTarget, e);
+  });
+  attachHorizontalSwipe(
+    lightbox,
+    () => { if (state.lightboxMode === "kiwi") selectKiwiScreen(state.activeScreenIdx + 1, false); },
+    () => { if (state.lightboxMode === "kiwi") selectKiwiScreen(state.activeScreenIdx - 1, false); }
+  );
+
   window.addEventListener("resize", positionTabInk);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeDrawer();
-      closeLightbox();
+      if (document.getElementById("lightbox").getAttribute("data-open") === "true") {
+        closeLightbox();
+      } else {
+        closeDrawer();
+      }
     }
   });
 }
