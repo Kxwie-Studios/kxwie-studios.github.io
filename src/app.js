@@ -59,7 +59,7 @@ function applyTheme(theme) {
     localStorage.setItem("portfolio-theme", theme);
   } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8f7" : "#0a0c0e");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f9" : "#0b0d11");
 }
 
 function showToast(msg) {

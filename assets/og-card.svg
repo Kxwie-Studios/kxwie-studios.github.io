@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0c0e"/>
-  <rect x="88" y="72" width="48" height="3" fill="#3ecf8e"/>
-  <text x="88" y="114" fill="#717d86" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1">SALZBURG, AUSTRIA · SICONNEX · RED BULL IT (2027)</text>
-  <text x="86" y="216" fill="#f1f5f4" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="-2">Lukas Seidl</text>
-  <text x="88" y="284" fill="#a0aab2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Software engineer and cybersecurity specialist.</text>
-  <text x="88" y="324" fill="#a0aab2" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Windows internals, JVM bytecode, binary analysis, and KiwiTweaks.</text>
-  <line x1="88" y1="430" x2="1112" y2="430" stroke="rgba(226,238,234,0.12)" stroke-width="1"/>
-  <text x="88" y="480" fill="#a0aab2" font-family="JetBrains Mono, Consolas, monospace" font-size="17">KiwiTweaks v2.5 · pe-lens · kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · evalspec</text>
-  <text x="88" y="550" fill="#f1f5f4" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kxwie-studios.github.io</text>
-  <text x="1112" y="550" text-anchor="end" fill="#3ecf8e" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kiwitweaks.net</text>
+  <rect width="1200" height="630" fill="#0b0d11"/>
+  <rect x="88" y="72" width="48" height="3" fill="#60a5fa"/>
+  <text x="88" y="114" fill="#6c7789" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" letter-spacing="1">SALZBURG, AUSTRIA · SICONNEX · RED BULL IT (2027)</text>
+  <text x="86" y="216" fill="#eef2f8" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="72" font-weight="600" letter-spacing="-2">Lukas Seidl</text>
+  <text x="88" y="284" fill="#9aa5b6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Software engineer and cybersecurity specialist.</text>
+  <text x="88" y="324" fill="#9aa5b6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="27">Windows internals, JVM bytecode, binary analysis, and KiwiTweaks.</text>
+  <line x1="88" y1="430" x2="1112" y2="430" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+  <text x="88" y="480" fill="#9aa5b6" font-family="JetBrains Mono, Consolas, monospace" font-size="17">KiwiTweaks v2.5 · pe-lens · kiwi-guard · kiwi-native · kiwi-vm · kiwi-shield · evalspec</text>
+  <text x="88" y="550" fill="#eef2f8" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kxwie-studios.github.io</text>
+  <text x="1112" y="550" text-anchor="end" fill="#60a5fa" font-family="JetBrains Mono, Consolas, monospace" font-size="20" font-weight="600">kiwitweaks.net</text>
 </svg>
