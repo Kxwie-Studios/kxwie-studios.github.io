@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:10:29Z",
+  "generated_at": "2026-12-26T12:16:23Z",
   "login": "Kxwie-Studios",
   "repos": [
     {
@@ -198,15 +198,15 @@
       "description": "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
       "language": "Other",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-25T20:27:04Z",
+      "pushed_at": "2026-12-26T06:30:17Z",
       "topics": [],
       "latest_release": {
-        "tag": "v2.5.5",
-        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.5",
-        "asset_name": "KiwiTweaks-v2.5.5-Setup.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.5/KiwiTweaks-v2.5.5-Setup.exe",
-        "asset_size": 7348369,
-        "downloads": 7
+        "tag": "v2.5.6",
+        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.6",
+        "asset_name": "KiwiTweaks-v2.5.6-Setup.exe",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.6/KiwiTweaks-v2.5.6-Setup.exe",
+        "asset_size": 7336034,
+        "downloads": 5
       },
       "ci": null
     }
