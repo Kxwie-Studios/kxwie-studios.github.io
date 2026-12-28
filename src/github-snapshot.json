@@ -1,7 +1,28 @@
 {
-    "generated_at":  "2026-12-28T18:38:51Z",
+    "generated_at":  "2026-12-28T18:46:17Z",
     "login":  "Kxwie-Studios",
     "repos":  [
+                  {
+                      "name":  "kiwitweaks-releases",
+                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
+                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
+                      "language":  "Other",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T18:42:42Z",
+                      "topics":  [
+
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v2.5.9",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.9",
+                                             "asset_name":  "KiwiTweaks-v2.5.9-Setup.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.9/KiwiTweaks-v2.5.9-Setup.exe",
+                                             "asset_size":  7425329,
+                                             "downloads":  0
+                                         },
+                      "ci":  null
+                  },
                   {
                       "name":  "kiwi-pack",
                       "full_name":  "Kxwie-Studios/kiwi-pack",
@@ -70,7 +91,7 @@
                       "name":  "kiwi-llvm",
                       "full_name":  "Kxwie-Studios/kiwi-llvm",
                       "html_url":  "https://github.com/Kxwie-Studios/kiwi-llvm",
-                      "description":  "Modular LLVM 18-21 New Pass Manager obfuscation plugin for C, C++, and Rust",
+                      "description":  "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust",
                       "language":  "C++",
                       "stargazers_count":  1,
                       "pushed_at":  "2026-12-28T18:34:15Z",
@@ -84,33 +105,19 @@
                                      "obfuscator",
                                      "reverse-engineering"
                                  ],
-                      "latest_release":  null,
+                      "latest_release":  {
+                                             "tag":  "v1.0.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.0.0",
+                                             "asset_name":  "libKiwiLlvmPass-linux-x86_64-llvm18.so",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v1.0.0/libKiwiLlvmPass-linux-x86_64-llvm18.so",
+                                             "asset_size":  249760,
+                                             "downloads":  0
+                                         },
                       "ci":  {
                                  "status":  "completed",
                                  "conclusion":  "success",
                                  "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52358047614"
                              }
-                  },
-                  {
-                      "name":  "kiwitweaks-releases",
-                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
-                      "language":  "Other",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T17:56:54Z",
-                      "topics":  [
-
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.5.8",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.8",
-                                             "asset_name":  "KiwiTweaks-v2.5.8-Setup.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.8/KiwiTweaks-v2.5.8-Setup.exe",
-                                             "asset_size":  7346074,
-                                             "downloads":  0
-                                         },
-                      "ci":  null
                   },
                   {
                       "name":  "kiwi-shield",
