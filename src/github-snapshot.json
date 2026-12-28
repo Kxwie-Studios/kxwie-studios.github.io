@@ -1,7 +1,103 @@
 {
-    "generated_at":  "2026-12-28T18:46:17Z",
+    "generated_at":  "2026-12-28T19:37:06Z",
     "login":  "Kxwie-Studios",
     "repos":  [
+                  {
+                      "name":  "kiwi-llvm",
+                      "full_name":  "Kxwie-Studios/kiwi-llvm",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-llvm",
+                      "description":  "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust",
+                      "language":  "C++",
+                      "stargazers_count":  1,
+                      "pushed_at":  "2026-12-28T19:35:03Z",
+                      "topics":  [
+                                     "compiler",
+                                     "control-flow-flattening",
+                                     "cpp17",
+                                     "llvm",
+                                     "llvm-pass",
+                                     "mba",
+                                     "obfuscator",
+                                     "reverse-engineering"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.1.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.1.0",
+                                             "asset_name":  "libKiwiLlvmPass-linux-x86_64-llvm18.so",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v1.1.0/libKiwiLlvmPass-linux-x86_64-llvm18.so",
+                                             "asset_size":  284064,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52369928474"
+                             }
+                  },
+                  {
+                      "name":  "kiwi-dump",
+                      "full_name":  "Kxwie-Studios/kiwi-dump",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-dump",
+                      "description":  "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T19:28:48Z",
+                      "topics":  [
+                                     "iat-reconstruction",
+                                     "memory-forensics",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "unpacker",
+                                     "win32",
+                                     "windows"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.1.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.1.0",
+                                             "asset_name":  "kiwi-dump-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.1.0/kiwi-dump-windows-x86_64.exe",
+                                             "asset_size":  1530880,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52368832825"
+                             }
+                  },
+                  {
+                      "name":  "kiwi-pack",
+                      "full_name":  "Kxwie-Studios/kiwi-pack",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
+                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T19:27:05Z",
+                      "topics":  [
+                                     "compression",
+                                     "lz4",
+                                     "packer",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "windows",
+                                     "x86-64"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.1.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.1.0",
+                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.1.0/kiwi-pack-windows-x86_64.exe",
+                                             "asset_size":  947200,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52365680911"
+                             }
+                  },
                   {
                       "name":  "kiwitweaks-releases",
                       "full_name":  "Kxwie-Studios/kiwitweaks-releases",
@@ -19,105 +115,9 @@
                                              "asset_name":  "KiwiTweaks-v2.5.9-Setup.exe",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.9/KiwiTweaks-v2.5.9-Setup.exe",
                                              "asset_size":  7425329,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  null
-                  },
-                  {
-                      "name":  "kiwi-pack",
-                      "full_name":  "Kxwie-Studios/kiwi-pack",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
-                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T18:34:32Z",
-                      "topics":  [
-                                     "compression",
-                                     "lz4",
-                                     "packer",
-                                     "pe",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "windows",
-                                     "x86-64"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.0.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.0.0",
-                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.0.0/kiwi-pack-windows-x86_64.exe",
-                                             "asset_size":  834048,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52359328699"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-dump",
-                      "full_name":  "Kxwie-Studios/kiwi-dump",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-dump",
-                      "description":  "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T18:34:17Z",
-                      "topics":  [
-                                     "iat-reconstruction",
-                                     "memory-forensics",
-                                     "pe",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "unpacker",
-                                     "win32",
-                                     "windows"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.0.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.0.0",
-                                             "asset_name":  "kiwi-dump-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.0.0/kiwi-dump-windows-x86_64.exe",
-                                             "asset_size":  1278976,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52358319288"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-llvm",
-                      "full_name":  "Kxwie-Studios/kiwi-llvm",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-llvm",
-                      "description":  "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust",
-                      "language":  "C++",
-                      "stargazers_count":  1,
-                      "pushed_at":  "2026-12-28T18:34:15Z",
-                      "topics":  [
-                                     "compiler",
-                                     "control-flow-flattening",
-                                     "cpp17",
-                                     "llvm",
-                                     "llvm-pass",
-                                     "mba",
-                                     "obfuscator",
-                                     "reverse-engineering"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.0.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.0.0",
-                                             "asset_name":  "libKiwiLlvmPass-linux-x86_64-llvm18.so",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v1.0.0/libKiwiLlvmPass-linux-x86_64-llvm18.so",
-                                             "asset_size":  249760,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52358047614"
-                             }
                   },
                   {
                       "name":  "kiwi-shield",

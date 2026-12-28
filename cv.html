@@ -31,7 +31,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./cv.css?v=25">
+  <link rel="stylesheet" href="./cv.css?v=26">
 </head>
 <body>
   <a class="skip-link no-print" href="#cv-main">Skip to content</a>
@@ -100,7 +100,7 @@
         <div class="cv-entry">
           <div class="cv-entry-head">
             <h3>KiwiTweaks <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="cv-inline-link">(kiwitweaks.net)</a></h3>
-            <span class="cv-loc">Independent · <span data-repo-ver="kiwitweaks-releases">v2.5.7</span></span>
+            <span class="cv-loc">Independent · <span data-repo-ver="kiwitweaks-releases">v2.5.9</span></span>
           </div>
           <p class="cv-sub">Creator &amp; Maintainer · Rust, Tauri v2, Win32 / UEFI, React 19, Next.js 16, Cloudflare Workers</p>
           <ul class="cv-list">
@@ -116,25 +116,25 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-llvm" target="_blank" rel="noopener noreferrer"><strong>kiwi-llvm</strong></a>
-              <span><span data-repo-ver="kiwi-llvm">v1.0.0</span> · C++17 / LLVM 18-23</span>
+              <span><span data-repo-ver="kiwi-llvm">v1.1.0</span> · C++17 / LLVM 18-23</span>
             </div>
-            <p>Modular New Pass Manager obfuscation plugin for Clang and nightly Rust with eight ordered IR passes (hybrid stack-wipe and ctor string encryption, BB split, 4-family BCF, decoy-padded ARX CFF, PIC/PIE-safe <code>indirectbr</code> and indirect calls, affine constant blinding, and nested MBA), verified across LLVM 18-20 and macOS ARM64 LLVM 23.</p>
+            <p>Modular New Pass Manager obfuscation plugin for Clang and nightly Rust with ten ordered IR passes (C/UTF-16/Rust string encryption with atomic <code>cmpxchg</code> ctor sync, BB split, loop-throttled 4-family BCF, decoy-padded ARX CFF, <code>.data.rel.ro</code> <code>indirectbr</code> and indirect calls, provenance-safe GEP and compare blinding, constant blinding, and quadratic polynomial MBA v2).</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-pack" target="_blank" rel="noopener noreferrer"><strong>kiwi-pack</strong></a>
-              <span><span data-repo-ver="kiwi-pack">v1.0.0</span> · Rust / x86_64</span>
+              <span><span data-repo-ver="kiwi-pack">v1.1.0</span> · Rust / x86_64</span>
             </div>
-            <p>Zero-unsafe transparent PE32+ executable compressor and lossless static unpacker with strict W^X 3-section layout (<code>.kiwip0</code>/<code>.kiwip1</code>/<code>.kiwipd</code>), LZ4 + stream XOR masking, an 883-byte RIP-relative x86_64 stub handling ASLR relocations, imports, and TLS callbacks, and BLAKE3 verification.</p>
+            <p>Zero-unsafe transparent PE32+ executable compressor and lossless static unpacker with strict W^X layout (<code>.kiwip0</code>/<code>.kiwip1</code>/<code>.kiwipd</code>/<code>.kiwipr</code>), LZ4-HC + stream XOR masking, static TLS bridging for <code>thread_local!</code>, lossless resource/overlay preservation, <code>kiwi-pack diff</code>, and BLAKE3 verification.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-dump" target="_blank" rel="noopener noreferrer"><strong>kiwi-dump</strong></a>
-              <span><span data-repo-ver="kiwi-dump">v1.0.0</span> · Rust / Win32</span>
+              <span><span data-repo-ver="kiwi-dump">v1.1.0</span> · Rust / Win32</span>
             </div>
-            <p>Defensive Windows x64 memory forensics scanner, Auto-OEP unpacker (<code>VirtualProtect</code> + <code>PAGE_GUARD</code>), and Scylla-style <code>.kiwiiat</code> rebuilder with live x86_64 hook disassembly diffs, Windows 11 <code>fothk</code> filtering, local workstation UI, and built-in <code>pe-lens</code> verification.</p>
+            <p>Defensive Windows x64 memory forensics scanner, Auto-OEP unpacker (<code>VirtualProtect</code> + <code>VirtualAlloc</code> + <code>PAGE_GUARD</code>), and 4-pass forwarder <code>.kiwiiat</code> rebuilder with <code>QueryWorkingSetEx</code> module diffing, thread/mitigation forensics, DVRT masking, baseline snapshot diffing, YARA export, and <code>pe-lens</code> verification.</p>
           </div>
 
           <div class="cv-proj">
