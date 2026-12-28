@@ -50,18 +50,18 @@ export const kiwiTweaks = {
   title: "KiwiTweaks",
   logo: "./assets/kiwi-logo.svg",
   category: "Windows product",
-  version: "v2.5.0",
+  version: "v2.5.7",
   role: "Creator & maintainer",
   websiteUrl: "https://kiwitweaks.net",
   repoUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-  releaseUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.0",
+  releaseUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.7",
   stack: "Rust, Tauri v2, Win32/UEFI, React 19, Next.js 16, Cloudflare Workers",
   summary: "Native Windows 10 and 11 optimizer with local SQLite and VSS rollback, live AMI Aptio BIOS tuning, and PCIe MSI-X controls.",
   quickCommand: null,
   details: [
     "Registry, service, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS writes run from Rust (kiwi-engine) instead of batch files. Hardware detection hides Intel tweaks on AMD systems and laptop tweaks on desktops.",
-    "On desktop AMI Aptio IV/V boards, the BIOS module reads live NVRAM variables inside Windows, previews diffs, and saves a local stock backup. Other PCs get Universal Firmware Mode with Secure Boot, TPM 2.0, and HVCI left intact for Vanguard and FACEIT.",
-    "System Lab samples timer jitter and DPC/ISR load, toggles per-device PCIe MSI-X, and pins IRQ affinity. Auto-Boost watches 38 game executables, locks the timer to 0.50ms on launch, and reverts when you exit.",
+    "On desktop AMI Aptio IV/V boards, the BIOS module matches 176+ vetted UEFI rules against live NVRAM variables inside Windows, previews diffs, and saves a local stock backup. Other PCs get Universal Firmware Mode with Secure Boot, TPM 2.0, and HVCI left intact for Vanguard and FACEIT.",
+    "System Lab samples timer jitter and DPC/ISR load, toggles per-device PCIe MSI-X, and pins IRQ affinity. Auto-Boost watches active games alongside 38 dedicated game profiles, locks the timer to 0.507ms on launch, and reverts when you exit.",
     "Pre-write snapshots go into a local WAL SQLite journal plus a VSS restore point (SRSetRestorePointW). Hardened with kiwi-vm and kiwi-shield; web and licensing run on Next.js 16, Cloudflare Workers (Hono, Drizzle, PostgreSQL), and discord.js."
   ]
 };
@@ -77,19 +77,19 @@ export const projectGroups = [
         title: "Kiwi Guard",
         logo: "./assets/logos/kiwi-guard.svg",
         category: "Java obfuscator",
-        version: "v2.4.0",
+        version: "v2.5.0",
         language: "Java",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-guard",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.4.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.5.0",
         stack: "Java 17+, ASM 9",
-        quickCommand: "java -jar kiwi-guard-2.4.0.jar --in=app.jar --out=app-obf.jar --preset=strong --verify",
-        blurb: "22-pass ASM 9 obfuscator for Java 17+. Leaves Fabric, Quilt, NeoForge, and @Mixin entrypoints intact, checks every class with CheckClassAdapter, and retraces stack traces.",
+        quickCommand: "java -jar kiwi-guard-2.5.0.jar --in=app.jar --out=app-obf.jar --preset=strong --verify",
+        blurb: "22-pass ASM 9 obfuscator for Java 17+. Handles JPMS modules, Multi-Release JARs, and Fabric/Quilt/NeoForge/Bukkit metadata, checks every class with CheckClassAdapter, and retraces JDK 9+ stack traces.",
         details: [
-          "Reads JDK classes lazily over jrt:/ instead of scanning the runtime upfront, keeping sealed classes, NestMembers, module-info, Multi-Release JARs, records, and Kotlin metadata intact.",
-          "Runs 22 passes including salt-coupled ConstantDynamic strings, position-dependent stream ciphers for invokedynamic reference hiding, state-machine control-flow flattening, diamond-interface salting, and deterministic --seed builds.",
-          "Detects SpongePowered @Mixin, Fabric, Quilt (quilt.mod.json), Forge/NeoForge mods.toml, Java agents, SPI providers, and KiwiNativeLoader hooks so output feeds cleanly into Kiwi Native.",
-          "Verifies stack maps and descriptors with ASM CheckClassAdapter (--verify), retraces obfuscated stack traces (--retrace --mapOut), and passes CI across JDK 17, 21, and 25."
+          "Reads JDK classes lazily over jrt:/, preserves serialization hooks and serialPersistentFields in TrimTransformer, keeps JPMS modules under kg/internal/, and remaps Multi-Release META-INF/versions/*/*.class entries alongside root classes.",
+          "Runs 22 deterministic (--seed) passes including salt-coupled ConstantDynamic strings, position-dependent stream ciphers for fail-closed invokedynamic reference hiding, state-machine control-flow flattening, and deterministic SaltDispatcher lookups.",
+          "Detects SpongePowered @Mixin (including plugin classes), Fabric, Quilt (ModContainer), Forge/NeoForge mods.toml, Bukkit/Paper plugin descriptors, Java agents, and SPI providers so output feeds cleanly into Kiwi Native.",
+          "Verifies stack maps and descriptors with ASM CheckClassAdapter (--verify), retraces JDK 9+ module/app stack traces (--retrace --mapOut), and passes 40 JUnit 5 tests across JDK 17, 21, and 25."
         ]
       },
       {
@@ -98,19 +98,19 @@ export const projectGroups = [
         title: "Kiwi Native",
         logo: "./assets/logos/kiwi-native.svg",
         category: "Java-to-JNI compiler",
-        version: "v1.3.0",
+        version: "v1.4.0",
         language: "Java / C11",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-native",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.3.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.4.0",
         stack: "Java 17+, C11 / JNI",
-        quickCommand: "java -jar kiwi-native-1.3.0.jar input.jar output.jar",
-        blurb: "Compiles JVM bytecode to parallel C11 JNI units. Emits private $kn_cd_* / $kn_id_* bridges for ConstantDynamic, compacts loop refs, and passes -Xcheck:jni on JDK 17 and 21.",
+        quickCommand: "java -jar kiwi-native-1.4.0.jar input.jar output.jar",
+        blurb: "Compiles JVM bytecode to parallel C11 JNI units. Relocates embedded loaders per build, caches app classes via weak global refs, blocks JDK 17+ debug agents, and passes -Xcheck:jni.",
         details: [
-          "Uses atomic kn_ptr_load/cas/swap caches for jclass and jmethodID handles, releases global refs in JNI_OnUnload, and runs kn_compact_frame on loop backedges so tight loops do not blow HotSpot's local ref table.",
-          "Emits private $kn_cd_* and $kn_id_* bridges on the originating class for ConstantDynamic and non-concat invokedynamic, letting Kiwi Guard --preset=strong JARs compile straight through.",
-          "Checks negative array sizes before allocation, interns LDC strings, couples metadata decryption and C switches to runtime kn_rt_key and kn_flow_mask values, and extracts libraries with 0700 permissions.",
-          "Splits output across parallel C translation units (kn_unit_*.c) targeting MSVC /MT /MP, clang, gcc, or zig cc pinned to glibc 2.17."
+          "Uses atomic kn_ptr_load/cas/swap caches (with MSVC ARM64 acquire barriers), stores non-bootstrap classes as NewWeakGlobalRef so custom ClassLoaders unload cleanly into JNI_OnUnload, and runs OOM-safe kn_compact_frame compaction across loop and flattened edges.",
+          "Relocates all 13 embedded loader classes into a per-build package via ASM ClassRemapper so multiple nativized JARs coexist on the same classpath, and emits private $kn_cd_* / $kn_id_* bridges for ConstantDynamic and invokedynamic.",
+          "Reflects RuntimeMXBean.getInputArguments to block -javaagent/-agentlib:jdwp on JDK 17-25, prevents -O2 from folding JNI_OnLoad runtime key coupling, and mixes kn_rt_key into kn_str_dec callsites.",
+          "Splits output across parallel C translation units (kn_unit_*.c) targeting MSVC cl.exe/vcvars (/MT /MP), clang, gcc, or zig cc pinned to glibc 2.17."
         ]
       }
     ]
@@ -125,19 +125,19 @@ export const projectGroups = [
         title: "kiwi-vm",
         logo: "./assets/logos/kiwi-vm.svg",
         category: "Rust bytecode VM",
-        version: "v1.3.0",
+        version: "v1.4.0",
         language: "Rust",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-vm",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.3.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.4.0",
         stack: "Rust, BLAKE3, MBA",
-        quickCommand: "kiwi-vm = { git = \"https://github.com/Kxwie-Studios/kiwi-vm.git\", tag = \"v1.3.0\" }",
+        quickCommand: "kiwi-vm = { git = \"https://github.com/Kxwie-Studios/kiwi-vm.git\", tag = \"v1.4.0\" }",
         blurb: "Build-keyed polymorphic bytecode VM. Tamper bits fold into an ARX poison accumulator inside the loop so derived release keys silently diverge instead of hitting a patchable branch.",
         details: [
-          "Build-time codegen derives rolling 128-bit keystreams, odd multipliers, 256-byte S-boxes, opcode/register permutations, and masked domain keys from KIWI_VM_BUILD_SECRET via BLAKE3.",
-          "Executes 30-slot v2 policies with derive_release_key and seal_release_digest, enforces Dijkstra shortest-path CFG step floors, and scans x64 prologues.",
+          "Build-time codegen derives rolling 128-bit keystreams, odd multipliers, 256-byte S-boxes, opcode/register permutations, high-nibble register chaff, masked LoadInput slots, and masked domain keys from KIWI_VM_BUILD_SECRET via BLAKE3.",
+          "Executes 30-slot v2 policies with derive_release_key and seal_release_digest, allows converging forward exit labels after FinalizeProof, enforces Dijkstra shortest-path CFG step floors, and clamps unguarded x64/ARM64 prologue scans to page boundaries.",
           "Re-checks bytecode MACs inside the interpreter loop and mixes tamper flags into a monotone sticky ARX poison word instead of returning early on error branches.",
-          "Ships inside KiwiTweaks and passes 28/28 debug and release tests with KIWI_VM_REQUIRE_SECRET=1."
+          "Ships inside KiwiTweaks and passes 29/29 debug and release tests with KIWI_VM_REQUIRE_SECRET=1."
         ]
       },
       {
@@ -146,19 +146,19 @@ export const projectGroups = [
         title: "kiwi-shield",
         logo: "./assets/logos/kiwi-shield.svg",
         category: "Windows anti-tamper",
-        version: "v1.3.0",
+        version: "v1.4.0",
         language: "Rust / Win32",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-shield",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.3.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.4.0",
         stack: "Rust, Win32 / PE32+, TPM 2.0",
-        quickCommand: "kiwi-shield = { git = \"https://github.com/Kxwie-Studios/kiwi-shield.git\", tag = \"v1.3.0\" }",
-        blurb: "Windows anti-tamper crate and zero-unsafe AST flattener (#[kiwi_obf]). Pins DLLs under LdrLockLoaderLock, checks ntdll stubs and Segment Heap flags, and signs over TPM 2.0.",
+        quickCommand: "kiwi-shield = { git = \"https://github.com/Kxwie-Studios/kiwi-shield.git\", tag = \"v1.4.0\" }",
+        blurb: "Windows anti-tamper crate and zero-unsafe AST flattener (#[kiwi_obf]). Resolves PEB.ApiSetMap v6 under LdrLockLoaderLock, checks ntdll stubs and Segment Heap flags, and enforces low-S TPM 2.0 DPoP.",
         details: [
-          "Flattens Rust function bodies at the AST level (#[kiwi_obf], #[kiwi_obf(heavy)]) with zero unsafe code, paired with Zeroizing obf_str!, obf_bytes!, obf_wstr!, and obf_cstr! macros.",
-          "Locks LdrLockLoaderLock during PEB walks, skips modules missing LDRP_PROCESS_ATTACH_CALLED, and ref-counts transient DLLs via LdrAddRefDll/LdrUnloadDll so worker threads cannot unmap a module mid-call.",
-          "Checks KUSER_SHARED_DATA, scans DR0-DR3 and DR7 across threads, hashes PE/IAT/LoadConfig/ntdll syscall stubs, and inspects Segment Heap flags.",
-          "Combines kiwi-vm attestation, Trailer v2, X25519 + ChaCha20-Poly1305 VirtualLock envelopes, and CNG TPM 2.0 P-256 DPoP signing (42/42 tests green in debug and release)."
+          "Flattens Rust function bodies at the AST level (#[kiwi_obf], #[kiwi_obf(heavy)]) with zero unsafe code, handling explicit -> () returns, shadowed bindings, and mutable Copy parameters alongside Zeroizing obf_str!/obf_bytes! macros.",
+          "Locks LdrLockLoaderLock during PEB walks, resolves Windows 10/11 PEB.ApiSetMap v6 forwarders, trusts System32/WinSxS/AppPatch64 modules, and pins transient DLLs via LdrAddRefDll/LdrUnloadDll.",
+          "Separates hard tamper signals from soft EDR/overlay telemetry, handles MSVC 0x40 LoadConfig CFG normalization and multi-byte x64 NOP .text slack, blocks Trailer v2-to-v1 downgrade, and handles Modern Standby wake recovery in the watchdog.",
+          "Combines kiwi-vm v1.4.0 attestation, fail-closed vault manifests, X25519 + ChaCha20-Poly1305 VirtualLock envelopes, and canonical low-S CNG TPM 2.0 P-256 DPoP signing (43/43 tests green in debug and release)."
         ]
       }
     ]
@@ -173,24 +173,24 @@ export const projectGroups = [
         title: "pe-lens",
         logo: "./assets/logos/pe-lens.svg",
         category: "PE32+ workstation",
-        version: "v2.3.0",
+        version: "v2.4.0",
         language: "Rust",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/pe-lens",
-        releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.4.0",
         stack: "Rust, PE32+ / .NET, x86_64 / ARM64",
         quickCommand: "pe-lens ui sample.exe",
         preview: {
           src: "./assets/pe-lens-preview.webp",
-          alt: "pe-lens v2.3.0 browser workstation inspecting pe-lens.exe with triage score, PE memory and section map, sliding-window entropy curve, and DLL to API capability graph",
-          caption: "pe-lens v2.3.0 inspecting a PE32+ binary: triage score, section map, sliding-window entropy, and DLL capability graph."
+          alt: "pe-lens browser workstation inspecting pe-lens.exe with triage score, PE memory and section map, sliding-window entropy curve, and DLL to API capability graph",
+          caption: "pe-lens inspecting a PE32+ binary: triage score, section map, sliding-window entropy, and DLL capability graph."
         },
-        blurb: "PE32+ inspector and local browser UI with zero unsafe Rust. Drop any .exe, .dll, or .sys for x86/x64/ARM64 disasm, entry-point CFG graph, .NET CLR metadata, and YARA export.",
+        blurb: "PE32+ inspector and local browser UI with zero unsafe Rust. Drop any .exe, .dll, or .sys for .pdata/Export function exploration, on-demand x86/x64/ARM64 disasm + CFG SVG, .NET CLR metadata, and YARA export.",
         details: [
-          "Disassembles x86, x86_64, and ARM64 entry points with RIP-relative and absolute IAT symbol lookup, and draws a clickable basic-block CFG SVG right in the browser UI.",
-          "Reads .NET CLR BSJB headers and streams, RSDS PDB GUID/age, VS_VERSION_INFO, RT_MANIFEST/UAC levels, LoadConfig/CET/REPRO, forwarded exports, Authenticode signers, and pre-Authenticode overlays.",
-          "Runs live wildcard hex, ASCII, and UTF-16 search over /api/search, pages through full-file hex in place, protects local endpoints with X-PE-Lens-Token CSRF checks, and handles batch CLI triage.",
-          "Exports pe.entry_point YARA rules, computes Mandiant-compliant ordinal imphash, diffs two PE binaries, and ships as a standalone Windows x86_64 .exe."
+          "Extracts x64 and ARM64 .pdata function tables merged with Exports, TLS callbacks, and EntryPoint, with on-demand /api/disasm disassembly, exact IAT slot resolution, and color-coded basic-block CFG SVGs.",
+          "Reads .NET CLR BSJB headers (including ENCMap and extra heap flags), RSDS PDB GUID/age, VS_VERSION_INFO, RT_MANIFEST/UAC levels, LoadConfig/CET/REPRO, Authenticode leaf signers, and pre-Authenticode overlays.",
+          "Runs live wildcard hex, ASCII, and case-insensitive UTF-16 search over /api/search, streams bounded POST uploads, defends local endpoints with loopback Host allowlists and X-PE-Lens-Token CSRF checks, and handles batch CLI triage.",
+          "Exports instruction-aware pe.entry_point YARA rules, computes Mandiant-compliant ws2_32/oleaut32 ordinal imphash, diffs two PE binaries, and ships as a standalone Windows x86_64 .exe."
         ]
       },
       {
@@ -199,24 +199,24 @@ export const projectGroups = [
         title: "evalspec",
         logo: "./assets/logos/evalspec.svg",
         category: "LLM eval runner",
-        version: "v2.0.0",
+        version: "v2.1.0",
         language: "Python",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/evalspec",
-        releaseUrl: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.1.0",
         stack: "Python 3.11+, stdlib only",
-        quickCommand: "python evalspec-2.0.0.pyz run suite.json --trials 5 --cache eval.db --html report.html",
+        quickCommand: "python evalspec-2.1.0.pyz run suite.json --trials 5 --cache eval.db --html report.html",
         preview: {
           src: "./assets/evalspec-preview.webp",
           alt: "evalspec standalone HTML run report showing Pass^2 rate, p50 and p95 latency, token cost, case reliability bars, and filterable case table",
           caption: "evalspec standalone HTML report: pass^k rate, p50/p95 latency, USD cost tracking, and filterable case results."
         },
-        blurb: "Zero-dependency Python runner for testing LLM and agent prompts before shipping. Multi-turn mock tool loops across OpenAI, Anthropic, Gemini, and Ollama with SQLite cache and USD caps.",
+        blurb: "Zero-dependency Python runner for testing LLM and agent prompts before shipping. Multi-turn mock tool loops, model matrix Pareto charts, and CI gating across OpenAI, Anthropic, Gemini, and Ollama.",
         details: [
-          "Talks natively to OpenAI-compatible endpoints, Anthropic Messages, Google Gemini, Ollama, and local servers with 429/5xx backoff retries and zero third-party packages.",
-          "Runs multi-turn agent loops with mock_tools and max_turns, llm_judge rubrics, JSONL/CSV datasets with {{var}} templates, and strict bool-vs-int schema/path/tool checks.",
-          "Stops runs at max_cost_usd, caches responses in WAL SQLite (--cache), and computes pass@k, pass^k, and p50/p95 latencies across parallel (case, trial) workers.",
-          "Outputs standalone dark/light HTML Run and Diff reports (--html), GitHub Step Summaries (--github-summary), and packs into a single 111 KB .pyz file."
+          "Talks natively to OpenAI Chat & Responses APIs, Anthropic Messages (with 529 jittered retries), Google Gemini (parallel tool turns and thought signatures), and Ollama with zero third-party packages.",
+          "Loads JSON or stdlib TOML suites, scaffolds projects with evalspec init --ci, runs multi-turn mock_tools loops, recursive Draft 2020-12 JSON Schema checks, and cached cost-tracked llm_judge rubrics.",
+          "Compares model/provider grids via evalspec matrix with a Pareto cost-vs-pass-rate SVG chart, computes pass@k, pass^k, p50/p95 latency, and exact McNemar p-values on evalspec diff.",
+          "Outputs standalone HTML reports with a turn-by-turn trace timeline, JUnit XML, SARIF, and GitHub Step Summaries, packed into a single self-contained .pyz zipapp."
         ]
       }
     ]
@@ -232,13 +232,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/pe-lens",
     html_url: "https://github.com/Kxwie-Studios/pe-lens",
     language: "Rust",
-    pushed_at: "2026-12-24T20:54:07Z",
+    pushed_at: "2026-12-28T17:16:00Z",
     latest_release: {
-      tag: "v2.3.0",
-      url: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.3.0",
+      tag: "v2.4.0",
+      url: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.4.0",
       asset_name: "pe-lens-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.3.0/pe-lens-windows-x86_64.exe",
-      asset_size: 1317888
+      asset_url: "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.4.0/pe-lens-windows-x86_64.exe",
+      asset_size: 1383936
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/pe-lens/actions" }
   },
@@ -247,13 +247,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-guard",
     html_url: "https://github.com/Kxwie-Studios/kiwi-guard",
     language: "Java",
-    pushed_at: "2026-12-24T20:45:00Z",
+    pushed_at: "2026-12-28T17:16:00Z",
     latest_release: {
-      tag: "v2.4.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.4.0",
-      asset_name: "kiwi-guard-2.4.0.jar",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.4.0/kiwi-guard-2.4.0.jar",
-      asset_size: 1038992
+      tag: "v2.5.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.5.0",
+      asset_name: "kiwi-guard-2.5.0.jar",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.5.0/kiwi-guard-2.5.0.jar",
+      asset_size: 1042985
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-guard/actions" }
   },
@@ -262,13 +262,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-native",
     html_url: "https://github.com/Kxwie-Studios/kiwi-native",
     language: "Java",
-    pushed_at: "2026-12-24T20:45:00Z",
+    pushed_at: "2026-12-28T17:16:00Z",
     latest_release: {
-      tag: "v1.3.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.3.0",
-      asset_name: "kiwi-native-1.3.0.jar",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.3.0/kiwi-native-1.3.0.jar",
-      asset_size: 499974
+      tag: "v1.4.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.4.0",
+      asset_name: "kiwi-native-1.4.0.jar",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.4.0/kiwi-native-1.4.0.jar",
+      asset_size: 577498
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-native/actions" }
   },
@@ -277,10 +277,10 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-vm",
     html_url: "https://github.com/Kxwie-Studios/kiwi-vm",
     language: "Rust",
-    pushed_at: "2026-12-24T20:45:00Z",
+    pushed_at: "2026-12-28T17:16:00Z",
     latest_release: {
-      tag: "v1.3.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.3.0",
+      tag: "v1.4.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.4.0",
       asset_name: null,
       asset_url: null,
       asset_size: 0
@@ -292,10 +292,10 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-shield",
     html_url: "https://github.com/Kxwie-Studios/kiwi-shield",
     language: "Rust",
-    pushed_at: "2026-12-24T20:51:00Z",
+    pushed_at: "2026-12-28T17:16:55Z",
     latest_release: {
-      tag: "v1.3.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.3.0",
+      tag: "v1.4.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.4.0",
       asset_name: null,
       asset_url: null,
       asset_size: 0
@@ -307,13 +307,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/evalspec",
     html_url: "https://github.com/Kxwie-Studios/evalspec",
     language: "Python",
-    pushed_at: "2026-12-24T20:45:00Z",
+    pushed_at: "2026-12-28T17:16:00Z",
     latest_release: {
-      tag: "v2.0.0",
-      url: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.0.0",
-      asset_name: "evalspec-2.0.0.pyz",
-      asset_url: "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.0.0/evalspec-2.0.0.pyz",
-      asset_size: 113347
+      tag: "v2.1.0",
+      url: "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.1.0",
+      asset_name: "evalspec-2.1.0.pyz",
+      asset_url: "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.1.0/evalspec-2.1.0.pyz",
+      asset_size: 162474
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/evalspec/actions" }
   },
@@ -322,13 +322,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwitweaks-releases",
     html_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases",
     language: "Other",
-    pushed_at: "2026-12-24T19:02:55Z",
+    pushed_at: "2026-12-26T14:36:52Z",
     latest_release: {
-      tag: "v2.5.0",
-      url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.0",
-      asset_name: "KiwiTweaks-v2.5.0-Setup.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.0/KiwiTweaks-v2.5.0-Setup.exe",
-      asset_size: 7196739
+      tag: "v2.5.7",
+      url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.7",
+      asset_name: "KiwiTweaks-v2.5.7-Setup.exe",
+      asset_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.7/KiwiTweaks-v2.5.7-Setup.exe",
+      asset_size: 7356921
     },
     ci: null
   }

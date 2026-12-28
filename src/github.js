@@ -1,6 +1,6 @@
-import { fallbackRepositories, profile } from "./data.js?v=21";
+import { fallbackRepositories, profile } from "./data.js?v=24";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v21`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v24`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`
@@ -22,7 +22,8 @@ export async function fetchGitHubState(forceRefresh = false) {
 
   if (!forceRefresh) {
     const cached = readCache();
-    if (cached && Array.isArray(cached.repos) && cached.repos.length > 0) {
+    const snapTs = snapshotDate ? Date.parse(snapshotDate) : 0;
+    if (cached && Array.isArray(cached.repos) && cached.repos.length > 0 && cached.fetchedAt >= snapTs) {
       lastGoodRepos = mergeWithBase(cached.repos, snapshotRepos || fallbackRepositories);
       return { repos: lastGoodRepos, generatedAt: cached.fetchedAt, source: "cache" };
     }
@@ -125,7 +126,7 @@ async function runLiveRefresh() {
     writeCache({ repos: merged, fetchedAt: Date.now() });
     return { repos: merged, generatedAt: Date.now(), source: "live", rateLimited };
   } catch {
-    return { repos: base, generatedAt: snapshotDate, source: "snapshot", rateLimited: true };
+    return { repos: base, generatedAt: snapshotDate, source: "snapshot", offline: true };
   }
 }
 

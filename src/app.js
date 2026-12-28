@@ -5,8 +5,8 @@ import {
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=21";
-import { fetchGitHubState } from "./github.js?v=21";
+} from "./data.js?v=24";
+import { fetchGitHubState } from "./github.js?v=24";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
@@ -392,6 +392,9 @@ async function loadRepos(forceRefresh) {
   if (result.rateLimited) {
     statusEl.textContent = "Rate limited (snapshot)";
     showToast("GitHub rate limit reached");
+  } else if (result.offline) {
+    statusEl.textContent = "Offline (snapshot)";
+    showToast("Could not reach GitHub; showing snapshot");
   } else if (result.source === "live" && forceRefresh) {
     statusEl.textContent = "Updated";
     showToast("Releases refreshed");
@@ -523,6 +526,13 @@ function openProjectDrawer(project, updateUrl = true) {
   }
 
   if (project.quickCommand) {
+    const verClean = ver.replace(/^v/i, "");
+    let cmdText = project.quickCommand
+      .replace(/tag\s*=\s*"v?[0-9]+\.[0-9]+\.[0-9]+"/g, `tag = "${ver}"`)
+      .replace(new RegExp(`${project.id.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}-[0-9]+\\.[0-9]+\\.[0-9]+\\.(jar|pyz)`, "g"), (_, ext) => `${project.id}-${verClean}.${ext}`);
+    if (asset?.asset_name && /\.(jar|pyz)$/i.test(asset.asset_name)) {
+      cmdText = cmdText.replace(/[a-z0-9_-]+-[0-9]+\.[0-9]+\.[0-9]+\.(jar|pyz)/i, asset.asset_name);
+    }
     const sec = document.createElement("div");
     sec.className = "sheet-section";
     const h4 = document.createElement("h4");
@@ -530,14 +540,14 @@ function openProjectDrawer(project, updateUrl = true) {
     const row = document.createElement("div");
     row.className = "cmd-row";
     const code = document.createElement("code");
-    code.textContent = project.quickCommand;
+    code.textContent = cmdText;
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "cmd-copy";
     copy.textContent = "Copy";
     copy.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(project.quickCommand);
+        await navigator.clipboard.writeText(cmdText);
         copy.textContent = "Copied";
         showToast("Command copied");
         setTimeout(() => { copy.textContent = "Copy"; }, 1400);
@@ -701,6 +711,10 @@ function openSingleLightbox(media, returnToDrawer = false) {
   lb.setAttribute("data-open", "true");
   lb.setAttribute("aria-hidden", "false");
   setBackgroundInert(true);
+  if (returnToDrawer) {
+    const drawer = document.getElementById("detail-drawer");
+    if (drawer) drawer.inert = true;
+  }
   document.body.style.overflow = "hidden";
   document.getElementById("lightbox-close").focus();
 }
@@ -710,7 +724,9 @@ function closeLightbox(restoreFocus = true) {
   if (lb.getAttribute("data-open") !== "true") return;
   lb.setAttribute("data-open", "false");
   lb.setAttribute("aria-hidden", "true");
-  const keepDrawer = state.lightboxReturnDrawer && document.getElementById("detail-drawer").getAttribute("data-open") === "true";
+  const drawer = document.getElementById("detail-drawer");
+  if (drawer) drawer.inert = false;
+  const keepDrawer = state.lightboxReturnDrawer && drawer?.getAttribute("data-open") === "true";
   state.lightboxReturnDrawer = false;
   if (keepDrawer) {
     if (restoreFocus) document.getElementById("drawer-close").focus();
