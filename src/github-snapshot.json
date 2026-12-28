@@ -1,7 +1,92 @@
 {
-    "generated_at":  "2026-12-28T19:37:06Z",
+    "generated_at":  "2026-12-28T22:13:51Z",
     "login":  "Kxwie-Studios",
     "repos":  [
+                  {
+                      "name":  "kiwi-pack",
+                      "full_name":  "Kxwie-Studios/kiwi-pack",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
+                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T22:11:39Z",
+                      "topics":  [
+                                     "compression",
+                                     "lz4",
+                                     "packer",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "windows",
+                                     "x86-64"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.2.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
+                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.2.0/kiwi-pack-windows-x86_64.exe",
+                                             "asset_size":  1261056,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52396475652"
+                             }
+                  },
+                  {
+                      "name":  "kiwi-dump",
+                      "full_name":  "Kxwie-Studios/kiwi-dump",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-dump",
+                      "description":  "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T22:09:39Z",
+                      "topics":  [
+                                     "iat-reconstruction",
+                                     "memory-forensics",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "unpacker",
+                                     "win32",
+                                     "windows"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.2.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.2.0",
+                                             "asset_name":  "kiwi-dump-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.2.0/kiwi-dump-windows-x86_64.exe",
+                                             "asset_size":  1582592,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52396138938"
+                             }
+                  },
+                  {
+                      "name":  "kiwitweaks-releases",
+                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
+                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
+                      "language":  "Other",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T21:33:55Z",
+                      "topics":  [
+
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v2.5.10",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.10",
+                                             "asset_name":  "KiwiTweaks-v2.5.10-Setup.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.10/KiwiTweaks-v2.5.10-Setup.exe",
+                                             "asset_size":  8377291,
+                                             "downloads":  1
+                                         },
+                      "ci":  null
+                  },
                   {
                       "name":  "kiwi-llvm",
                       "full_name":  "Kxwie-Studios/kiwi-llvm",
@@ -33,91 +118,6 @@
                                  "conclusion":  "success",
                                  "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52369928474"
                              }
-                  },
-                  {
-                      "name":  "kiwi-dump",
-                      "full_name":  "Kxwie-Studios/kiwi-dump",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-dump",
-                      "description":  "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T19:28:48Z",
-                      "topics":  [
-                                     "iat-reconstruction",
-                                     "memory-forensics",
-                                     "pe",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "unpacker",
-                                     "win32",
-                                     "windows"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.1.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.1.0",
-                                             "asset_name":  "kiwi-dump-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.1.0/kiwi-dump-windows-x86_64.exe",
-                                             "asset_size":  1530880,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52368832825"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-pack",
-                      "full_name":  "Kxwie-Studios/kiwi-pack",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
-                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
-                      "language":  "Rust",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T19:27:05Z",
-                      "topics":  [
-                                     "compression",
-                                     "lz4",
-                                     "packer",
-                                     "pe",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "windows",
-                                     "x86-64"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.1.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.1.0",
-                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.1.0/kiwi-pack-windows-x86_64.exe",
-                                             "asset_size":  947200,
-                                             "downloads":  0
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52365680911"
-                             }
-                  },
-                  {
-                      "name":  "kiwitweaks-releases",
-                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
-                      "language":  "Other",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-28T18:42:42Z",
-                      "topics":  [
-
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.5.9",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.9",
-                                             "asset_name":  "KiwiTweaks-v2.5.9-Setup.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.9/KiwiTweaks-v2.5.9-Setup.exe",
-                                             "asset_size":  7425329,
-                                             "downloads":  1
-                                         },
-                      "ci":  null
                   },
                   {
                       "name":  "kiwi-shield",
@@ -237,7 +237,7 @@
                                              "asset_name":  "kiwi-native-1.4.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.4.0/kiwi-native-1.4.0.jar",
                                              "asset_size":  577498,
-                                             "downloads":  1
+                                             "downloads":  2
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -269,7 +269,7 @@
                                              "asset_name":  "kiwi-guard-2.5.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.5.0/kiwi-guard-2.5.0.jar",
                                              "asset_size":  1042985,
-                                             "downloads":  1
+                                             "downloads":  2
                                          },
                       "ci":  {
                                  "status":  "completed",

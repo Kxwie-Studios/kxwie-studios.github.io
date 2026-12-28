@@ -5,8 +5,8 @@ import {
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=26";
-import { fetchGitHubState } from "./github.js?v=26";
+} from "./data.js?v=27";
+import { fetchGitHubState } from "./github.js?v=27";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 

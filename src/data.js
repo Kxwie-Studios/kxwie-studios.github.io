@@ -146,24 +146,24 @@ export const projectGroups = [
         title: "kiwi-pack",
         logo: "./assets/logos/kiwi-pack.svg",
         category: "W^X PE32+ packer",
-        version: "v1.1.0",
+        version: "v1.2.0",
         language: "Rust / x86_64",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-pack",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.1.0",
-        stack: "Rust (zero-unsafe), x86_64, PE32+ / LZ4-HC",
-        quickCommand: "kiwi-pack pack app.exe --level hc --encrypt --verify --out app.packed.exe",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
+        stack: "Rust (zero-unsafe), x86_64, PE32+ / LZ4-HC + BCJ",
+        quickCommand: "kiwi-pack ui sample.exe",
         preview: {
           src: "./assets/kiwi-pack-preview.webp",
-          alt: "kiwi-pack HTML section report showing LZ4-HC compression ratio, virtual address layout comparison, W^X permissions, pe-lens triage score, and BLAKE3 integrity digests",
-          caption: "kiwi-pack v1.1 standalone report: LZ4-HC ratio, virtual address layout map, W^X permissions, pe-lens check, and BLAKE3 digest."
+          alt: "kiwi-pack v1.2 native desktop workbench showing SVG virtual address layout, LZ4-HC+BCJ section compression table, W^X output sections, live .kiwip1 x86_64 stub disassembly, and BLAKE3 integrity digests",
+          caption: "kiwi-pack v1.2 desktop workbench: SVG virtual address ruler, LZ4-HC+BCJ section table, W^X output sections, and live .kiwip1 stub disassembly."
         },
-        blurb: "Transparent zero-unsafe PE32+ executable compressor and lossless static unpacker. Emits a strict W^X layout (.kiwip0/.kiwip1/.kiwipd/.kiwipr) with LZ4-HC compression, static TLS bridging, overlay/resource preservation, and a position-independent x86_64 stub.",
+        blurb: "Transparent zero-unsafe PE32+ executable packer and local desktop workbench. Combines adaptive x86_64 BCJ (E8/E9) filtering with LZ4-HC, strict W^X layout (.kiwip0/.kiwip1/.kiwipd/.kiwipr), static TLS bridging, live stub disassembly, and lossless BLAKE3 static unpack.",
         details: [
-          "Packs PE32+ executables in pure safe Rust (#![forbid(unsafe_code)]) using LZ4-Fast or pure-Rust LZ4-HC (--level hc) with stored-section bypass, optional per-section stream XOR masking (--encrypt), and an internal x86_64 assembler.",
-          "Enforces strict W^X with zero RWX sections: .kiwip0 (RW- BSS), .kiwip1 (R-X KIWIPK01 metadata + 1,099-byte RIP-relative stub), .kiwipd (RW- stub IAT + TLS template + compressed streams), and optional .kiwipr (R-- preserving RT_ICON, RT_VERSION, and RT_MANIFEST).",
-          "Bridges static TLS templates (IMAGE_TLS_DIRECTORY64 + ASLR relocations) for multithreaded thread_local! binaries, applies DIR_BASERELOC, resolves DIR_IMPORT by name/ordinal, restores VirtualProtect permissions, runs TLS callbacks, and appends runtime overlays.",
-          "Tracks lossless header-gap and overlay diff patches plus BLAKE3 digests so kiwi-pack unpack restores the exact input bytes bit-for-bit, ships kiwi-pack diff and --verify, and pairs with kiwi-dump trace --mode oep."
+          "Packs PE32+ executables in pure safe Rust (#![forbid(unsafe_code)]) using an adaptive x86_64 BCJ (E8/E9 call/jmp) pre-filter + LZ4-HC or LZ4-Fast with stored-section bypass, optional per-section stream XOR masking (--encrypt), and an internal x86_64 assembler.",
+          "Launches a loopback desktop workbench (kiwi-pack / kiwi-pack ui) guarded by Host allowlisting, X-Kiwi-Pack-Token CSRF headers, and CSP, with SVG virtual address layout maps, section/directory diffs, live .kiwip1 stub disassembly, and one-click round-trip BLAKE3 verification.",
+          "Enforces strict W^X with zero RWX sections (.kiwip0 RW- BSS, .kiwip1 R-X KIWIPK01 + 1,197-byte PIC stub with in-place BCJ decoder, .kiwipd RW- stub IAT + static TLS template + compressed blobs, optional .kiwipr R-- preserving RT_ICON/RT_VERSION/RT_MANIFEST).",
+          "Bridges static TLS templates (IMAGE_TLS_DIRECTORY64 + ASLR relocations) for multithreaded thread_local! binaries, tracks lossless header-gap and overlay diff patches for bit-for-bit kiwi-pack unpack, and pairs with kiwi-dump trace --mode oep."
         ]
       },
       {
@@ -220,24 +220,24 @@ export const projectGroups = [
         title: "kiwi-dump",
         logo: "./assets/logos/kiwi-dump.svg",
         category: "PE32+ unpacker & scanner",
-        version: "v1.1.0",
+        version: "v1.2.0",
         language: "Rust / Win32",
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-dump",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.1.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.2.0",
         stack: "Rust, Win32 Debug API, PE32+",
         quickCommand: "kiwi-dump trace packed.exe --mode oep --out unpacked.exe --json",
         preview: {
           src: "./assets/kiwi-dump-preview.webp",
-          alt: "kiwi-dump v1.1 local workstation inspecting a Windows x64 process with mitigation badges, clickable executable memory map, thread forensics, baseline diffing, YARA export, and live x86_64 disassembly",
-          caption: "kiwi-dump v1.1 workstation: mitigation badges, live memory map, byte-diffed hooks, thread forensics, baseline diffing, and YARA export."
+          alt: "kiwi-dump v1.2 native desktop workbench scanning powershell.exe as Clean 0/100 with CLR runtime profiling, process rail, single-line mitigation flags, and docked Hex plus symbol-annotated x86_64 disassembly",
+          caption: "kiwi-dump v1.2 desktop workbench: runtime-aware scanning (CLR/V8/Chakra/ShaderJIT), zero false positives on Windows 11 processes, and docked live Hex + symbol-annotated Disasm."
         },
-        blurb: "Defensive Windows x64 memory forensics scanner, Auto-OEP unpacker (VirtualProtect + VirtualAlloc + PAGE_GUARD), and .kiwiiat rebuilder with thread forensics, DVRT-masked hook diffs, baseline diffing, and YARA export.",
+        blurb: "Defensive Windows x64 memory forensics workbench, Auto-OEP unpacker, and .kiwiiat rebuilder. Separates CLR/V8/Chakra/WARP JIT noise from real implants, resolves inline hook detour targets, masks DVRT v1/v2, exports YARA rules, and verifies output in pe-lens.",
         details: [
-          "Probes private executable pages across every loaded module via QueryWorkingSetEx, matches MEM_IMAGE regions by AllocationBase (zero Windows 11 retpoline tail false positives), inspects thread start addresses and live RIP, reads DEP/ASLR/CFG/ACG/CIG mitigations, and masks delay-import and Windows DynamicValueRelocTable (DVRT) patches during .text hook diffing.",
-          "Launches targets under DEBUG_ONLY_THIS_PROCESS with EntryPoint, explicit OEP INT3, and Auto-OEP mode combining VirtualProtect and VirtualAlloc interception with per-page PAGE_GUARD and Trap Flag re-arming for both in-image and reflective unpackers.",
-          "Resolves 4-pass multi-hop export forwarders and api-ms-win-* API sets, scans x64 RIP-relative thunks to build a valid .kiwiiat section, validates output via pe-lens, exports relocation-safe YARA rules (--yara), and diffs live scans against a pinned baseline.",
-          "Refuses OS credential, defender, and kernel processes with post-OpenProcess path verification and UNC path rejection, and serves a CSP/CSRF-hardened 127.0.0.1 workstation with clickable branch-navigating disasm and live 64 KB hex/text search."
+          "Profiles loaded runtimes (CLR, Chakra, V8, JVM, ShaderJIT, ATL, Native) so clean Windows 11 processes (powershell.exe, explorer.exe, SearchHost.exe, TextInputHost.exe) scan Clean 0/100 with JIT heaps and CLR write-barrier patches separated into INFO, while unbacked PEs, wiped headers, gs:[0x60] shellcode, and real detours alert HIGH.",
+          "Decodes live inline hooks (E9/E8/EB/FF 25/mov rax+jmp/ret bypass) to resolve exact detour destination modules or unbacked addresses, masks delay-import, CFG dispatch pointers, and DVRT v1/v2 loader patches, and probes private pages across every module via QueryWorkingSetEx.",
+          "Launches targets under DEBUG_ONLY_THIS_PROCESS (with --args and debugger event timelines) using VirtualProtect + VirtualAlloc + PAGE_GUARD to capture exact OEP, rebuilds .kiwiiat via 4-pass forwarder/api-ms-win-* resolution, and exports noise-free YARA rules.",
+          "Refuses OS credential, defender, and kernel processes with post-OpenProcess path checks, and serves a dense 3-pane 127.0.0.1 desktop workbench with docked Hex + symbol-annotated Disasm, byte-level Hook Diff, and baseline snapshot diffing."
         ]
       },
       {
@@ -320,13 +320,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-pack",
     html_url: "https://github.com/Kxwie-Studios/kiwi-pack",
     language: "Rust",
-    pushed_at: "2026-12-28T19:15:00Z",
+    pushed_at: "2026-12-28T22:10:00Z",
     latest_release: {
-      tag: "v1.1.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.1.0",
+      tag: "v1.2.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
       asset_name: "kiwi-pack-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.1.0/kiwi-pack-windows-x86_64.exe",
-      asset_size: 947200
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.2.0/kiwi-pack-windows-x86_64.exe",
+      asset_size: 1050000
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-pack/actions" }
   },
@@ -335,13 +335,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-dump",
     html_url: "https://github.com/Kxwie-Studios/kiwi-dump",
     language: "Rust",
-    pushed_at: "2026-12-28T19:30:00Z",
+    pushed_at: "2026-12-28T22:10:00Z",
     latest_release: {
-      tag: "v1.1.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.1.0",
+      tag: "v1.2.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.2.0",
       asset_name: "kiwi-dump-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.1.0/kiwi-dump-windows-x86_64.exe",
-      asset_size: 1530880
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.2.0/kiwi-dump-windows-x86_64.exe",
+      asset_size: 1550000
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-dump/actions" }
   },
