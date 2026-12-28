@@ -5,12 +5,12 @@ import {
   kiwiTweaks,
   profile,
   projectGroups
-} from "./data.js?v=24";
-import { fetchGitHubState } from "./github.js?v=24";
+} from "./data.js?v=25";
+import { fetchGitHubState } from "./github.js?v=25";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 
-const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|quilt\.mod\.json|CheckClassAdapter|KiwiNativeLoader|JNI_OnUnload|kn_unit_\*\.c|kn_rt_key|kn_flow_mask|kn_ptr_load(?:\/cas\/swap)?|kn_compact_frame|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf(?:\(heavy\))?\]|obf_(?:str|bytes|wstr|cstr)!|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|KUSER_SHARED_DATA|NCryptOpenStorageProvider|SRSetRestorePointW|RtlAllocateHeap|FindWindowA|VirtualLock|VS_VERSION_INFO|RT_MANIFEST|KIWI_VM_BUILD_SECRET|KIWI_VM_REQUIRE_SECRET=1|derive_release_key|seal_release_digest|kiwi-engine|\/api\/search|X-PE-Lens-Token|pe\.entry_point|mock_tools|max_turns|llm_judge|max_cost_usd|\{\{var\}\}|0xC0000005|user32\.dll|ntdll|jrt:\/|--preset=strong|--verify|--retrace|--mapOut|--seed|--cache|--html|--github-summary|--release|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|DR0-DR3|DR7|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz)\b)/g;
+const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|quilt\.mod\.json|CheckClassAdapter|KiwiNativeLoader|JNI_OnUnload|kn_unit_\*\.c|kn_rt_key|kn_flow_mask|kn_ptr_load(?:\/cas\/swap)?|kn_compact_frame|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf(?:\(heavy\))?\]|#?!\[forbid\(unsafe_code\)\]|#!\[forbid\(unsafe_code\)\]|obf_(?:str|bytes|wstr|cstr)!|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|KUSER_SHARED_DATA|NCryptOpenStorageProvider|SRSetRestorePointW|RtlAllocateHeap|FindWindowA|VirtualLock|VirtualQueryEx|VirtualProtect|PAGE_GUARD|DEBUG_ONLY_THIS_PROCESS|DIR_BASERELOC|DIR_IMPORT|DIR_TLS|\.kiwiiat|\.kiwip0|\.kiwip1|\.kiwipd|KIWIPK01|X-Kiwi-Dump-Token|fothk|lsass\.exe|csrss\.exe|smss\.exe|wininit\.exe|services\.exe|VS_VERSION_INFO|RT_MANIFEST|KIWI_VM_BUILD_SECRET|KIWI_VM_REQUIRE_SECRET=1|KIWI_LLVM_SEED|KIWI_LLVM_REPORT|derive_release_key|seal_release_digest|kiwi-engine|\/api\/search|X-PE-Lens-Token|pe\.entry_point|-fpass-plugin=|-Z llvm-plugins=|-passes=kiwi-obf|llvm\.global_ctors|indirectbr|blockaddress|SwitchInst|kiwi-icall|kiwi_obf(?::&lt;passes&gt;|:<passes>)?|kiwi_noobf|mock_tools|max_turns|llm_judge|max_cost_usd|\{\{var\}\}|0xC0000005|user32\.dll|ntdll|jrt:\/|--preset=strong|--verify|--retrace|--mapOut|--seed|--cache|--html|--github-summary|--release|--encrypt|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|DR0-DR3|DR7|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz|so|dylib)\b)/g;
 
 const state = {
   repos: [],

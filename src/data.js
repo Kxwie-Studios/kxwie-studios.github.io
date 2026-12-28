@@ -116,9 +116,56 @@ export const projectGroups = [
     ]
   },
   {
-    id: "rust-win32",
-    label: "Rust & Windows",
+    id: "native-prot",
+    label: "Native protection",
     projects: [
+      {
+        id: "kiwi-llvm",
+        repoName: "kiwi-llvm",
+        title: "kiwi-llvm",
+        logo: "./assets/logos/kiwi-llvm.svg",
+        category: "LLVM obfuscator",
+        version: "v1.0.0",
+        language: "C++17 / LLVM",
+        role: "Author",
+        repoUrl: "https://github.com/Kxwie-Studios/kiwi-llvm",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.0.0",
+        stack: "C++17, LLVM 18-23, Clang / Rust",
+        quickCommand: "KIWI_LLVM_SEED=202604 KIWI_LLVM_PRESET=strong clang -O2 -fPIE -fpass-plugin=./libKiwiLlvmPass.so app.c -o app",
+        blurb: "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and nightly Rust. Eight ordered IR passes with callsite stack-wipe strings, 4-family BCF, decoy CFF states, indirect branches/calls, and affine MBA.",
+        details: [
+          "Implements eight ordered IR passes (str, split, bcf, cff, ibr, icall, const, mba) via Clang -fpass-plugin=, opt -passes=kiwi-obf, or nightly Rust -Z llvm-plugins=, with deterministic KIWI_LLVM_SEED builds and JSON metrics via KIWI_LLVM_REPORT.",
+          "Decrypts non-escaping C-strings onto a stack buffer at each callsite and volatile-wipes the buffer after the call, falling back to a priority-101 llvm.global_ctors hook for global-array and escaping literals.",
+          "Rewrites direct branches into PIC/PIE-safe indirectbr tables, routes direct calls through runtime-blinded indirect call tables (kiwi-icall), flattens CFGs behind rolling ARX SwitchInst dispatchers padded with decoy states, and combines four wrapping-safe BCF predicate families.",
+          "Supports kiwi_obf, kiwi_obf:<passes>, and kiwi_noobf annotations, cleanly skips C++ invoke/landingpad EH functions for CFG passes while applying indirect calls, affine constant blinding, and nested MBA, and passes CI across Linux LLVM 18-20 and macOS ARM64 LLVM 23."
+        ]
+      },
+      {
+        id: "kiwi-pack",
+        repoName: "kiwi-pack",
+        title: "kiwi-pack",
+        logo: "./assets/logos/kiwi-pack.svg",
+        category: "W^X PE32+ packer",
+        version: "v1.0.0",
+        language: "Rust / x86_64",
+        role: "Author",
+        repoUrl: "https://github.com/Kxwie-Studios/kiwi-pack",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.0.0",
+        stack: "Rust (zero-unsafe), x86_64, PE32+ / LZ4",
+        quickCommand: "kiwi-pack pack app.exe --encrypt --out app.packed.exe",
+        preview: {
+          src: "./assets/kiwi-pack-preview.webp",
+          alt: "kiwi-pack HTML section report showing compression ratio, W^X permissions, stub size, entropy shifts, and BLAKE3 integrity digests",
+          caption: "kiwi-pack standalone layout report: per-section LZ4 compression ratio, W^X permissions, entropy shift, and BLAKE3 digest."
+        },
+        blurb: "Transparent zero-unsafe PE32+ executable compressor and lossless static unpacker. Emits a 3-section W^X layout (.kiwip0/.kiwip1/.kiwipd) with an 883-byte position-independent x86_64 stub supporting ASLR, imports, and TLS.",
+        details: [
+          "Builds packed binaries in pure safe Rust (#![forbid(unsafe_code)]) using an internal LZ4-block compressor, optional per-section LCG stream XOR masking (--encrypt), and a zero-dependency x86_64 instruction encoder.",
+          "Enforces strict W^X layout with zero RWX sections: .kiwip0 (RW- BSS reserving original section RVAs), .kiwip1 (R-X KIWIPK01 metadata + stub code), and .kiwipd (RW- stub IAT + compressed streams).",
+          "At runtime the 883-byte RIP-relative stub unpacks sections in place, applies DIR_BASERELOC (DIR64/HIGHLOW), resolves DIR_IMPORT by name and ordinal, sets per-section VirtualProtect (R-X/R--/RW-), runs DIR_TLS callbacks, and tail-jumps to OEP.",
+          "Stores compressed original PE headers and BLAKE3-256 integrity digests so kiwi-pack unpack restores the exact original binary bit-for-bit, and pairs with kiwi-dump trace --mode oep for dynamic unpacking tests."
+        ]
+      },
       {
         id: "kiwi-vm",
         repoName: "kiwi-vm",
@@ -167,6 +214,32 @@ export const projectGroups = [
     id: "analysis-ai",
     label: "Analysis & AI",
     projects: [
+      {
+        id: "kiwi-dump",
+        repoName: "kiwi-dump",
+        title: "kiwi-dump",
+        logo: "./assets/logos/kiwi-dump.svg",
+        category: "PE32+ unpacker & scanner",
+        version: "v1.0.0",
+        language: "Rust / Win32",
+        role: "Author",
+        repoUrl: "https://github.com/Kxwie-Studios/kiwi-dump",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.0.0",
+        stack: "Rust, Win32 Debug API, PE32+",
+        quickCommand: "kiwi-dump trace packed.exe --mode oep --out unpacked.exe",
+        preview: {
+          src: "./assets/kiwi-dump-preview.webp",
+          alt: "kiwi-dump local workstation inspecting a Windows x64 process with filtered process list, compact telemetry bar, clickable executable memory map, and live x86_64 disassembly previews",
+          caption: "kiwi-dump workstation UI: live process scanner, clickable virtual memory map, RWX/hook findings with live x86_64 disassembly, and in-app Auto-OEP tracer."
+        },
+        blurb: "Defensive Windows x64 memory forensics scanner, Auto-OEP unpacker (VirtualProtect + PAGE_GUARD), and Scylla-style .kiwiiat rebuilder with live hook disassembly and pe-lens verification.",
+        details: [
+          "Walks VirtualQueryEx regions and loaded modules to flag unbacked RWX/PE and wiped-header allocations with IOC extraction, maps on-disk PEs through DIR_BASERELOC to diff live .text bytes and x86_64 disassembly against disk (filtering Windows 11 fothk sections), and flags IAT detours.",
+          "Launches samples under DEBUG_ONLY_THIS_PROCESS with EntryPoint, explicit OEP INT3, and Auto-OEP mode combining VirtualProtect return interception with PAGE_GUARD + Trap Flag re-arming to catch exact OEP transitions at native speed.",
+          "Indexes live DLL exports (including forwarders), scans x64 RIP-relative indirect references across executable and OEP sections to synthesize a spec-valid .kiwiiat section, recalculates PE CheckSum, and validates output via pe-lens.",
+          "Refuses OS credential and kernel processes (lsass.exe, csrss.exe, smss.exe, wininit.exe, services.exe, PID <= 4) and serves a local 127.0.0.1 workstation hardened with loopback Host allowlisting and X-Kiwi-Dump-Token CSRF headers."
+        ]
+      },
       {
         id: "pe-lens",
         repoName: "pe-lens",
@@ -227,6 +300,51 @@ export const openSourceProjects = projectGroups.flatMap((g) => g.projects);
 export const allProjects = [kiwiTweaks, ...openSourceProjects];
 
 export const fallbackRepositories = [
+  {
+    name: "kiwi-llvm",
+    full_name: "Kxwie-Studios/kiwi-llvm",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-llvm",
+    language: "C++",
+    pushed_at: "2026-12-28T18:05:00Z",
+    latest_release: {
+      tag: "v1.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.0.0",
+      asset_name: "libKiwiLlvmPass-linux-x86_64-llvm20.so",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v1.0.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
+      asset_size: 180000
+    },
+    ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-llvm/actions" }
+  },
+  {
+    name: "kiwi-pack",
+    full_name: "Kxwie-Studios/kiwi-pack",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-pack",
+    language: "Rust",
+    pushed_at: "2026-12-28T18:34:00Z",
+    latest_release: {
+      tag: "v1.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.0.0",
+      asset_name: "kiwi-pack-windows-x86_64.exe",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.0.0/kiwi-pack-windows-x86_64.exe",
+      asset_size: 1050000
+    },
+    ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-pack/actions" }
+  },
+  {
+    name: "kiwi-dump",
+    full_name: "Kxwie-Studios/kiwi-dump",
+    html_url: "https://github.com/Kxwie-Studios/kiwi-dump",
+    language: "Rust",
+    pushed_at: "2026-12-28T18:05:00Z",
+    latest_release: {
+      tag: "v1.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.0.0",
+      asset_name: "kiwi-dump-windows-x86_64.exe",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.0.0/kiwi-dump-windows-x86_64.exe",
+      asset_size: 1192448
+    },
+    ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-dump/actions" }
+  },
   {
     name: "pe-lens",
     full_name: "Kxwie-Studios/pe-lens",

@@ -31,7 +31,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./cv.css?v=24">
+  <link rel="stylesheet" href="./cv.css?v=25">
 </head>
 <body>
   <a class="skip-link no-print" href="#cv-main">Skip to content</a>
@@ -115,6 +115,30 @@
         <div class="cv-projects">
           <div class="cv-proj">
             <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-llvm" target="_blank" rel="noopener noreferrer"><strong>kiwi-llvm</strong></a>
+              <span><span data-repo-ver="kiwi-llvm">v1.0.0</span> · C++17 / LLVM 18-23</span>
+            </div>
+            <p>Modular New Pass Manager obfuscation plugin for Clang and nightly Rust with eight ordered IR passes (hybrid stack-wipe and ctor string encryption, BB split, 4-family BCF, decoy-padded ARX CFF, PIC/PIE-safe <code>indirectbr</code> and indirect calls, affine constant blinding, and nested MBA), verified across LLVM 18-20 and macOS ARM64 LLVM 23.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-pack" target="_blank" rel="noopener noreferrer"><strong>kiwi-pack</strong></a>
+              <span><span data-repo-ver="kiwi-pack">v1.0.0</span> · Rust / x86_64</span>
+            </div>
+            <p>Zero-unsafe transparent PE32+ executable compressor and lossless static unpacker with strict W^X 3-section layout (<code>.kiwip0</code>/<code>.kiwip1</code>/<code>.kiwipd</code>), LZ4 + stream XOR masking, an 883-byte RIP-relative x86_64 stub handling ASLR relocations, imports, and TLS callbacks, and BLAKE3 verification.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
+              <a href="https://github.com/Kxwie-Studios/kiwi-dump" target="_blank" rel="noopener noreferrer"><strong>kiwi-dump</strong></a>
+              <span><span data-repo-ver="kiwi-dump">v1.0.0</span> · Rust / Win32</span>
+            </div>
+            <p>Defensive Windows x64 memory forensics scanner, Auto-OEP unpacker (<code>VirtualProtect</code> + <code>PAGE_GUARD</code>), and Scylla-style <code>.kiwiiat</code> rebuilder with live x86_64 hook disassembly diffs, Windows 11 <code>fothk</code> filtering, local workstation UI, and built-in <code>pe-lens</code> verification.</p>
+          </div>
+
+          <div class="cv-proj">
+            <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/pe-lens" target="_blank" rel="noopener noreferrer"><strong>pe-lens</strong></a>
               <span><span data-repo-ver="pe-lens">v2.4.0</span> · Rust</span>
             </div>
@@ -168,11 +192,11 @@
         <dl class="cv-skills">
           <div>
             <dt>Languages</dt>
-            <dd>Rust, Java (17/21/25), C11, TypeScript, Python, SQL</dd>
+            <dd>Rust, C++17 / LLVM, Java (17/21/25), C11, TypeScript, Python, SQL</dd>
           </div>
           <div>
             <dt>Systems &amp; security</dt>
-            <dd>Application security, Win32 / NTAPI, PE32+ / .NET internals, x86_64 &amp; ARM64 disasm, JVM bytecode (ASM 9), JNI, TPM 2.0, UEFI / AMI Aptio, YARA</dd>
+            <dd>Application security, Win32 / NTAPI &amp; Debug API, PE32+ / .NET / IAT internals, LLVM IR passes, x86_64 &amp; ARM64 disasm, JVM bytecode (ASM 9), JNI, TPM 2.0, UEFI / AMI Aptio, YARA</dd>
           </div>
           <div>
             <dt>Desktop, web &amp; AI</dt>

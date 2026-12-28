@@ -1,7 +1,117 @@
 {
-    "generated_at":  "2026-12-28T17:19:55Z",
+    "generated_at":  "2026-12-28T18:38:51Z",
     "login":  "Kxwie-Studios",
     "repos":  [
+                  {
+                      "name":  "kiwi-pack",
+                      "full_name":  "Kxwie-Studios/kiwi-pack",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
+                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T18:34:32Z",
+                      "topics":  [
+                                     "compression",
+                                     "lz4",
+                                     "packer",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "windows",
+                                     "x86-64"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.0.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.0.0",
+                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.0.0/kiwi-pack-windows-x86_64.exe",
+                                             "asset_size":  834048,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52359328699"
+                             }
+                  },
+                  {
+                      "name":  "kiwi-dump",
+                      "full_name":  "Kxwie-Studios/kiwi-dump",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-dump",
+                      "description":  "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
+                      "language":  "Rust",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T18:34:17Z",
+                      "topics":  [
+                                     "iat-reconstruction",
+                                     "memory-forensics",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "unpacker",
+                                     "win32",
+                                     "windows"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.0.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.0.0",
+                                             "asset_name":  "kiwi-dump-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.0.0/kiwi-dump-windows-x86_64.exe",
+                                             "asset_size":  1278976,
+                                             "downloads":  0
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52358319288"
+                             }
+                  },
+                  {
+                      "name":  "kiwi-llvm",
+                      "full_name":  "Kxwie-Studios/kiwi-llvm",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-llvm",
+                      "description":  "Modular LLVM 18-21 New Pass Manager obfuscation plugin for C, C++, and Rust",
+                      "language":  "C++",
+                      "stargazers_count":  1,
+                      "pushed_at":  "2026-12-28T18:34:15Z",
+                      "topics":  [
+                                     "compiler",
+                                     "control-flow-flattening",
+                                     "cpp17",
+                                     "llvm",
+                                     "llvm-pass",
+                                     "mba",
+                                     "obfuscator",
+                                     "reverse-engineering"
+                                 ],
+                      "latest_release":  null,
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52358047614"
+                             }
+                  },
+                  {
+                      "name":  "kiwitweaks-releases",
+                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
+                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
+                      "language":  "Other",
+                      "stargazers_count":  0,
+                      "pushed_at":  "2026-12-28T17:56:54Z",
+                      "topics":  [
+
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v2.5.8",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.8",
+                                             "asset_name":  "KiwiTweaks-v2.5.8-Setup.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.8/KiwiTweaks-v2.5.8-Setup.exe",
+                                             "asset_size":  7346074,
+                                             "downloads":  0
+                                         },
+                      "ci":  null
+                  },
                   {
                       "name":  "kiwi-shield",
                       "full_name":  "Kxwie-Studios/kiwi-shield",
@@ -56,7 +166,7 @@
                                              "asset_name":  "evalspec-2.1.0.pyz",
                                              "asset_url":  "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.1.0/evalspec-2.1.0.pyz",
                                              "asset_size":  162474,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -87,7 +197,7 @@
                                              "asset_name":  "pe-lens-windows-x86_64.exe",
                                              "asset_url":  "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.4.0/pe-lens-windows-x86_64.exe",
                                              "asset_size":  1383936,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -120,7 +230,7 @@
                                              "asset_name":  "kiwi-native-1.4.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.4.0/kiwi-native-1.4.0.jar",
                                              "asset_size":  577498,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -152,7 +262,7 @@
                                              "asset_name":  "kiwi-guard-2.5.0.jar",
                                              "asset_url":  "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.5.0/kiwi-guard-2.5.0.jar",
                                              "asset_size":  1042985,
-                                             "downloads":  0
+                                             "downloads":  1
                                          },
                       "ci":  {
                                  "status":  "completed",
@@ -190,27 +300,6 @@
                                  "conclusion":  "success",
                                  "url":  "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/52345492513"
                              }
-                  },
-                  {
-                      "name":  "kiwitweaks-releases",
-                      "full_name":  "Kxwie-Studios/kiwitweaks-releases",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-                      "description":  "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
-                      "language":  "Other",
-                      "stargazers_count":  0,
-                      "pushed_at":  "2026-12-26T14:36:52Z",
-                      "topics":  [
-
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v2.5.7",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.7",
-                                             "asset_name":  "KiwiTweaks-v2.5.7-Setup.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.7/KiwiTweaks-v2.5.7-Setup.exe",
-                                             "asset_size":  7356921,
-                                             "downloads":  17
-                                         },
-                      "ci":  null
                   }
               ]
 }
