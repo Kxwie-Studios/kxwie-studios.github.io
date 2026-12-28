@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:47:48Z",
+  "generated_at": "2026-12-28T04:17:37Z",
   "login": "Kxwie-Studios",
   "repos": [
     {
@@ -206,7 +206,7 @@
         "asset_name": "KiwiTweaks-v2.5.7-Setup.exe",
         "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.7/KiwiTweaks-v2.5.7-Setup.exe",
         "asset_size": 7356921,
-        "downloads": 14
+        "downloads": 15
       },
       "ci": null
     }
