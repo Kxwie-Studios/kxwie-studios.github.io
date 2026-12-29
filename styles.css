@@ -1300,16 +1300,16 @@ main:focus {
 
 .eco-foot {
   height: 38px;
-  padding: 0 0.9rem;
+  padding: 0 0.8rem;
   background: var(--surface);
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.685rem;
+  font-size: 0.665rem;
   color: var(--ink-3);
   overflow: hidden;
 }
@@ -1318,7 +1318,7 @@ main:focus {
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.22rem;
+  gap: 0.18rem;
   min-width: 0;
   flex: 1 1 auto;
   white-space: nowrap;
@@ -1326,6 +1326,10 @@ main:focus {
   scrollbar-width: none;
   color: var(--ink-2);
   animation: traceFade 0.2s var(--ease-out);
+}
+
+.eco-trace .sep {
+  margin-inline: 0.1rem;
 }
 
 .eco-trace::-webkit-scrollbar {
