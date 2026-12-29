@@ -1,7 +1,38 @@
 {
-    "generated_at":  "2026-12-29T13:42:40Z",
+    "generated_at":  "2026-12-29T14:02:39Z",
     "login":  "Kxwie-Studios",
     "repos":  [
+                  {
+                      "name":  "kiwi-pack",
+                      "full_name":  "Kxwie-Studios/kiwi-pack",
+                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
+                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
+                      "language":  "Rust",
+                      "stargazers_count":  1,
+                      "pushed_at":  "2026-12-29T13:57:39Z",
+                      "topics":  [
+                                     "compression",
+                                     "lz4",
+                                     "packer",
+                                     "pe",
+                                     "reverse-engineering",
+                                     "rust",
+                                     "windows",
+                                     "x86-64"
+                                 ],
+                      "latest_release":  {
+                                             "tag":  "v1.3.0",
+                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.3.0",
+                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
+                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.3.0/kiwi-pack-windows-x86_64.exe",
+                                             "asset_size":  1423872
+                                         },
+                      "ci":  {
+                                 "status":  "completed",
+                                 "conclusion":  "success",
+                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52535861600"
+                             }
+                  },
                   {
                       "name":  "kiwi-native",
                       "full_name":  "Kxwie-Studios/kiwi-native",
@@ -63,37 +94,6 @@
                                  "status":  "completed",
                                  "conclusion":  "success",
                                  "url":  "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52531741509"
-                             }
-                  },
-                  {
-                      "name":  "kiwi-pack",
-                      "full_name":  "Kxwie-Studios/kiwi-pack",
-                      "html_url":  "https://github.com/Kxwie-Studios/kiwi-pack",
-                      "description":  "Transparent W^X PE32+ executable compressor, section protector, and lossless static unpacker in pure Rust",
-                      "language":  "Rust",
-                      "stargazers_count":  1,
-                      "pushed_at":  "2026-12-29T13:33:50Z",
-                      "topics":  [
-                                     "compression",
-                                     "lz4",
-                                     "packer",
-                                     "pe",
-                                     "reverse-engineering",
-                                     "rust",
-                                     "windows",
-                                     "x86-64"
-                                 ],
-                      "latest_release":  {
-                                             "tag":  "v1.2.0",
-                                             "url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
-                                             "asset_name":  "kiwi-pack-windows-x86_64.exe",
-                                             "asset_url":  "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.2.0/kiwi-pack-windows-x86_64.exe",
-                                             "asset_size":  1261056
-                                         },
-                      "ci":  {
-                                 "status":  "completed",
-                                 "conclusion":  "success",
-                                 "url":  "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52531733644"
                              }
                   },
                   {

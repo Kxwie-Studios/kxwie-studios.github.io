@@ -8,8 +8,8 @@ import {
   profile,
   projectFilters,
   projectGroups
-} from "./data.js?v=28";
-import { fetchGitHubState } from "./github.js?v=28";
+} from "./data.js?v=29";
+import { fetchGitHubState } from "./github.js?v=29";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -81,7 +81,7 @@ function applyTheme(theme) {
     localStorage.setItem("portfolio-theme", theme);
   } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f9" : "#0b0d11");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f5f3ee" : "#0b0c0e");
   syncThemeButtonState();
 }
 

@@ -87,7 +87,7 @@ export const ecosystemGraph = {
     { id: "kiwi-vm", title: "kiwi-vm", sub: "Polymorphic bytecode VM", x: 32, y: 178, w: 252, h: 48, accent: "#d46336" },
 
     { id: "kiwi-native", title: "Kiwi Native", sub: "Bytecode -> C11 JNI", x: 334, y: 46, w: 252, h: 48, accent: "#0d9488" },
-    { id: "kiwi-pack", title: "kiwi-pack", sub: "W^X PE32+ packer", x: 334, y: 112, w: 252, h: 48, accent: "#0284c7" },
+    { id: "kiwi-pack", title: "kiwi-pack", sub: "W^X EXE/DLL packer", x: 334, y: 112, w: 252, h: 48, accent: "#0284c7" },
     { id: "kiwi-shield", title: "kiwi-shield", sub: "Win32 anti-tamper + sealer", x: 334, y: 178, w: 252, h: 48, accent: "#c43b3b" },
 
     { id: "kiwi-dump", title: "kiwi-dump", sub: "OEP unpacker & scanner", x: 636, y: 46, w: 252, h: 48, accent: "#4f46e5" },
@@ -214,25 +214,33 @@ strong      95520   5.68x   836->18918   25.63     2.74x     no`
         title: "kiwi-pack",
         logo: "./assets/logos/kiwi-pack.svg",
         category: "W^X PE32+ packer",
-        version: "v1.2.0",
+        version: "v1.3.0",
         language: "Rust / x86_64",
         tags: ["rust", "workbench"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-pack",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
-        stack: "Rust (zero-unsafe), x86_64, PE32+ / LZ4-HC + BCJ",
-        quickCommand: "kiwi-pack ui sample.exe",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.3.0",
+        stack: "Rust (zero-unsafe), x86_64, PE32+ EXE/DLL, LZ4-HC + BCJ+Jcc",
+        quickCommand: "kiwi-pack pack app.exe --out app.packed.exe --cipher arx --wipe-packed --verify",
+        sample: {
+          title: "4-preset benchmark on kiwi-pack.exe (1,423,872 B)",
+          output: `Preset                 Packed   Ratio  Pack ms Verify ms    Ent.
+fast                   742400   52.1%     39.4       4.2   7.165
+hc                     652800   45.8%     56.6       3.8   7.324
+hc+bcj                 633344   44.5%     97.3       4.7   7.317
+hc+bcj+arx+wipe        633344   44.5%     95.0       5.2   7.998`
+        },
         preview: {
           src: "./assets/kiwi-pack-preview.webp",
-          alt: "kiwi-pack v1.2 native desktop workbench showing SVG virtual address layout, LZ4-HC+BCJ section compression table, W^X output sections, live .kiwip1 x86_64 stub disassembly, and BLAKE3 integrity digests",
-          caption: "kiwi-pack v1.2 desktop workbench: SVG virtual address ruler, LZ4-HC+BCJ section table, W^X output sections, and live .kiwip1 stub disassembly."
+          alt: "kiwi-pack v1.3 native desktop workbench showing SVG virtual address layout, LZ4-HC+BCJ+Jcc section compression table, SplitMix64-ARX and FNV-1a64 controls, W^X output sections, and live .kiwip1 x86_64 stub disassembly",
+          caption: "kiwi-pack v1.3 desktop workbench: PE32+ EXE/DLL packing, SVG virtual address ruler, LZ4-HC+BCJ+Jcc table, 4-preset benchmarks, and live .kiwip1 stub disassembly."
         },
-        blurb: "Transparent zero-unsafe PE32+ executable packer and local desktop workbench. Combines adaptive x86_64 BCJ (`E8`/`E9`) filtering with LZ4-HC, strict W^X layout (`.kiwip0`/`.kiwip1`/`.kiwipd`/`.kiwipr`), static TLS bridging, and lossless BLAKE3 static unpack.",
+        blurb: "Zero-unsafe PE32+ EXE and DLL packer with a local desktop workbench. Adaptive x86_64 BCJ+Jcc + LZ4-HC, SplitMix64-ARX stream masking, runtime FNV-1a64 integrity, post-unpack `.kiwipd` wiping, and lossless BLAKE3 static unpack.",
         details: [
-          "Packs PE32+ executables in pure safe Rust (`#![forbid(unsafe_code)]`) using an adaptive x86_64 BCJ (`E8`/`E9` call/jmp) pre-filter + LZ4-HC or LZ4-Fast with stored-section bypass, optional per-section stream XOR masking (`--encrypt`), and an internal x86_64 assembler.",
-          "Launches a loopback desktop workbench (`kiwi-pack ui`) guarded by Host allowlisting, `X-Kiwi-Pack-Token` CSRF headers, and CSP, with SVG virtual address layout maps, section/directory diffs, live `.kiwip1` stub disassembly, and one-click round-trip BLAKE3 verification.",
-          "Enforces strict W^X with zero RWX sections (`.kiwip0` RW- BSS, `.kiwip1` R-X `KIWIPK01` + 1,197-byte PIC stub with in-place BCJ decoder, `.kiwipd` RW- stub IAT + static TLS template + compressed blobs, optional `.kiwipr` R-- preserving `RT_ICON`/`RT_VERSION`/`RT_MANIFEST`).",
-          "Bridges static TLS templates (`IMAGE_TLS_DIRECTORY64` + ASLR relocations) for multithreaded `thread_local!` binaries, tracks lossless header-gap and overlay diff patches for bit-for-bit `kiwi-pack unpack`, and pairs with `kiwi-dump trace --mode oep`."
+          "Packs both PE32+ `.exe` and `.dll` targets in pure safe Rust (`#![forbid(unsafe_code)]`). Packed DLLs preserve `(hinstDLL, fdwReason, lpvReserved)`, guard first-attach unpacking via an atomic `lock cmpxchg` flag in `.kiwipd`, and return `FALSE` from `DllMain` on tamper instead of terminating the host.",
+          "Expands adaptive x86_64 BCJ filtering to handle both `E8`/`E9` calls/jumps and `0F 80..8F` near conditional `Jcc rel32`, automatically picking whichever of `BCJ+Jcc`, `BCJ`, plain LZ4-HC, or stored bypass yields the smallest section.",
+          "Adds a 64-bit SplitMix64-ARX nonlinear stream cipher (`--cipher arx|lcg`), verifies a runtime 64-bit FNV-1a digest over unpacked sections inside the 1,772-byte `.kiwip1` stub before OEP, and optionally zeroes `.kiwipd` compressed blobs via `rep stosb` (`--wipe-packed`).",
+          "Ships `kiwi-pack bench` and a CSRF-hardened loopback desktop workbench (`kiwi-pack ui`) with SVG virtual address maps, section/directory diffs, 4-preset benchmarks, live `.kiwip1` disassembly, `.kiwipr` resource preservation, and static TLS bridging."
         ]
       },
       {
@@ -410,13 +418,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-pack",
     html_url: "https://github.com/Kxwie-Studios/kiwi-pack",
     language: "Rust",
-    pushed_at: "2026-12-29T13:35:00Z",
+    pushed_at: "2026-12-29T14:00:00Z",
     latest_release: {
-      tag: "v1.2.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.2.0",
+      tag: "v1.3.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.3.0",
       asset_name: "kiwi-pack-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.2.0/kiwi-pack-windows-x86_64.exe",
-      asset_size: 1050000
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.3.0/kiwi-pack-windows-x86_64.exe",
+      asset_size: 1423872
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-pack/actions" }
   },

@@ -3,38 +3,38 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --bg: #0b0d11;
-  --sheet: #11151c;
-  --ink: #eef2f8;
-  --ink-2: #a3aec0;
-  --ink-3: #8996ab;
-  --line: rgba(148, 163, 184, 0.14);
-  --line-strong: rgba(148, 163, 184, 0.25);
-  --accent: #60a5fa;
-  --accent-soft: rgba(96, 165, 250, 0.11);
-  --code-bg: rgba(148, 163, 184, 0.1);
-  --btn-bg: #eef2f8;
-  --btn-ink: #0b0d11;
-  --sheet-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --scrollbar: rgba(148, 163, 184, 0.22);
+  --bg: #0b0c0e;
+  --sheet: #121418;
+  --ink: #f1f2f5;
+  --ink-2: #a2a8b4;
+  --ink-3: #838b9b;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --accent: #85aee6;
+  --accent-soft: rgba(133, 174, 230, 0.11);
+  --code-bg: rgba(255, 255, 255, 0.068);
+  --btn-bg: #f1f2f5;
+  --btn-ink: #0b0c0e;
+  --sheet-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --scrollbar: rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f6f9;
-  --sheet: #ffffff;
-  --ink: #0f172a;
-  --ink-2: #3f4d62;
-  --ink-3: #4e5d73;
-  --line: rgba(15, 23, 42, 0.1);
-  --line-strong: rgba(15, 23, 42, 0.2);
-  --accent: #2563eb;
-  --accent-soft: rgba(37, 99, 235, 0.085);
-  --code-bg: rgba(15, 23, 42, 0.055);
-  --btn-bg: #0f172a;
-  --btn-ink: #ffffff;
-  --sheet-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --scrollbar: rgba(15, 23, 42, 0.2);
+  --bg: #f5f3ee;
+  --sheet: #fcfbf8;
+  --ink: #151412;
+  --ink-2: #43413c;
+  --ink-3: #646057;
+  --line: #ddd8cc;
+  --line-strong: #c4bdb0;
+  --accent: #1d4d7a;
+  --accent-soft: rgba(29, 77, 122, 0.08);
+  --code-bg: rgba(21, 20, 18, 0.06);
+  --btn-bg: #151412;
+  --btn-ink: #fcfbf8;
+  --sheet-shadow: 0 16px 38px -16px rgba(21, 20, 18, 0.14), 0 1px 3px rgba(21, 20, 18, 0.06);
+  --scrollbar: rgba(21, 20, 18, 0.2);
 }
 
 *,

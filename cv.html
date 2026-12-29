@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV · Lukas Seidl</title>
   <meta name="description" content="Curriculum Vitae of Lukas Seidl, Software Engineer and Cybersecurity Specialist in Salzburg, Austria (Siconnex, incoming Red Bull IT 2027, KiwiTweaks).">
-  <meta name="theme-color" content="#0b0d11">
+  <meta name="theme-color" content="#0b0c0e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CV · Lukas Seidl">
   <meta property="og:description" content="Curriculum Vitae of Lukas Seidl, Software Engineer and Cybersecurity Specialist in Salzburg, Austria (Siconnex, incoming Red Bull IT 2027, KiwiTweaks).">
@@ -32,11 +32,11 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f9" : "#0b0d11");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f5f3ee" : "#0b0c0e");
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./cv.css?v=28">
+  <link rel="stylesheet" href="./cv.css?v=29">
 </head>
 <body>
   <a class="skip-link no-print" href="#cv-main">Skip to content</a>
@@ -136,9 +136,9 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-pack" target="_blank" rel="noopener noreferrer"><strong>kiwi-pack</strong></a>
-              <span><span data-repo-ver="kiwi-pack">v1.2.0</span> · Rust / x86_64</span>
+              <span><span data-repo-ver="kiwi-pack">v1.3.0</span> · Rust / x86_64</span>
             </div>
-            <p>Zero-unsafe transparent PE32+ packer and desktop workbench with adaptive x64 BCJ + LZ4-HC, strict W^X layout (<code>.kiwip0</code>-<code>.kiwipr</code>), static TLS bridging, live stub disasm, and lossless BLAKE3 static unpack.</p>
+            <p>Zero-unsafe PE32+ EXE/DLL packer and desktop workbench with adaptive BCJ+Jcc + LZ4-HC, SplitMix64-ARX cipher, runtime FNV-1a64 + <code>.kiwipd</code> wipe, strict W^X layout, and lossless BLAKE3 unpack.</p>
           </div>
 
           <div class="cv-proj">
@@ -245,7 +245,7 @@
         var next = cur === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", next === "light" ? "#f4f6f9" : "#0b0d11");
+        if (meta) meta.setAttribute("content", next === "light" ? "#f5f3ee" : "#0b0c0e");
         try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
         syncThemeUi();
       });
