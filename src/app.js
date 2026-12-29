@@ -1,44 +1,58 @@
 import {
   allProjects,
+  ecosystemGraph,
   experience,
+  fallbackRepositories,
   kiwiScreens,
   kiwiTweaks,
   profile,
+  projectFilters,
   projectGroups
-} from "./data.js?v=27";
-import { fetchGitHubState } from "./github.js?v=27";
+} from "./data.js?v=28";
+import { fetchGitHubState } from "./github.js?v=28";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
-
-const INLINE_SYMBOL_RE = /(@Mixin|mods\.toml|quilt\.mod\.json|CheckClassAdapter|KiwiNativeLoader|JNI_OnUnload|kn_unit_\*\.c|kn_rt_key|kn_flow_mask|kn_ptr_load(?:\/cas\/swap)?|kn_compact_frame|\$kn_cd_\*|\$kn_id_\*|-Xcheck:jni|#\[kiwi_obf(?:\(heavy\))?\]|#?!\[forbid\(unsafe_code\)\]|#!\[forbid\(unsafe_code\)\]|obf_(?:str|bytes|wstr|cstr)!|LdrLockLoaderLock|LdrAddRefDll|LdrUnloadDll|LDRP_PROCESS_ATTACH_CALLED|KUSER_SHARED_DATA|NCryptOpenStorageProvider|SRSetRestorePointW|RtlAllocateHeap|FindWindowA|VirtualLock|VirtualQueryEx|VirtualProtect|VirtualAlloc|QueryWorkingSetEx|AllocationBase|DynamicValueRelocTable|IMAGE_TLS_DIRECTORY64|InternalLinkage|LoopInfo|PAGE_GUARD|DEBUG_ONLY_THIS_PROCESS|DIR_BASERELOC|DIR_IMPORT|DIR_TLS|\.kiwiiat|\.kiwip0|\.kiwip1|\.kiwipd|\.kiwipr|\.dynsym|\.data\.rel\.ro|KIWIPK01|X-Kiwi-Dump-Token|fothk|lsass\.exe|csrss\.exe|smss\.exe|wininit\.exe|services\.exe|VS_VERSION_INFO|RT_MANIFEST|RT_ICON|RT_VERSION|KIWI_VM_BUILD_SECRET|KIWI_VM_REQUIRE_SECRET=1|KIWI_LLVM_SEED|KIWI_LLVM_REPORT|derive_release_key|seal_release_digest|kiwi-engine|\/api\/search|X-PE-Lens-Token|pe\.entry_point|-fpass-plugin=|-Z llvm-plugins=|-passes=kiwi-obf|llvm\.global_ctors|indirectbr|blockaddress|SwitchInst|kiwi-icall|kiwi-gep|kiwi-cmp|kiwi_obf(?::&lt;passes&gt;|:<passes>)?|kiwi_noobf|thread_local!|api-ms-win-\*|cmpxchg|mock_tools|max_turns|llm_judge|max_cost_usd|\{\{var\}\}|0xC0000005|user32\.dll|ntdll|jrt:\/|--preset=strong|--verify|--retrace|--mapOut|--seed|--cache|--html|--yara|--level hc|--github-summary|--release|--encrypt|Err\(Tampered\)|ConstantDynamic|invokedynamic|jclass|jmethodID|DR0-DR3|DR7|\bunsafe\b|\.(?:exe|dll|sys|jar|pyz|so|dylib|jsonl)\b)/g;
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 const state = {
-  repos: [],
+  repos: fallbackRepositories,
+  snapshotDate: null,
   activeScreenIdx: 0,
+  activeFilter: "all",
   activeProjectId: null,
   lightboxMode: "kiwi",
   lightboxSingle: null,
   lightboxReturnDrawer: false,
   lastFocused: null,
+  cmdkLastFocused: null,
+  cmdkItems: [],
+  cmdkActiveIdx: 0,
   toastTimer: null
 };
 
 function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
+  syncThemeButtonState();
   renderExperience();
   renderKiwiShotTabs();
   renderKiwiShot(false);
+  renderKiwiHeaderMeta();
+  renderEcosystemDiagram();
+  renderFilterBar();
   renderProjects();
   bindEvents();
-  initScrollSpy();
-  initReadBar();
+  initScrollEffects();
   initReveal();
   loadRepos(false);
   openProjectFromUrl();
   preloadScreens();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionTabInk).catch(() => {});
+  }
 }
 
 function preloadScreens() {
+  if (navigator.connection && navigator.connection.saveData) return;
   const run = () => {
     for (let i = 1; i < kiwiScreens.length; i++) {
       const img = new Image();
@@ -53,6 +67,14 @@ function preloadScreens() {
   }
 }
 
+function syncThemeButtonState() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  btn.setAttribute("aria-pressed", String(isLight));
+  btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+}
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   try {
@@ -60,6 +82,7 @@ function applyTheme(theme) {
   } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme === "light" ? "#f4f6f9" : "#0b0d11");
+  syncThemeButtonState();
 }
 
 function showToast(msg) {
@@ -83,21 +106,35 @@ function formatBytes(bytes) {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
-function appendRichText(parent, text) {
-  let last = 0;
-  INLINE_SYMBOL_RE.lastIndex = 0;
-  let m;
-  while ((m = INLINE_SYMBOL_RE.exec(text)) !== null) {
-    if (m.index > last) {
-      parent.append(document.createTextNode(text.slice(last, m.index)));
-    }
-    const code = document.createElement("code");
-    code.textContent = m[0];
-    parent.append(code);
-    last = m.index + m[0].length;
+function formatSnapshotDate(raw) {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function formatDownloadLabel(asset) {
+  const name = String(asset.asset_name || "");
+  const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")) : "";
+  const size = formatBytes(asset.asset_size);
+  const llvmMatch = name.match(/llvm(\d+)/i);
+  if (ext === ".so" && llvmMatch) {
+    return size ? `Download .so (LLVM ${llvmMatch[1]} · ${size})` : `Download .so (LLVM ${llvmMatch[1]})`;
   }
-  if (last < text.length) {
-    parent.append(document.createTextNode(text.slice(last)));
+  return size ? `Download ${ext} (${size})` : `Download ${ext}`;
+}
+
+function appendRichText(parent, text) {
+  const parts = String(text || "").split("`");
+  for (let i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    if (i % 2 === 1) {
+      const code = document.createElement("code");
+      code.textContent = parts[i];
+      parent.append(code);
+    } else {
+      parent.append(document.createTextNode(parts[i]));
+    }
   }
 }
 
@@ -153,7 +190,7 @@ function renderExperience() {
     role.textContent = item.role;
     const desc = document.createElement("p");
     desc.className = "exp-desc";
-    desc.textContent = item.summary;
+    appendRichText(desc, item.summary);
     col.append(role, desc);
 
     const loc = document.createElement("span");
@@ -168,12 +205,14 @@ function renderExperience() {
 function renderKiwiShotTabs() {
   const host = document.getElementById("kiwi-shot-tabs");
   const ink = document.getElementById("kiwi-tab-ink");
+  const panel = document.getElementById("kiwi-shot-panel");
   const btns = kiwiScreens.map((screen, idx) => {
     const active = idx === state.activeScreenIdx;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.role = "tab";
     btn.id = `kiwi-tab-${screen.id}`;
+    btn.setAttribute("aria-controls", "kiwi-shot-panel");
     btn.tabIndex = active ? 0 : -1;
     btn.setAttribute("aria-selected", String(active));
     btn.className = `tab-btn${active ? " active" : ""}`;
@@ -183,6 +222,7 @@ function renderKiwiShotTabs() {
     return btn;
   });
   host.replaceChildren(...btns, ink);
+  if (panel) panel.setAttribute("aria-labelledby", `kiwi-tab-${kiwiScreens[state.activeScreenIdx].id}`);
   requestAnimationFrame(positionTabInk);
 }
 
@@ -212,11 +252,19 @@ function renderKiwiShot(animate) {
   if (img) {
     if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       img.classList.add("is-swapping");
-      setTimeout(() => {
+      const loader = new Image();
+      loader.src = screen.src;
+      const swap = () => {
+        if ((kiwiScreens[state.activeScreenIdx] || kiwiScreens[0]).id !== screen.id) return;
         img.src = screen.src;
         img.alt = screen.alt;
         img.classList.remove("is-swapping");
-      }, 95);
+      };
+      if (loader.decode) {
+        loader.decode().then(swap).catch(swap);
+      } else {
+        setTimeout(swap, 90);
+      }
     } else {
       img.src = screen.src;
       img.alt = screen.alt;
@@ -261,7 +309,7 @@ function renderKiwiHeaderMeta() {
   const verEl = document.getElementById("kiwi-ver");
   const dlEl = document.getElementById("kiwi-dl-link");
   const rel = meta?.latest_release;
-  if (verEl && rel?.tag) verEl.textContent = rel.tag;
+  if (verEl) verEl.textContent = rel?.tag || kiwiTweaks.version;
   if (dlEl && rel?.asset_url) {
     dlEl.href = rel.asset_url;
     const size = formatBytes(rel.asset_size);
@@ -269,9 +317,211 @@ function renderKiwiHeaderMeta() {
   }
 }
 
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, String(v));
+  }
+  return el;
+}
+
+function renderEcosystemDiagram() {
+  const host = document.getElementById("ecosystem-diagram");
+  if (!host) return;
+  const svg = svgEl("svg", {
+    class: "eco-svg",
+    viewBox: "0 0 920 246",
+    role: "img",
+    "aria-label": "Connected toolchain diagram linking protection, packing, unpacking, and analysis repositories"
+  });
+
+  const defs = svgEl("defs");
+  const marker = svgEl("marker", {
+    id: "eco-arrow",
+    viewBox: "0 0 8 8",
+    refX: "7",
+    refY: "4",
+    markerWidth: "6",
+    markerHeight: "6",
+    orient: "auto-start-reverse"
+  });
+  marker.append(svgEl("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "currentColor" }));
+  defs.append(marker);
+  svg.append(defs);
+
+  for (const lane of ecosystemGraph.lanes) {
+    svg.append(svgEl("rect", {
+      class: "eco-lane",
+      x: lane.x,
+      y: 12,
+      width: lane.w,
+      height: 224,
+      rx: 6
+    }));
+    const lbl = svgEl("text", { class: "eco-lane-lbl", x: lane.x + 12, y: 31 });
+    lbl.textContent = lane.label;
+    svg.append(lbl);
+  }
+
+  const nodeMap = new Map(ecosystemGraph.nodes.map((n) => [n.id, n]));
+  const edgeEls = [];
+  const nodeEls = new Map();
+
+  const edgeLayer = svgEl("g", { class: "eco-edges" });
+  for (const edge of ecosystemGraph.edges) {
+    const a = nodeMap.get(edge.from);
+    const b = nodeMap.get(edge.to);
+    if (!a || !b) continue;
+    let d;
+    if (a.x === b.x) {
+      const sx = a.x + a.w / 2;
+      const sy = a.y + a.h;
+      const tx = b.x + b.w / 2;
+      const ty = b.y;
+      d = `M ${sx} ${sy} L ${tx} ${ty}`;
+    } else {
+      const sx = a.x + a.w;
+      const sy = a.y + a.h / 2;
+      const tx = b.x;
+      const ty = b.y + b.h / 2;
+      const mx = (sx + tx) / 2;
+      d = `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}`;
+    }
+    const path = svgEl("path", {
+      class: "eco-edge",
+      d,
+      "marker-end": "url(#eco-arrow)"
+    });
+    edgeLayer.append(path);
+    edgeEls.push({ edge, path });
+  }
+  svg.append(edgeLayer);
+
+  const highlightNode = (activeId) => {
+    if (!activeId) {
+      svg.classList.remove("is-filtering");
+      for (const { path } of edgeEls) path.classList.remove("is-active");
+      for (const el of nodeEls.values()) el.classList.remove("is-active", "is-peer");
+      return;
+    }
+    svg.classList.add("is-filtering");
+    const peers = new Set([activeId]);
+    for (const { edge, path } of edgeEls) {
+      const hit = edge.from === activeId || edge.to === activeId;
+      path.classList.toggle("is-active", hit);
+      if (hit) {
+        peers.add(edge.from);
+        peers.add(edge.to);
+      }
+    }
+    for (const [id, el] of nodeEls.entries()) {
+      el.classList.toggle("is-active", id === activeId);
+      el.classList.toggle("is-peer", id !== activeId && peers.has(id));
+    }
+  };
+
+  const nodeLayer = svgEl("g", { class: "eco-nodes" });
+  for (const n of ecosystemGraph.nodes) {
+    const proj = allProjects.find((p) => p.id === n.id);
+    const meta = proj ? getRepoMeta(proj.repoName) : null;
+    const ver = meta?.latest_release?.tag || proj?.version || "";
+
+    const g = svgEl("g", {
+      class: "eco-node",
+      tabindex: "0",
+      role: "button",
+      "aria-label": `${n.title} (${ver}): ${n.sub}. Open project details.`
+    });
+    g.append(svgEl("rect", {
+      class: "eco-node-bg",
+      x: n.x,
+      y: n.y,
+      width: n.w,
+      height: n.h,
+      rx: 5
+    }));
+    g.append(svgEl("rect", {
+      x: n.x,
+      y: n.y + 8,
+      width: 3,
+      height: n.h - 16,
+      rx: 1.5,
+      fill: n.accent
+    }));
+    const t1 = svgEl("text", { class: "eco-node-title", x: n.x + 12, y: n.y + 20 });
+    t1.textContent = n.title;
+    const tv = svgEl("text", {
+      class: "eco-node-ver",
+      x: n.x + n.w - 10,
+      y: n.y + 20,
+      "text-anchor": "end"
+    });
+    tv.textContent = ver;
+    const t2 = svgEl("text", { class: "eco-node-sub", x: n.x + 12, y: n.y + 37 });
+    t2.textContent = n.sub;
+    g.append(t1, tv, t2);
+
+    g.addEventListener("mouseenter", () => highlightNode(n.id));
+    g.addEventListener("mouseleave", () => highlightNode(null));
+    g.addEventListener("focus", () => highlightNode(n.id));
+    g.addEventListener("blur", () => highlightNode(null));
+    g.addEventListener("click", () => {
+      if (proj) openProjectDrawer(proj);
+    });
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (proj) openProjectDrawer(proj);
+      }
+    });
+
+    nodeLayer.append(g);
+    nodeEls.set(n.id, g);
+  }
+  svg.append(nodeLayer);
+  host.replaceChildren(svg);
+}
+
+function projectMatchesFilter(project, filterId) {
+  if (filterId === "all") return true;
+  return Array.isArray(project.tags) && project.tags.includes(filterId);
+}
+
+function renderFilterBar() {
+  const host = document.getElementById("project-filters");
+  if (!host) return;
+  const allOs = projectGroups.flatMap((g) => g.projects);
+  host.replaceChildren(...projectFilters.map((f) => {
+    const count = allOs.filter((p) => projectMatchesFilter(p, f.id)).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `filter-pill${state.activeFilter === f.id ? " active" : ""}`;
+    btn.setAttribute("aria-pressed", String(state.activeFilter === f.id));
+    btn.append(document.createTextNode(f.label));
+    const badge = document.createElement("span");
+    badge.className = "filter-count";
+    badge.textContent = String(count);
+    btn.append(badge);
+    btn.addEventListener("click", () => {
+      if (state.activeFilter === f.id) return;
+      state.activeFilter = f.id;
+      renderFilterBar();
+      renderProjects();
+    });
+    return btn;
+  }));
+}
+
 function renderProjects() {
   const host = document.getElementById("project-groups");
-  host.replaceChildren(...projectGroups.map((group) => {
+  const visibleGroups = projectGroups
+    .map((group) => ({
+      ...group,
+      projects: group.projects.filter((p) => projectMatchesFilter(p, state.activeFilter))
+    }))
+    .filter((group) => group.projects.length > 0);
+
+  host.replaceChildren(...visibleGroups.map((group) => {
     const row = document.createElement("div");
     row.className = "project-group";
 
@@ -286,6 +536,7 @@ function renderProjects() {
       const meta = getRepoMeta(project.repoName);
       const ver = meta?.latest_release?.tag || project.version;
       const asset = meta?.latest_release?.asset_url ? meta.latest_release : null;
+      const ciOk = meta?.ci?.conclusion === "success";
 
       const article = document.createElement("article");
       article.className = "proj-entry";
@@ -316,7 +567,14 @@ function renderProjects() {
 
       const metaSpan = document.createElement("span");
       metaSpan.className = "proj-meta";
-      metaSpan.textContent = `${ver} · ${project.language}`;
+      if (ciOk) {
+        const dot = document.createElement("span");
+        dot.className = "ci-dot";
+        dot.title = "CI passing on GitHub Actions";
+        dot.setAttribute("aria-label", "CI passing");
+        metaSpan.append(dot);
+      }
+      metaSpan.append(document.createTextNode(`${ver} · ${project.language}`));
 
       head.append(titleBtn, metaSpan);
 
@@ -348,18 +606,30 @@ function renderProjects() {
 
       links.append(notesBtn, gh);
 
+      if (project.preview) {
+        const uiBtn = document.createElement("button");
+        uiBtn.type = "button";
+        uiBtn.className = "text-btn";
+        uiBtn.textContent = "UI preview";
+        uiBtn.addEventListener("click", () => {
+          openSingleLightbox({
+            title: `${project.title} · ${ver}`,
+            src: project.preview.src,
+            alt: project.preview.alt,
+            caption: project.preview.caption
+          }, false);
+        });
+        links.append(uiBtn);
+      }
+
       if (asset && asset.asset_name) {
-        const ext = asset.asset_name.includes(".")
-          ? asset.asset_name.slice(asset.asset_name.lastIndexOf("."))
-          : "";
-        const size = formatBytes(asset.asset_size);
         const dl = document.createElement("a");
         dl.className = "u-link";
         dl.href = asset.asset_url;
         dl.target = "_blank";
         dl.rel = "noopener noreferrer";
         dl.title = `Download ${asset.asset_name}`;
-        dl.textContent = size ? `Download ${ext} (${size})` : `Download ${ext}`;
+        dl.textContent = formatDownloadLabel(asset);
         links.append(dl);
       } else if (project.releaseUrl) {
         const relLink = document.createElement("a");
@@ -382,24 +652,41 @@ function renderProjects() {
 
 async function loadRepos(forceRefresh) {
   const statusEl = document.getElementById("repo-status-text");
-  if (forceRefresh) statusEl.textContent = "Refreshing...";
+  const refreshBtn = document.getElementById("refresh-repos");
+  if (forceRefresh) {
+    statusEl.textContent = "Refreshing...";
+    if (refreshBtn) {
+      refreshBtn.disabled = true;
+      refreshBtn.setAttribute("aria-busy", "true");
+    }
+  }
 
-  const result = await fetchGitHubState(forceRefresh);
-  state.repos = result.repos;
-  renderKiwiHeaderMeta();
-  renderProjects();
+  try {
+    const result = await fetchGitHubState(forceRefresh);
+    state.repos = result.repos;
+    state.snapshotDate = result.generatedAt || null;
+    renderKiwiHeaderMeta();
+    renderEcosystemDiagram();
+    renderProjects();
 
-  if (result.rateLimited) {
-    statusEl.textContent = "Rate limited (snapshot)";
-    showToast("GitHub rate limit reached");
-  } else if (result.offline) {
-    statusEl.textContent = "Offline (snapshot)";
-    showToast("Could not reach GitHub; showing snapshot");
-  } else if (result.source === "live" && forceRefresh) {
-    statusEl.textContent = "Updated";
-    showToast("Releases refreshed");
-  } else {
-    statusEl.textContent = "";
+    if (result.rateLimited) {
+      statusEl.textContent = "Rate limited (snapshot)";
+      showToast("GitHub rate limit reached");
+    } else if (result.offline) {
+      statusEl.textContent = "Offline (snapshot)";
+      showToast("Could not reach GitHub; showing snapshot");
+    } else if (result.source === "live" && forceRefresh) {
+      statusEl.textContent = "Updated live";
+      showToast("Releases refreshed");
+    } else {
+      const label = formatSnapshotDate(state.snapshotDate);
+      statusEl.textContent = label ? `Snapshot · ${label}` : "";
+    }
+  } finally {
+    if (refreshBtn) {
+      refreshBtn.disabled = false;
+      refreshBtn.removeAttribute("aria-busy");
+    }
   }
 }
 
@@ -438,6 +725,8 @@ function openProjectDrawer(project, updateUrl = true) {
   const asset = meta?.latest_release?.asset_url ? meta.latest_release : null;
 
   document.getElementById("drawer-kicker").textContent = project.category;
+  const srStatus = document.getElementById("drawer-sr-status");
+  if (srStatus) srStatus.textContent = `Showing ${project.title} ${ver}`;
 
   const titleLine = document.createElement("div");
   titleLine.className = "sheet-title-line";
@@ -523,6 +812,18 @@ function openProjectDrawer(project, updateUrl = true) {
     cap.textContent = project.preview.caption;
     fig.append(btn, cap);
     children.push(fig);
+  } else if (project.sample) {
+    const sec = document.createElement("div");
+    sec.className = "sheet-section";
+    const h4 = document.createElement("h4");
+    h4.textContent = project.sample.title;
+    const pre = document.createElement("pre");
+    pre.className = "sheet-bench";
+    const code = document.createElement("code");
+    code.textContent = project.sample.output;
+    pre.append(code);
+    sec.append(h4, pre);
+    children.push(sec);
   }
 
   if (project.quickCommand) {
@@ -599,8 +900,7 @@ function openProjectDrawer(project, updateUrl = true) {
     dlBtn.href = asset.asset_url;
     dlBtn.target = "_blank";
     dlBtn.rel = "noopener noreferrer";
-    const size = formatBytes(asset.asset_size);
-    dlBtn.textContent = size ? `Download ${asset.tag} (${size})` : `Download ${asset.tag}`;
+    dlBtn.textContent = formatDownloadLabel(asset);
     actions.append(dlBtn);
   }
 
@@ -656,6 +956,7 @@ function showDrawer() {
   const drawer = document.getElementById("detail-drawer");
   const alreadyOpen = drawer.getAttribute("data-open") === "true";
   closeLightbox(false);
+  closeCmdk(false);
   if (!alreadyOpen) {
     state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   }
@@ -692,6 +993,7 @@ function openLightbox() {
   state.lightboxSingle = null;
   state.lightboxReturnDrawer = false;
   closeDrawer(false);
+  closeCmdk(false);
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   syncLightboxMedia();
   const lb = document.getElementById("lightbox");
@@ -706,6 +1008,9 @@ function openSingleLightbox(media, returnToDrawer = false) {
   state.lightboxMode = "single";
   state.lightboxSingle = media;
   state.lightboxReturnDrawer = returnToDrawer;
+  if (!returnToDrawer) {
+    state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   syncLightboxMedia();
   const lb = document.getElementById("lightbox");
   lb.setAttribute("data-open", "true");
@@ -740,9 +1045,130 @@ function closeLightbox(restoreFocus = true) {
   }
 }
 
+function buildCmdkCatalog() {
+  const items = allProjects.map((p) => {
+    const meta = getRepoMeta(p.repoName);
+    const ver = meta?.latest_release?.tag || p.version;
+    return {
+      title: p.title,
+      meta: `${ver} · ${p.category}`,
+      keywords: `${p.title} ${p.id} ${p.category} ${p.stack} ${p.language || ""}`.toLowerCase(),
+      run: () => openProjectDrawer(p)
+    };
+  });
+  items.push(
+    {
+      title: "Open CV (1-page print / PDF)",
+      meta: "Page",
+      keywords: "cv resume pdf print curriculum vitae",
+      run: () => { window.location.href = "./cv.html"; }
+    },
+    {
+      title: "Copy email address",
+      meta: profile.email,
+      keywords: "email contact mail copy lukas",
+      run: () => { copyEmail(); }
+    },
+    {
+      title: "Toggle dark / light theme",
+      meta: "Action",
+      keywords: "theme dark light mode color",
+      run: () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "light" ? "dark" : "light");
+      }
+    },
+    {
+      title: "Visit GitHub profile",
+      meta: "github.com/Kxwie-Studios",
+      keywords: "github repos code source",
+      run: () => { window.open(profile.githubUrl, "_blank", "noopener,noreferrer"); }
+    },
+    {
+      title: "Visit kiwitweaks.net",
+      meta: "Product",
+      keywords: "kiwitweaks website optimizer windows",
+      run: () => { window.open(profile.kiwiTweaksUrl, "_blank", "noopener,noreferrer"); }
+    }
+  );
+  return items;
+}
+
+function renderCmdkList(query) {
+  const list = document.getElementById("cmdk-list");
+  const q = String(query || "").trim().toLowerCase();
+  const catalog = buildCmdkCatalog();
+  state.cmdkItems = q ? catalog.filter((item) => item.keywords.includes(q)) : catalog;
+  if (state.cmdkActiveIdx >= state.cmdkItems.length) state.cmdkActiveIdx = 0;
+
+  if (state.cmdkItems.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "cmdk-empty";
+    empty.textContent = "No matching projects or actions.";
+    list.replaceChildren(empty);
+    return;
+  }
+
+  list.replaceChildren(...state.cmdkItems.map((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "option";
+    btn.className = `cmdk-item${idx === state.cmdkActiveIdx ? " active" : ""}`;
+    btn.setAttribute("aria-selected", String(idx === state.cmdkActiveIdx));
+    const t = document.createElement("span");
+    t.className = "cmdk-item-title";
+    t.textContent = item.title;
+    const m = document.createElement("span");
+    m.className = "cmdk-item-meta";
+    m.textContent = item.meta;
+    btn.append(t, m);
+    btn.addEventListener("mouseenter", () => {
+      state.cmdkActiveIdx = idx;
+      for (const [i, node] of [...list.children].entries()) {
+        node.classList.toggle("active", i === idx);
+        node.setAttribute("aria-selected", String(i === idx));
+      }
+    });
+    btn.addEventListener("click", () => {
+      closeCmdk(false);
+      item.run();
+    });
+    return btn;
+  }));
+}
+
+function openCmdk() {
+  closeDrawer(false);
+  closeLightbox(false);
+  state.cmdkLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  state.cmdkActiveIdx = 0;
+  const modal = document.getElementById("cmdk-modal");
+  const input = document.getElementById("cmdk-input");
+  input.value = "";
+  renderCmdkList("");
+  modal.setAttribute("data-open", "true");
+  modal.setAttribute("aria-hidden", "false");
+  setBackgroundInert(true);
+  document.body.style.overflow = "hidden";
+  input.focus();
+}
+
+function closeCmdk(restoreFocus = true) {
+  const modal = document.getElementById("cmdk-modal");
+  if (!modal || modal.getAttribute("data-open") !== "true") return;
+  modal.setAttribute("data-open", "false");
+  modal.setAttribute("aria-hidden", "true");
+  setBackgroundInert(false);
+  document.body.style.overflow = "";
+  if (restoreFocus) {
+    state.cmdkLastFocused?.focus();
+    state.cmdkLastFocused = null;
+  }
+}
+
 function trapFocus(container, e) {
   if (e.key !== "Tab") return;
-  const items = [...container.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+  const items = [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')].filter((el) => el.offsetParent !== null);
   if (items.length === 0) return;
   const first = items[0];
   const last = items[items.length - 1];
@@ -767,39 +1193,29 @@ async function copyEmail() {
   }
 }
 
-function initScrollSpy() {
+function initScrollEffects() {
   const ids = ["experience", "kiwitweaks", "projects"];
   const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const bar = document.getElementById("read-bar");
   let ticking = false;
+
   const update = () => {
     ticking = false;
-    const pos = window.scrollY + 110;
+    const scrollY = window.scrollY;
+    const pos = scrollY + 110;
     let active = "";
     for (const id of ids) {
       const el = document.getElementById(id);
       if (el && el.offsetTop <= pos) active = `#${id}`;
     }
     for (const a of links) a.classList.toggle("active", a.getAttribute("href") === active);
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
+    if (bar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-  }, { passive: true });
-  update();
-}
-
-function initReadBar() {
-  const bar = document.getElementById("read-bar");
-  if (!bar) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   };
+
   window.addEventListener("scroll", () => {
     if (!ticking) {
       ticking = true;
@@ -810,7 +1226,7 @@ function initReadBar() {
 }
 
 function initReveal() {
-  const nodes = document.querySelectorAll(".reveal");
+  const nodes = [...document.querySelectorAll(".reveal")];
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     nodes.forEach((n) => n.classList.add("visible"));
     return;
@@ -824,9 +1240,16 @@ function initReveal() {
         }
       }
     },
-    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.01, rootMargin: "0px" }
   );
-  nodes.forEach((n) => io.observe(n));
+  for (const n of nodes) {
+    const rect = n.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      n.classList.add("visible");
+    } else {
+      io.observe(n);
+    }
+  }
 }
 
 function bindEvents() {
@@ -834,6 +1257,7 @@ function bindEvents() {
     const cur = document.documentElement.getAttribute("data-theme");
     applyTheme(cur === "light" ? "dark" : "light");
   });
+  document.getElementById("cmdk-open").addEventListener("click", openCmdk);
   document.getElementById("copy-email-btn").addEventListener("click", copyEmail);
   document.getElementById("kiwi-notes-btn").addEventListener("click", () => openProjectDrawer(kiwiTweaks));
   document.getElementById("refresh-repos").addEventListener("click", () => loadRepos(true));
@@ -892,11 +1316,65 @@ function bindEvents() {
     () => { if (state.lightboxMode === "kiwi") selectKiwiScreen(state.activeScreenIdx - 1, false); }
   );
 
+  const cmdkModal = document.getElementById("cmdk-modal");
+  const cmdkInput = document.getElementById("cmdk-input");
+  cmdkModal.addEventListener("click", (e) => {
+    if (e.target.id === "cmdk-modal") closeCmdk();
+  });
+  cmdkInput.addEventListener("input", () => {
+    state.cmdkActiveIdx = 0;
+    renderCmdkList(cmdkInput.value);
+  });
+  cmdkModal.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (state.cmdkItems.length > 0) {
+        state.cmdkActiveIdx = (state.cmdkActiveIdx + 1) % state.cmdkItems.length;
+        renderCmdkList(cmdkInput.value);
+      }
+      return;
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (state.cmdkItems.length > 0) {
+        state.cmdkActiveIdx = (state.cmdkActiveIdx - 1 + state.cmdkItems.length) % state.cmdkItems.length;
+        renderCmdkList(cmdkInput.value);
+      }
+      return;
+    }
+    if (e.key === "Enter") {
+      const target = state.cmdkItems[state.cmdkActiveIdx];
+      if (target) {
+        e.preventDefault();
+        closeCmdk(false);
+        target.run();
+      }
+      return;
+    }
+    trapFocus(cmdkModal, e);
+  });
+
   window.addEventListener("resize", positionTabInk);
 
   document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdkModal.getAttribute("data-open") === "true") closeCmdk();
+      else openCmdk();
+      return;
+    }
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag !== "input" && tag !== "textarea" && cmdkModal.getAttribute("data-open") !== "true") {
+        e.preventDefault();
+        openCmdk();
+        return;
+      }
+    }
     if (e.key === "Escape") {
-      if (document.getElementById("lightbox").getAttribute("data-open") === "true") {
+      if (cmdkModal.getAttribute("data-open") === "true") {
+        closeCmdk();
+      } else if (document.getElementById("lightbox").getAttribute("data-open") === "true") {
         closeLightbox();
       } else {
         closeDrawer();

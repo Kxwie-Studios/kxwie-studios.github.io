@@ -22,6 +22,7 @@ jobs:
           import datetime
           import json
           import os
+          import re
           import urllib.error
           import urllib.request
 
@@ -41,6 +42,24 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as resp:
                   return json.loads(resp.read().decode("utf-8"))
 
+          def pick_primary_asset(assets):
+              clean = [
+                  a for a in assets
+                  if not re.search(r"\.(sha256|sha512|sig|asc|txt)$", str(a.get("name", "")), re.I)
+              ]
+              for pat in (
+                  r"\.(exe|msi)$",
+                  r"\.(jar|pyz)$",
+                  r"llvm20\.so$",
+                  r"\.so$",
+                  r"\.dylib$",
+                  r"\.(zip|tar\.gz|crate)$",
+              ):
+                  for a in clean:
+                      if re.search(pat, str(a.get("name", "")), re.I):
+                          return a
+              return clean[0] if clean else None
+
           raw_repos = get_json(f"https://api.github.com/users/{OWNER}/repos?sort=updated&per_page=100")
           items = []
           for r in raw_repos:
@@ -52,24 +71,24 @@ jobs:
               try:
                   rel = get_json(f"https://api.github.com/repos/{OWNER}/{name}/releases/latest")
                   assets = rel.get("assets") or []
-                  primary = next(
-                      (a for a in assets if str(a.get("name", "")).lower().endswith((".exe", ".jar", ".pyz", ".msi", ".zip"))),
-                      assets[0] if assets else {},
-                  )
+                  primary = pick_primary_asset(assets) or {}
                   latest_release = {
                       "tag": rel.get("tag_name"),
                       "url": rel.get("html_url"),
                       "asset_name": primary.get("name"),
                       "asset_url": primary.get("browser_download_url"),
                       "asset_size": int(primary.get("size") or 0),
-                      "downloads": sum(int(a.get("download_count") or 0) for a in assets),
                   }
               except urllib.error.HTTPError:
                   pass
 
               ci = None
               try:
-                  runs = get_json(f"https://api.github.com/repos/{OWNER}/{name}/actions/runs?branch=main&status=completed&per_page=1")
+                  runs = None
+                  try:
+                      runs = get_json(f"https://api.github.com/repos/{OWNER}/{name}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1")
+                  except urllib.error.HTTPError:
+                      runs = get_json(f"https://api.github.com/repos/{OWNER}/{name}/actions/runs?branch=main&status=completed&per_page=1")
                   wf = (runs.get("workflow_runs") or [None])[0]
                   if wf:
                       ci = {

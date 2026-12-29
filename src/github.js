@@ -1,6 +1,6 @@
-import { fallbackRepositories, profile } from "./data.js?v=27";
+import { fallbackRepositories, profile } from "./data.js?v=28";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v27`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v28`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`
@@ -10,6 +10,25 @@ let snapshotRepos = null;
 let snapshotDate = null;
 let lastGoodRepos = null;
 let inflight = null;
+
+function pickPrimaryAsset(assets) {
+  const clean = (Array.isArray(assets) ? assets : []).filter(
+    (a) => !/\.(sha256|sha512|sig|asc|txt)$/i.test(String(a?.name || ""))
+  );
+  const patterns = [
+    /\.(exe|msi)$/i,
+    /\.(jar|pyz)$/i,
+    /llvm20\.so$/i,
+    /\.so$/i,
+    /\.dylib$/i,
+    /\.(zip|tar\.gz|crate)$/i
+  ];
+  for (const pat of patterns) {
+    const found = clean.find((a) => pat.test(String(a?.name || "")));
+    if (found) return found;
+  }
+  return clean[0] || null;
+}
 
 export async function fetchGitHubState(forceRefresh = false) {
   if (!snapshotRepos) {
@@ -27,7 +46,7 @@ export async function fetchGitHubState(forceRefresh = false) {
       lastGoodRepos = mergeWithBase(cached.repos, snapshotRepos || fallbackRepositories);
       return { repos: lastGoodRepos, generatedAt: cached.fetchedAt, source: "cache" };
     }
-    const base = snapshotRepos || fallbackRepositories;
+    const base = mergeWithBase(snapshotRepos || [], fallbackRepositories);
     lastGoodRepos = base;
     return { repos: base, generatedAt: snapshotDate, source: snapshotRepos ? "snapshot" : "fallback" };
   }
@@ -66,8 +85,7 @@ async function fetchLatestRelease(owner, repoName) {
   if (!resp.ok) return { release: undefined, rateLimited: false };
 
   const rel = await resp.json();
-  const assets = Array.isArray(rel.assets) ? rel.assets : [];
-  const primary = assets.find((a) => /\.(exe|jar|pyz|msi|zip)$/i.test(String(a.name || ""))) || assets[0] || null;
+  const primary = pickPrimaryAsset(rel.assets);
   return {
     release: {
       tag: rel.tag_name || null,
@@ -123,7 +141,9 @@ async function runLiveRefresh() {
 
     const merged = mergeWithBase(enriched, base);
     lastGoodRepos = merged;
-    writeCache({ repos: merged, fetchedAt: Date.now() });
+    if (!rateLimited) {
+      writeCache({ repos: merged, fetchedAt: Date.now() });
+    }
     return { repos: merged, generatedAt: Date.now(), source: "live", rateLimited };
   } catch {
     return { repos: base, generatedAt: snapshotDate, source: "snapshot", offline: true };
@@ -131,17 +151,29 @@ async function runLiveRefresh() {
 }
 
 function mergeWithBase(incoming, base) {
-  const baseMap = new Map((base || []).map((r) => [r.name.toLowerCase(), r]));
-  return incoming.map((repo) => {
-    const prev = baseMap.get(repo.name.toLowerCase());
+  const baseList = Array.isArray(base) ? base : [];
+  const baseMap = new Map(baseList.map((r) => [r.name.toLowerCase(), r]));
+  const seen = new Set();
+  const merged = (Array.isArray(incoming) ? incoming : []).map((repo) => {
+    const key = repo.name.toLowerCase();
+    seen.add(key);
+    const prev = baseMap.get(key);
     if (!prev) return repo;
     return {
       ...prev,
       ...repo,
-      latest_release: repo.latest_release !== undefined ? (repo.latest_release || prev.latest_release || null) : (prev.latest_release || null),
+      latest_release: repo.latest_release !== undefined
+        ? (repo.latest_release || prev.latest_release || null)
+        : (prev.latest_release || null),
       ci: repo.ci || prev.ci || null
     };
   });
+  for (const prev of baseList) {
+    if (!seen.has(prev.name.toLowerCase())) {
+      merged.push(prev);
+    }
+  }
+  return merged;
 }
 
 function normalizeRepo(repo, baseList) {

@@ -11,7 +11,12 @@
   <meta property="og:description" content="Curriculum Vitae of Lukas Seidl, Software Engineer and Cybersecurity Specialist in Salzburg, Austria (Siconnex, incoming Red Bull IT 2027, KiwiTweaks).">
   <meta property="og:url" content="https://kxwie-studios.github.io/cv.html">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lukas Seidl Curriculum Vitae and open-source security toolchain">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CV · Lukas Seidl">
+  <meta name="twitter:description" content="Software Engineer and Cybersecurity Specialist in Salzburg, Austria. Siconnex, incoming Red Bull IT 2027, KiwiTweaks, and nine open-source security repos.">
   <meta name="twitter:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <link rel="canonical" href="https://kxwie-studios.github.io/cv.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceef2'%3ELS%3C/text%3E%3C/svg%3E">
@@ -31,7 +36,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./cv.css?v=27">
+  <link rel="stylesheet" href="./cv.css?v=28">
 </head>
 <body>
   <a class="skip-link no-print" href="#cv-main">Skip to content</a>
@@ -40,8 +45,17 @@
     <div class="cv-bar-inner">
       <a href="./" class="cv-back">← Portfolio</a>
       <div class="cv-bar-actions">
-        <button type="button" class="cv-btn" id="cv-copy-email">Copy email</button>
-        <button type="button" class="cv-btn" id="cv-theme">Theme</button>
+        <button type="button" class="cv-btn" id="cv-copy-email" aria-label="Copy email address lukas.seidl1304@icloud.com">Copy email</button>
+        <button type="button" class="cv-btn cv-theme-btn" id="cv-theme" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M12.6 3.4l-1.05 1.05M4.45 11.55 3.4 12.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+          <span id="cv-theme-label">Dark</span>
+        </button>
         <button type="button" class="cv-btn cv-btn-primary" id="cv-print">Print / PDF</button>
       </div>
     </div>
@@ -52,7 +66,7 @@
       <header class="cv-head">
         <div>
           <h1>Lukas Seidl</h1>
-          <p class="cv-role">Software Engineer · Junior Developer · Cybersecurity Specialist</p>
+          <p class="cv-role">Software Engineer · Cybersecurity Specialist</p>
         </div>
         <div class="cv-contact">
           <span>Salzburg, Austria</span>
@@ -69,7 +83,7 @@
       <section class="cv-section">
         <h2>Summary</h2>
         <p class="cv-summary">
-          Software engineer and cybersecurity specialist in Salzburg. Built full-stack internal tooling and an internal sales AI agent alongside application security work at Siconnex (summer 2026); joining Red Bull IT in 2027. Independent focus on Windows internals, binary analysis, Java/JNI and Rust obfuscation, and native desktop software.
+          Software engineer and cybersecurity specialist based in Salzburg. Built full-stack internal tooling and a custom sales AI agent alongside application security work at Siconnex (summer 2026); joining Red Bull IT in 2027. Independent focus on Windows internals, LLVM/JVM bytecode protection, PE32+ analysis, and native Rust desktop software.
         </p>
       </section>
 
@@ -78,34 +92,32 @@
 
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <h3>Red Bull</h3>
+            <h3>Red Bull <span class="cv-role-inline">· IT</span></h3>
             <span class="cv-loc">Incoming · 2027 · Salzburg</span>
           </div>
-          <p class="cv-sub">IT</p>
-          <p class="cv-desc">Joining Red Bull IT in 2027.</p>
+          <p class="cv-desc">Starting in Red Bull IT in Salzburg in 2027.</p>
         </div>
 
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <h3>Siconnex</h3>
+            <h3>Siconnex <span class="cv-role-inline">· Software Engineering &amp; Application Security</span></h3>
             <span class="cv-loc">Summer 2026 · Austria</span>
           </div>
-          <p class="cv-sub">Software Engineering &amp; Application Security</p>
           <ul class="cv-list">
             <li>Built the company's visitor management system from scratch across frontend and backend.</li>
-            <li>Built a custom internal AI agent grounded in company data to answer product and customer questions for the sales team, and worked on application security.</li>
+            <li>Built a custom internal AI agent grounded in company data to answer product and customer questions for sales staff, alongside application security work.</li>
           </ul>
         </div>
 
         <div class="cv-entry">
           <div class="cv-entry-head">
             <h3>KiwiTweaks <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="cv-inline-link">(kiwitweaks.net)</a></h3>
-            <span class="cv-loc">Independent · <span data-repo-ver="kiwitweaks-releases">v2.5.9</span></span>
+            <span class="cv-loc">Creator &amp; Maintainer · <span data-repo-ver="kiwitweaks-releases">v2.5.11</span></span>
           </div>
-          <p class="cv-sub">Creator &amp; Maintainer · Rust, Tauri v2, Win32 / UEFI, React 19, Next.js 16, Cloudflare Workers</p>
+          <p class="cv-sub">Rust, Tauri v2, Win32 / UEFI, React 19, Next.js 16, Cloudflare Workers</p>
           <ul class="cv-list">
-            <li>Built a native Windows 10/11 tuning app with 360 hardware-filtered optimizations, repairs, and per-game profiles across Registry, services, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS, snapshotting every original setting into a local WAL SQLite journal and VSS restore point before writing.</li>
-            <li>Implemented live AMI Aptio IV/V UEFI NVRAM diffing (176+ vetted BIOS rules), Universal Firmware Mode keeping Secure Boot/TPM 2.0/HVCI intact, PCIe MSI-X and IRQ controls, 0.507ms auto-boost across 38 game profiles, and runtime hardening via <code>kiwi-vm</code> and <code>kiwi-shield</code>.</li>
+            <li>Built a native Windows 10/11 tuning app with a 360-item hardware-filtered catalog across Registry, services, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS, snapshotting every original setting into local WAL SQLite + VSS before writing.</li>
+            <li>Implemented live AMI Aptio IV/V UEFI NVRAM diffing (176+ rules) plus Universal Firmware Mode keeping Secure Boot/TPM 2.0/HVCI intact, PCIe MSI-X controls, 0.507ms auto-boost across 38 titles, and <code>kiwi-vm</code>/<code>kiwi-shield</code> hardening.</li>
           </ul>
         </div>
       </section>
@@ -116,9 +128,9 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-llvm" target="_blank" rel="noopener noreferrer"><strong>kiwi-llvm</strong></a>
-              <span><span data-repo-ver="kiwi-llvm">v1.1.0</span> · C++17 / LLVM 18-23</span>
+              <span><span data-repo-ver="kiwi-llvm">v1.2.0</span> · C++17 / LLVM</span>
             </div>
-            <p>Modular New Pass Manager obfuscation plugin for Clang and nightly Rust with ten ordered IR passes (C/UTF-16/Rust string encryption with atomic <code>cmpxchg</code> ctor sync, BB split, loop-throttled 4-family BCF, decoy-padded ARX CFF, <code>.data.rel.ro</code> <code>indirectbr</code> and indirect calls, provenance-safe GEP and compare blinding, constant blinding, and quadratic polynomial MBA v2).</p>
+            <p>10-pass LLVM 18-23 New Pass Manager plugin for Clang and nightly Rust: priority-100 runtime key ctors, randomized string ciphers, 64/128-bit SIMD polynomial MBA barriers, decoy CFF, <code>.data.rel.ro</code> <code>indirectbr</code>/<code>icall</code>, and LTO support.</p>
           </div>
 
           <div class="cv-proj">
@@ -126,7 +138,7 @@
               <a href="https://github.com/Kxwie-Studios/kiwi-pack" target="_blank" rel="noopener noreferrer"><strong>kiwi-pack</strong></a>
               <span><span data-repo-ver="kiwi-pack">v1.2.0</span> · Rust / x86_64</span>
             </div>
-            <p>Zero-unsafe transparent PE32+ executable packer and local desktop workbench with adaptive x86_64 BCJ (<code>E8</code>/<code>E9</code>) filtering + LZ4-HC, strict W^X layout (<code>.kiwip0</code>/<code>.kiwip1</code>/<code>.kiwipd</code>/<code>.kiwipr</code>), static TLS bridging, live stub disassembly, and lossless BLAKE3 static unpack.</p>
+            <p>Zero-unsafe transparent PE32+ packer and desktop workbench with adaptive x64 BCJ + LZ4-HC, strict W^X layout (<code>.kiwip0</code>-<code>.kiwipr</code>), static TLS bridging, live stub disasm, and lossless BLAKE3 static unpack.</p>
           </div>
 
           <div class="cv-proj">
@@ -134,55 +146,55 @@
               <a href="https://github.com/Kxwie-Studios/kiwi-dump" target="_blank" rel="noopener noreferrer"><strong>kiwi-dump</strong></a>
               <span><span data-repo-ver="kiwi-dump">v1.2.0</span> · Rust / Win32</span>
             </div>
-            <p>Defensive Windows x64 memory forensics workbench, Auto-OEP unpacker (<code>VirtualProtect</code> + <code>VirtualAlloc</code> + <code>PAGE_GUARD</code>), and 4-pass forwarder <code>.kiwiiat</code> rebuilder with CLR/V8/Chakra/WARP runtime profiling, inline hook detour target resolution, DVRT v1/v2 masking, YARA export, and <code>pe-lens</code> verification.</p>
+            <p>Defensive Windows x64 memory forensics workbench, Auto-OEP unpacker (<code>PAGE_GUARD</code> + <code>VirtualProtect</code>), and 4-pass <code>.kiwiiat</code> rebuilder with CLR/V8/Chakra profiling, inline detour resolution, DVRT masking, and YARA export.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/pe-lens" target="_blank" rel="noopener noreferrer"><strong>pe-lens</strong></a>
-              <span><span data-repo-ver="pe-lens">v2.4.0</span> · Rust</span>
+              <span><span data-repo-ver="pe-lens">v2.5.0</span> · Rust</span>
             </div>
-            <p>Zero-unsafe PE32+ workstation and local browser UI with .pdata/Export function exploration, on-demand x86/x64/ARM64 disasm and CFG SVG, IAT resolution, .NET CLR BSJB metadata, wildcard search, and YARA export.</p>
+            <p>Zero-unsafe PE32+ desktop workbench with SHA-256 Authentihash, paginated <code>.pdata</code> function rail, split x86/x64/ARM64 disasm + CFG SVG, <code>/api/xrefs</code>, server-backed <code>/api/diff</code>, .NET CLR metadata, and YARA export.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-guard" target="_blank" rel="noopener noreferrer"><strong>Kiwi Guard</strong></a>
-              <span><span data-repo-ver="kiwi-guard">v2.5.0</span> · Java 17+ / ASM 9</span>
+              <span><span data-repo-ver="kiwi-guard">v2.6.0</span> · Java / ASM 9</span>
             </div>
-            <p>22-pass bytecode obfuscator with lazy <code>jrt:/</code> resolution, JPMS and Multi-Release JAR remapping, ConstantDynamic strings, state-machine CFF, Mixin/Fabric/Quilt/NeoForge/Bukkit guards, <code>CheckClassAdapter</code> checks, and JDK 9+ ProGuard retracing.</p>
+            <p>22-pass Java 17+ bytecode obfuscator with lazy <code>jrt:/</code> resolution, JPMS + Multi-Release remapping, <code>ConstantDynamic</code> strings, state-machine CFF, Mixin/Fabric/NeoForge/Bukkit guards, and line-disambiguated ProGuard retrace.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-native" target="_blank" rel="noopener noreferrer"><strong>Kiwi Native</strong></a>
-              <span><span data-repo-ver="kiwi-native">v1.4.0</span> · Java / C11 JNI</span>
+              <span><span data-repo-ver="kiwi-native">v1.5.0</span> · Java / C11 JNI</span>
             </div>
-            <p>Compiles JVM bytecode to parallel C11 JNI units with per-build relocated loaders, weak global class caches, private <code>$kn_cd_*</code>/<code>$kn_id_*</code> bridges, JDK 17+ <code>RuntimeMXBean</code> anti-debug, and loop frame compaction verified under <code>-Xcheck:jni</code>.</p>
+            <p>Compiles JVM bytecode to parallel C11 JNI units with dead <code>jweak</code> eviction, <code>kn_pop_ret</code> GlobalRef safety, split <code>JNI_OnLoad</code> keys, per-build relocated loaders, <code>--llvm-plugin</code> chaining, and <code>-Xcheck:jni</code> verification.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-vm" target="_blank" rel="noopener noreferrer"><strong>kiwi-vm</strong></a>
-              <span><span data-repo-ver="kiwi-vm">v1.4.0</span> · Rust</span>
+              <span><span data-repo-ver="kiwi-vm">v1.5.0</span> · Rust</span>
             </div>
-            <p>Build-secret polymorphic bytecode VM (BLAKE3 opcodes, S-boxes, keystreams, masked input slots, MBA) where tamper bits fold into an ARX poison word so derived keys silently diverge with no branch to patch.</p>
+            <p>Build-secret polymorphic bytecode VM (49 us/exec v2, <code>kiwi_vm_policy!</code> macro, private sealed proofs) where tamper bits fold into an ARX poison word so derived keys diverge with no patchable branch.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-shield" target="_blank" rel="noopener noreferrer"><strong>kiwi-shield</strong></a>
-              <span><span data-repo-ver="kiwi-shield">v1.4.0</span> · Rust / Win32</span>
+              <span><span data-repo-ver="kiwi-shield">v1.5.0</span> · Rust / Win32</span>
             </div>
-            <p>Zero-unsafe AST CFG flattener (<code>#[kiwi_obf]</code>) and Windows anti-tamper crate with <code>PEB.ApiSetMap</code> v6 resolution, <code>LdrLockLoaderLock</code> PEB pinning, <code>ntdll</code> syscall and Segment Heap checks, and low-S CNG TPM 2.0 DPoP signing.</p>
+            <p>Zero-unsafe AST CFG flattener (<code>#[kiwi_obf]</code>), indirect x64 syscall anti-debug, DLL-safe PE/vault integrity, <code>kiwi-shield-seal</code> PE sealer CLI, <code>ApiSetMap</code> v6 pinning, and low-S TPM 2.0 DPoP signing.</p>
           </div>
 
-          <div class="cv-proj">
+          <div class="cv-proj cv-proj-wide">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/evalspec" target="_blank" rel="noopener noreferrer"><strong>evalspec</strong></a>
-              <span><span data-repo-ver="evalspec">v2.1.0</span> · Python</span>
+              <span><span data-repo-ver="evalspec">v2.2.0</span> · Python</span>
             </div>
-            <p>Zero-dependency LLM and agent eval runner with OpenAI Chat/Responses, Anthropic, Gemini, and Ollama adapters, TOML suites, <code>evalspec matrix</code> Pareto charts, McNemar diff gating, JUnit/SARIF output, and HTML trace reports.</p>
+            <p>Zero-dependency LLM and agent eval runner with OpenAI, Anthropic, Gemini, and Ollama adapters, deterministic record/replay cassettes, paired bootstrap CIs, stateful <code>mock_tools</code>, prompt-cached billing, and flat desktop HTML workbenches.</p>
           </div>
         </div>
       </section>
@@ -196,7 +208,7 @@
           </div>
           <div>
             <dt>Systems &amp; security</dt>
-            <dd>Application security, Win32 / NTAPI &amp; Debug API, PE32+ / .NET / IAT internals, LLVM IR passes, x86_64 &amp; ARM64 disasm, JVM bytecode (ASM 9), JNI, TPM 2.0, UEFI / AMI Aptio, YARA</dd>
+            <dd>Application security, Win32 / NTAPI &amp; indirect syscalls, PE32+ / .NET / IAT internals, LLVM IR passes, x86_64 &amp; ARM64 disasm, JVM bytecode (ASM 9), JNI, TPM 2.0, UEFI / AMI Aptio, YARA</dd>
           </div>
           <div>
             <dt>Desktop, web &amp; AI</dt>
@@ -204,7 +216,7 @@
           </div>
           <div>
             <dt>Verification</dt>
-            <dd>GitHub Actions CI (Windows &amp; Linux), <code>-Xcheck:jni</code>, zero-unsafe Clippy lints, parallel <code>--release</code> tamper suites</dd>
+            <dd>GitHub Actions CI (Windows &amp; Linux), <code>-Xcheck:jni</code>, zero-unsafe Clippy lints, spawned sealed-EXE tamper suites</dd>
           </div>
         </dl>
       </section>
@@ -214,16 +226,28 @@
   <script>
     (function () {
       var email = "lukas.seidl1304@icloud.com";
+      var themeBtn = document.getElementById("cv-theme");
+      var themeLabel = document.getElementById("cv-theme-label");
+      function syncThemeUi() {
+        var isLight = document.documentElement.getAttribute("data-theme") === "light";
+        if (themeLabel) themeLabel.textContent = isLight ? "Light" : "Dark";
+        if (themeBtn) {
+          themeBtn.setAttribute("aria-pressed", String(isLight));
+          themeBtn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+        }
+      }
+      syncThemeUi();
       document.getElementById("cv-print").addEventListener("click", function () {
         window.print();
       });
-      document.getElementById("cv-theme").addEventListener("click", function () {
+      themeBtn.addEventListener("click", function () {
         var cur = document.documentElement.getAttribute("data-theme");
         var next = cur === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", next === "light" ? "#f4f6f9" : "#0b0d11");
         try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+        syncThemeUi();
       });
       var copyBtn = document.getElementById("cv-copy-email");
       copyBtn.addEventListener("click", function () {

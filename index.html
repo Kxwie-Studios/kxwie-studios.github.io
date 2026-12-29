@@ -7,13 +7,16 @@
   <meta name="description" content="Lukas Seidl in Salzburg, Austria. Software engineer and cybersecurity specialist (Siconnex, incoming Red Bull IT 2027). Creator of KiwiTweaks, kiwi-llvm, kiwi-pack, kiwi-dump, pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
   <meta name="theme-color" content="#0b0d11">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lukas Seidl">
-  <meta property="og:description" content="Software engineer and cybersecurity specialist in Salzburg (Siconnex, incoming Red Bull IT 2027). Creator of KiwiTweaks, kiwi-llvm, kiwi-pack, kiwi-dump, pe-lens, Kiwi Guard, and Kiwi Native.">
+  <meta property="og:title" content="Lukas Seidl · Software Engineer &amp; Cybersecurity Specialist">
+  <meta property="og:description" content="Software engineer and cybersecurity specialist in Salzburg (Siconnex, incoming Red Bull IT 2027). Creator of KiwiTweaks, kiwi-llvm, kiwi-pack, kiwi-dump, pe-lens, Kiwi Guard, Kiwi Native, kiwi-vm, kiwi-shield, and evalspec.">
   <meta property="og:url" content="https://kxwie-studios.github.io/">
   <meta property="og:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lukas Seidl portfolio card showing the connected Windows, JVM, LLVM, and PE32+ security toolchain">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lukas Seidl · Software Engineer &amp; Cybersecurity Specialist">
+  <meta name="twitter:description" content="Creator of KiwiTweaks and nine open-source security, obfuscation, and reverse-engineering tools in Rust, C++17/LLVM, Java/JNI, and Python.">
   <meta name="twitter:image" content="https://kxwie-studios.github.io/assets/og-card.png">
   <link rel="canonical" href="https://kxwie-studios.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d10'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='600' fill='%23eceef2'%3ELS%3C/text%3E%3C/svg%3E">
@@ -59,7 +62,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=27">
+  <link rel="stylesheet" href="./styles.css?v=28">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -72,7 +75,11 @@
         <a href="#kiwitweaks">KiwiTweaks</a>
         <a href="#projects">Projects</a>
         <a href="./cv.html">CV</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <button class="cmdk-trigger" id="cmdk-open" type="button" aria-label="Open quick jump palette" title="Quick jump (Ctrl+K or /)">
+          <span class="cmdk-trigger-label">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
             <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M12.6 3.4l-1.05 1.05M4.45 11.55 3.4 12.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
@@ -92,15 +99,15 @@
         <p class="hero-eyebrow enter" style="--d: 0ms">Salzburg, Austria</p>
         <h1 class="hero-name enter" style="--d: 55ms">Lukas Seidl</h1>
         <p class="hero-lead enter" style="--d: 110ms">
-          Software engineer and cybersecurity specialist. I built internal tools and worked on app security at Siconnex in summer 2026, and I'm joining Red Bull IT in 2027. Most of my own time goes into Windows internals, JVM bytecode, and binary analysis. My main side product is
+          Software engineer and cybersecurity specialist. I built internal software and worked on app security at Siconnex in summer 2026, and I am joining Red Bull IT in 2027. Most of my own time goes into Windows internals, LLVM and JVM bytecode protection, and binary analysis. My main side product is
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>;
-          the open-source repos below grew out of building and protecting it.
+          the open-source repos below grew out of building and auditing it.
         </p>
         <div class="hero-links enter" style="--d: 165ms">
           <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub ↗</a>
           <a href="./cv.html" class="btn-line">My CV →</a>
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a>
-          <button type="button" id="copy-email-btn" class="text-btn">
+          <button type="button" id="copy-email-btn" class="text-btn" aria-label="Copy email address lukas.seidl1304@icloud.com">
             <span id="copy-email-label">lukas.seidl1304@icloud.com</span>
           </button>
         </div>
@@ -123,19 +130,19 @@
             <div class="feature-kicker">
               <img src="./assets/kiwi-logo.svg" alt="" width="16" height="16">
               <span>KiwiTweaks</span>
-              <span class="mono-ver" id="kiwi-ver">v2.5.9</span>
+              <span class="mono-ver" id="kiwi-ver">v2.5.11</span>
             </div>
             <h2 class="feature-title">A Windows optimizer that backs up what it touches</h2>
             <p class="feature-copy">
               Most Windows "FPS booster" packs are obfuscated batch scripts that wipe random registry keys and leave you reinstalling Windows when an update hits or Vanguard refuses to start.
             </p>
             <p class="feature-copy">
-              I wrote KiwiTweaks in Rust and Tauri so every registry value, service, power setting, and AMI Aptio BIOS tweak saves to a local SQLite journal and VSS restore point before writing. It ships 360 hardware-filtered optimizations, fixes, and game profiles, 176+ AMI UEFI BIOS rules, PCIe MSI-X controls, and 0.507ms auto-boost across 38 competitive titles.
+              I wrote KiwiTweaks in Rust and Tauri so every registry value, service, power setting, and BIOS rule saves to a local SQLite journal and VSS restore point before writing. It ships a 360-item catalog filtered to detected hardware, 176+ AMI Aptio UEFI rules plus Universal Firmware Mode, PCIe MSI-X controls, and 0.507ms auto-boost across 38 competitive titles.
             </p>
             <p class="feature-meta">Rust · Tauri v2 · Win32 / UEFI · React 19 · Next.js 16 · Workers</p>
             <div class="feature-actions">
               <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">kiwitweaks.net ↗</a>
-              <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.9/KiwiTweaks-v2.5.9-Setup.exe" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Installer (7.1 MB)</a>
+              <a href="https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/latest" id="kiwi-dl-link" target="_blank" rel="noopener noreferrer" class="u-link">Installer</a>
               <button type="button" class="text-btn" id="kiwi-notes-btn">Notes <span class="arrow-shift">→</span></button>
             </div>
           </div>
@@ -147,12 +154,14 @@
               </div>
               <button type="button" class="shot-bar-btn" id="shot-expand-btn">Full size ↗</button>
             </div>
-            <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
-              <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
-            </button>
-            <figcaption class="shot-cap">
-              <span id="kiwi-shot-caption">Live telemetry, Auto-Boost, Drift Shield, and stock rollback backups.</span>
-            </figcaption>
+            <div id="kiwi-shot-panel" role="tabpanel" aria-labelledby="kiwi-tab-overview">
+              <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
+                <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
+              </button>
+              <figcaption class="shot-cap">
+                <span id="kiwi-shot-caption">Live telemetry, Auto-Boost, Drift Shield, and stock rollback backups.</span>
+              </figcaption>
+            </div>
           </figure>
         </div>
       </div>
@@ -163,13 +172,23 @@
         <div class="section-bar">
           <div>
             <h2 class="section-label">Open-source projects</h2>
-            <p class="section-sub">Nine repos across JVM bytecode, LLVM/PE32+ protection, and binary analysis. All nine pass CI.</p>
+            <p class="section-sub">Nine connected repos across JVM bytecode, LLVM/PE32+ protection, and binary analysis. All nine pass CI.</p>
           </div>
           <div class="sync-inline">
             <span class="muted-text" id="repo-status-text"></span>
             <button type="button" class="text-btn small" id="refresh-repos">Refresh releases</button>
           </div>
         </div>
+
+        <div class="eco-wrap" aria-label="Toolchain architecture">
+          <div class="eco-head">
+            <span class="eco-title">Toolchain flow</span>
+            <span class="eco-hint">Hover a node to trace links; click to open notes and benchmarks</span>
+          </div>
+          <div class="eco-canvas" id="ecosystem-diagram"></div>
+        </div>
+
+        <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by stack"></div>
         <div class="project-groups" id="project-groups" aria-live="polite"></div>
       </div>
     </section>
@@ -177,12 +196,12 @@
     <section class="section reveal" id="about">
       <div class="wrap about-grid">
         <div class="about-prose">
-          <h2 class="section-label">About</h2>
+          <h2 class="section-label">How the pieces connect</h2>
           <p>
-            I'm Lukas Seidl, based in Salzburg, Austria. In summer 2026 I built a visitor management system and an internal sales AI agent at Siconnex alongside app security work; next up is Red Bull IT in 2027. Outside of work I dig into OS internals, runtimes, and tools in Rust, Java, C, and Python.
+            Every repo here exists because I needed it for another project. <code>kiwi-vm</code> and <code>kiwi-shield</code> ship inside KiwiTweaks; <code>kiwi-guard</code> feeds obfuscated bytecode into <code>kiwi-native</code>, which can chain straight into <code>kiwi-llvm</code> via <code>--llvm-plugin</code>.
           </p>
           <p>
-            Everything on this page connects together: <code>kiwi-vm</code> and <code>kiwi-shield</code> ship inside KiwiTweaks, <code>kiwi-llvm</code> obfuscates native C/C++/Rust IR, Kiwi Guard chains into Kiwi Native, <code>kiwi-pack</code> packs x64 binaries in strict W^X layout, <code>kiwi-dump</code> unpacks live PE32+ processes at OEP and hands them to <code>pe-lens</code> for static triage, and <code>evalspec</code> catches tool-calling prompt regressions. Email me if you want to talk systems or security.
+            On the binary side, <code>kiwi-pack</code> builds strict W^X PE32+ executables that <code>kiwi-dump</code> traces back to OEP and hands to <code>pe-lens</code> for static triage, while <code>evalspec</code> catches prompt and tool-calling regressions before shipping agent updates. Email me if you want to talk systems or security.
           </p>
         </div>
 
@@ -205,7 +224,7 @@
           </div>
           <div class="fact-row">
             <dt>How I test</dt>
-            <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, parallel <code>--release</code> tamper runs</dd>
+            <dd><code>-Xcheck:jni</code>, zero-unsafe Rust, spawned sealed-EXE tamper suites</dd>
           </div>
           <div class="fact-row">
             <dt>Contact</dt>
@@ -241,12 +260,13 @@
   <aside class="sheet" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-open="false" aria-hidden="true">
     <div class="sheet-head">
       <span class="sheet-kicker" id="drawer-kicker"></span>
-      <button class="sheet-close" type="button" id="drawer-close" aria-label="Close">
+      <button class="sheet-close" type="button" id="drawer-close" aria-label="Close details">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
+    <span class="sr-only" id="drawer-sr-status" aria-live="polite"></span>
     <div class="sheet-body" id="drawer-body"></div>
   </aside>
 
@@ -269,8 +289,18 @@
     </div>
   </div>
 
+  <div class="cmdk-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick jump palette" data-open="false" aria-hidden="true">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-row">
+        <input id="cmdk-input" type="search" placeholder="Jump to a project, section, or action..." autocomplete="off" spellcheck="false" aria-label="Filter projects and commands">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=27"></script>
+  <script type="module" src="./src/app.js?v=28"></script>
 </body>
 </html>
