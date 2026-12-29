@@ -62,7 +62,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=32">
+  <link rel="stylesheet" href="./styles.css?v=33">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -98,13 +98,13 @@
     <section class="hero">
       <div class="wrap">
         <p class="hero-eyebrow enter" style="--d: 0ms">Salzburg, Austria</p>
-        <h1 class="hero-name enter" style="--d: 55ms">Lukas Seidl</h1>
-        <p class="hero-lead enter" style="--d: 110ms">
+        <h1 class="hero-name enter" style="--d: 75ms">Lukas Seidl</h1>
+        <p class="hero-lead enter" style="--d: 150ms">
           Software engineer and cybersecurity specialist. I built internal software and worked on app security at Siconnex in summer 2026, and I am joining Red Bull IT in 2027. Most of my own time goes into Windows internals, LLVM and JVM bytecode protection, and binary analysis. My main side product is
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link u-accent">KiwiTweaks</a>;
           the open-source repos below grew out of building and auditing it.
         </p>
-        <div class="hero-links enter" style="--d: 165ms">
+        <div class="hero-links enter" style="--d: 225ms">
           <a href="https://github.com/Kxwie-Studios" target="_blank" rel="noopener noreferrer" class="btn-solid">GitHub ↗</a>
           <a href="./cv.html" class="btn-line">My CV →</a>
           <a href="https://kiwitweaks.net" target="_blank" rel="noopener noreferrer" class="u-link">kiwitweaks.net ↗</a>
@@ -157,7 +157,10 @@
             </div>
             <div id="kiwi-shot-panel" role="tabpanel" aria-labelledby="kiwi-tab-overview">
               <button type="button" class="shot-btn" id="shot-zoom-btn" aria-label="View KiwiTweaks screenshot full size">
-                <img id="kiwi-shot-img" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
+                <span class="shot-stage">
+                  <img id="kiwi-shot-img-a" class="shot-layer is-shown" src="./assets/kiwitweaks-preview.webp" alt="KiwiTweaks desktop overview showing live telemetry, Drift Shield, stock backups, and presets" width="1600" height="1000" loading="eager" decoding="async">
+                  <img id="kiwi-shot-img-b" class="shot-layer" src="./assets/kiwitweaks-bios.webp" alt="" aria-hidden="true" width="1600" height="1000" loading="eager" decoding="async">
+                </span>
               </button>
               <figcaption class="shot-cap">
                 <span id="kiwi-shot-caption">Live telemetry, Auto-Boost, Drift Shield, and stock rollback backups.</span>
@@ -303,6 +306,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=31"></script>
+  <script type="module" src="./src/app.js?v=33"></script>
 </body>
 </html>

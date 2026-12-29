@@ -25,6 +25,7 @@ const state = {
   repos: fallbackRepositories,
   snapshotDate: null,
   activeScreenIdx: 0,
+  activeShotSlot: "a",
   activeFilter: "all",
   activeEcoPreset: "all",
   activeProjectId: null,
@@ -36,8 +37,34 @@ const state = {
   cmdkItems: [],
   cmdkActiveIdx: 0,
   toastTimer: null,
-  themeTimer: null
+  themeTimer: null,
+  ecoResizeObs: null,
+  smoothScrollTo: null,
+  refreshScrollMetrics: null
 };
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function attachPointerSheen(el) {
+  if (!el || prefersReducedMotion()) return;
+  let rafId = 0;
+  let lastX = 0;
+  let lastY = 0;
+  el.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${(lastX - r.left).toFixed(1)}px`);
+      el.style.setProperty("--my", `${(lastY - r.top).toFixed(1)}px`);
+    });
+  }, { passive: true });
+}
 
 function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -50,6 +77,7 @@ function init() {
   renderFilterBar();
   renderProjects(false);
   bindEvents();
+  initSmoothScroll();
   initScrollEffects();
   initReveal();
   loadRepos(false);
@@ -59,7 +87,9 @@ function init() {
     document.fonts.ready.then(() => {
       positionTabInk();
       positionFilterInk();
+      positionEcoPresetInk();
       positionNavInk();
+      if (state.refreshScrollMetrics) state.refreshScrollMetrics();
     }).catch(() => {});
   }
 }
@@ -267,27 +297,36 @@ function selectKiwiScreen(idx, moveFocus) {
 
 function renderKiwiShot(animate) {
   const screen = kiwiScreens[state.activeScreenIdx] || kiwiScreens[0];
-  const img = document.getElementById("kiwi-shot-img");
+  const imgA = document.getElementById("kiwi-shot-img-a");
+  const imgB = document.getElementById("kiwi-shot-img-b");
   const cap = document.getElementById("kiwi-shot-caption");
-  if (img) {
-    if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      img.classList.add("is-swapping");
-      const loader = new Image();
-      loader.src = screen.src;
-      const swap = () => {
-        if ((kiwiScreens[state.activeScreenIdx] || kiwiScreens[0]).id !== screen.id) return;
-        img.src = screen.src;
-        img.alt = screen.alt;
-        img.classList.remove("is-swapping");
-      };
-      if (loader.decode) {
-        loader.decode().then(swap).catch(swap);
-      } else {
-        setTimeout(swap, 90);
-      }
+  if (imgA && imgB) {
+    const cur = state.activeShotSlot === "a" ? imgA : imgB;
+    const nxt = state.activeShotSlot === "a" ? imgB : imgA;
+    if (!animate || prefersReducedMotion()) {
+      cur.src = screen.src;
+      cur.alt = screen.alt;
+      cur.setAttribute("aria-hidden", "false");
+      cur.classList.add("is-shown");
+      nxt.classList.remove("is-shown");
+      nxt.setAttribute("aria-hidden", "true");
     } else {
-      img.src = screen.src;
-      img.alt = screen.alt;
+      const targetId = screen.id;
+      const revealNext = () => {
+        if ((kiwiScreens[state.activeScreenIdx] || kiwiScreens[0]).id !== targetId) return;
+        nxt.alt = screen.alt;
+        nxt.setAttribute("aria-hidden", "false");
+        nxt.classList.add("is-shown");
+        cur.classList.remove("is-shown");
+        cur.setAttribute("aria-hidden", "true");
+        state.activeShotSlot = state.activeShotSlot === "a" ? "b" : "a";
+      };
+      nxt.src = screen.src;
+      if (nxt.decode) {
+        nxt.decode().then(revealNext).catch(revealNext);
+      } else {
+        revealNext();
+      }
     }
   }
   if (cap) cap.textContent = screen.caption;
@@ -345,19 +384,36 @@ function svgEl(tag, attrs = {}) {
   return el;
 }
 
+function positionEcoPresetInk() {
+  const host = document.getElementById("eco-presets");
+  if (!host) return;
+  const ink = host.querySelector(".eco-preset-ink");
+  const active = host.querySelector(".eco-preset-btn.active");
+  if (!ink || !active) return;
+  ink.style.width = `${active.offsetWidth}px`;
+  ink.style.height = `${active.offsetHeight}px`;
+  ink.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+  ink.classList.add("ready");
+}
+
 function renderEcosystemDiagram() {
   const host = document.getElementById("ecosystem-diagram");
   const presetsHost = document.getElementById("eco-presets");
   const statusHost = document.getElementById("eco-status");
   if (!host) return;
 
-  const svg = svgEl("svg", {
-    class: "eco-svg",
-    viewBox: "0 0 920 246",
-    role: "img",
-    "aria-label": "Connected toolchain diagram linking protection, packing, unpacking, and analysis repositories"
-  });
+  if (state.ecoResizeObs) {
+    state.ecoResizeObs.disconnect();
+    state.ecoResizeObs = null;
+  }
 
+  const stage = document.createElement("div");
+  stage.className = "eco-stage";
+
+  const svg = svgEl("svg", {
+    class: "eco-wires",
+    "aria-hidden": "true"
+  });
   const defs = svgEl("defs");
   const makeMarker = (id, fillVal) => {
     const m = svgEl("marker", {
@@ -373,67 +429,30 @@ function renderEcosystemDiagram() {
     return m;
   };
   defs.append(
-    makeMarker("eco-arrow-base", "var(--edge-stroke)"),
-    makeMarker("eco-arrow-active", "var(--accent)")
+    makeMarker("eco-arr-base", "var(--edge-stroke)"),
+    makeMarker("eco-arr-active", "var(--accent)")
   );
   svg.append(defs);
 
-  for (const lane of ecosystemGraph.lanes) {
-    svg.append(svgEl("rect", {
-      class: "eco-lane",
-      x: lane.x,
-      y: 12,
-      width: lane.w,
-      height: 224,
-      rx: 6
-    }));
-    const lbl = svgEl("text", { class: "eco-lane-lbl", x: lane.x + 12, y: 31 });
-    lbl.textContent = lane.label;
-    svg.append(lbl);
-  }
+  const dotsLayer = document.createElement("div");
+  dotsLayer.className = "eco-dots";
+  dotsLayer.setAttribute("aria-hidden", "true");
+
+  const lanesWrap = document.createElement("div");
+  lanesWrap.className = "eco-lanes";
 
   const nodeMap = new Map(ecosystemGraph.nodes.map((n) => [n.id, n]));
+  const cardEls = new Map();
   const edgeEls = [];
-  const nodeEls = new Map();
 
-  const edgeLayer = svgEl("g", { class: "eco-edges" });
-  for (const edge of ecosystemGraph.edges) {
-    const a = nodeMap.get(edge.from);
-    const b = nodeMap.get(edge.to);
-    if (!a || !b) continue;
-    let d;
-    if (a.x === b.x) {
-      const sx = a.x + a.w / 2;
-      const sy = a.y + a.h;
-      const tx = b.x + b.w / 2;
-      const ty = b.y;
-      d = `M ${sx} ${sy} L ${tx} ${ty}`;
-    } else {
-      const sx = a.x + a.w;
-      const sy = a.y + a.h / 2;
-      const tx = b.x;
-      const ty = b.y + b.h / 2;
-      const mx = (sx + tx) / 2;
-      d = `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}`;
-    }
-    const basePath = svgEl("path", {
-      class: "eco-edge-base",
-      d,
-      "marker-end": "url(#eco-arrow-base)"
-    });
-    const activePath = svgEl("path", {
-      class: "eco-edge-active",
-      d,
-      "marker-end": "url(#eco-arrow-active)"
-    });
-    const pulsePath = svgEl("path", {
-      class: "eco-edge-pulse",
-      d
-    });
-    edgeLayer.append(basePath, activePath, pulsePath);
-    edgeEls.push({ edge, basePath, activePath, pulsePath });
-  }
-  svg.append(edgeLayer);
+  const laneBuckets = ecosystemGraph.lanes.map((lane) => ({
+    lane,
+    nodes: ecosystemGraph.nodes
+      .filter((n) => n.x >= lane.x && n.x < lane.x + lane.w)
+      .sort((a, b) => a.y - b.y)
+  }));
+
+  let leaveTimer = null;
 
   const traceNodeChain = (focusId) => {
     const activeNodes = new Set([focusId]);
@@ -524,14 +543,13 @@ function renderEcosystemDiagram() {
     }
 
     const msg = document.createElement("span");
+    msg.className = "eco-trace";
     msg.textContent = presetObj?.desc || ECO_PRESETS[0].desc;
     const hint = document.createElement("span");
     hint.className = "eco-trace-cta";
     hint.textContent = presetObj && presetObj.id !== "all" ? "Click any highlighted node" : "9 connected tools";
     statusHost.append(msg, hint);
   };
-
-  let leaveTimer = null;
 
   const applyGraphHighlight = (focusId) => {
     if (leaveTimer) {
@@ -541,25 +559,25 @@ function renderEcosystemDiagram() {
     if (!focusId) {
       const preset = ECO_PRESETS.find((p) => p.id === state.activeEcoPreset) || ECO_PRESETS[0];
       if (!preset.seeds) {
-        svg.classList.remove("is-filtering");
+        stage.classList.remove("is-filtering");
         for (const item of edgeEls) {
           item.basePath.classList.remove("is-active");
           item.activePath.classList.remove("is-active");
-          item.pulsePath.classList.remove("is-active");
+          item.dot.classList.remove("is-active");
         }
-        for (const el of nodeEls.values()) el.classList.remove("is-active", "is-peer");
+        for (const el of cardEls.values()) el.classList.remove("is-active", "is-peer");
         renderStatus(null, new Set(), preset);
         return;
       }
       const seedSet = new Set(preset.seeds);
-      svg.classList.add("is-filtering");
+      stage.classList.add("is-filtering");
       for (const item of edgeEls) {
         const hit = seedSet.has(item.edge.from) && seedSet.has(item.edge.to);
         item.basePath.classList.toggle("is-active", hit);
         item.activePath.classList.toggle("is-active", hit);
-        item.pulsePath.classList.toggle("is-active", hit);
+        item.dot.classList.toggle("is-active", hit);
       }
-      for (const [id, el] of nodeEls.entries()) {
+      for (const [id, el] of cardEls.entries()) {
         el.classList.toggle("is-active", false);
         el.classList.toggle("is-peer", seedSet.has(id));
       }
@@ -568,14 +586,14 @@ function renderEcosystemDiagram() {
     }
 
     const { activeNodes, activeEdges } = traceNodeChain(focusId);
-    svg.classList.add("is-filtering");
+    stage.classList.add("is-filtering");
     for (const item of edgeEls) {
       const hit = activeEdges.has(item);
       item.basePath.classList.toggle("is-active", hit);
       item.activePath.classList.toggle("is-active", hit);
-      item.pulsePath.classList.toggle("is-active", hit);
+      item.dot.classList.toggle("is-active", hit);
     }
-    for (const [id, el] of nodeEls.entries()) {
+    for (const [id, el] of cardEls.entries()) {
       el.classList.toggle("is-active", id === focusId);
       el.classList.toggle("is-peer", id !== focusId && activeNodes.has(id));
     }
@@ -584,89 +602,177 @@ function renderEcosystemDiagram() {
 
   const scheduleReset = () => {
     if (leaveTimer) clearTimeout(leaveTimer);
-    leaveTimer = setTimeout(() => applyGraphHighlight(null), 140);
+    leaveTimer = setTimeout(() => applyGraphHighlight(null), 160);
   };
 
-  const nodeLayer = svgEl("g", { class: "eco-nodes" });
-  for (const n of ecosystemGraph.nodes) {
-    const proj = allProjects.find((p) => p.id === n.id);
-    const meta = proj ? getRepoMeta(proj.repoName) : null;
-    const ver = meta?.latest_release?.tag || proj?.version || "";
+  laneBuckets.forEach(({ lane, nodes }, laneIdx) => {
+    const col = document.createElement("div");
+    col.className = "eco-lane-col";
+    col.style.setProperty("--ls", `${laneIdx * 85}ms`);
 
-    const g = svgEl("g", {
-      class: "eco-node",
-      tabindex: "0",
-      role: "button",
-      "aria-label": `${n.title} (${ver}): ${n.sub}. Open project details.`
-    });
-    g.append(svgEl("rect", {
-      class: "eco-node-bg",
-      x: n.x,
-      y: n.y,
-      width: n.w,
-      height: n.h,
-      rx: 5
-    }));
-    g.append(svgEl("rect", {
-      x: n.x,
-      y: n.y + 8,
-      width: 3,
-      height: n.h - 16,
-      rx: 1.5,
-      fill: n.accent
-    }));
-    const t1 = svgEl("text", { class: "eco-node-title", x: n.x + 12, y: n.y + 20 });
-    t1.textContent = n.title;
-    const tv = svgEl("text", {
-      class: "eco-node-ver",
-      x: n.x + n.w - 10,
-      y: n.y + 20,
-      "text-anchor": "end"
-    });
-    tv.textContent = ver;
-    const t2 = svgEl("text", { class: "eco-node-sub", x: n.x + 12, y: n.y + 37 });
-    t2.textContent = n.sub;
-    g.append(t1, tv, t2);
+    const head = document.createElement("span");
+    head.className = "eco-lane-head";
+    head.textContent = lane.label;
+    col.append(head);
 
-    g.addEventListener("mouseenter", () => applyGraphHighlight(n.id));
-    g.addEventListener("mouseleave", scheduleReset);
-    g.addEventListener("focus", () => applyGraphHighlight(n.id));
-    g.addEventListener("blur", scheduleReset);
-    g.addEventListener("click", () => {
-      if (proj) openProjectDrawer(proj);
-    });
-    g.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        if (proj) openProjectDrawer(proj);
-      }
-    });
+    for (const n of nodes) {
+      const proj = allProjects.find((p) => p.id === n.id);
+      const meta = proj ? getRepoMeta(proj.repoName) : null;
+      const ver = meta?.latest_release?.tag || proj?.version || "";
 
-    nodeLayer.append(g);
-    nodeEls.set(n.id, g);
-  }
-  svg.append(nodeLayer);
-  host.onmouseleave = () => applyGraphHighlight(null);
-  host.replaceChildren(svg);
-
-  if (presetsHost) {
-    presetsHost.replaceChildren(...ECO_PRESETS.map((p) => {
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.className = "eco-card";
+      btn.dataset.nodeId = n.id;
+      btn.style.setProperty("--node-accent", n.accent);
+      btn.setAttribute("aria-label", `${n.title} (${ver}): ${n.sub}. Open project details.`);
+
+      const top = document.createElement("span");
+      top.className = "eco-card-top";
+      const nameWrap = document.createElement("span");
+      nameWrap.className = "eco-card-name";
+      if (proj?.logo) {
+        const icon = document.createElement("img");
+        icon.className = "eco-card-logo";
+        icon.src = proj.logo;
+        icon.alt = "";
+        icon.width = 15;
+        icon.height = 15;
+        icon.decoding = "async";
+        nameWrap.append(icon);
+      }
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = n.title;
+      nameWrap.append(titleSpan);
+
+      const verSpan = document.createElement("span");
+      verSpan.className = "eco-card-ver";
+      verSpan.textContent = ver;
+      top.append(nameWrap, verSpan);
+
+      const sub = document.createElement("span");
+      sub.className = "eco-card-sub";
+      sub.textContent = n.sub;
+
+      btn.append(top, sub);
+      attachPointerSheen(btn);
+
+      btn.addEventListener("mouseenter", () => applyGraphHighlight(n.id));
+      btn.addEventListener("mouseleave", scheduleReset);
+      btn.addEventListener("focus", () => applyGraphHighlight(n.id));
+      btn.addEventListener("blur", scheduleReset);
+      btn.addEventListener("click", () => {
+        if (proj) openProjectDrawer(proj);
+      });
+
+      col.append(btn);
+      cardEls.set(n.id, btn);
+    }
+    lanesWrap.append(col);
+  });
+
+  const wireLayer = svgEl("g");
+  ecosystemGraph.edges.forEach((edge, idx) => {
+    const basePath = svgEl("path", {
+      class: "eco-wire-base",
+      "marker-end": "url(#eco-arr-base)"
+    });
+    const activePath = svgEl("path", {
+      class: "eco-wire-active",
+      "marker-end": "url(#eco-arr-active)"
+    });
+    const dot = document.createElement("span");
+    dot.className = "eco-dot";
+    dot.style.animationDelay = `${(idx % 4) * 0.16}s`;
+    wireLayer.append(basePath, activePath);
+    dotsLayer.append(dot);
+    edgeEls.push({ edge, basePath, activePath, dot });
+  });
+  svg.append(wireLayer);
+
+  const relRect = (el) => {
+    let x = 0;
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== stage) {
+      x += cur.offsetLeft;
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  };
+
+  const layoutEcoWires = () => {
+    const sw = stage.offsetWidth;
+    const sh = stage.offsetHeight;
+    if (!sw || !sh) return;
+    svg.setAttribute("viewBox", `0 0 ${sw} ${sh}`);
+    for (const item of edgeEls) {
+      const elA = cardEls.get(item.edge.from);
+      const elB = cardEls.get(item.edge.to);
+      if (!elA || !elB) continue;
+      const ra = relRect(elA);
+      const rb = relRect(elB);
+      let d;
+      if (Math.abs(ra.x - rb.x) < 8) {
+        const sx = ra.x + ra.w / 2;
+        const sy = ra.y + ra.h + 1;
+        const tx = rb.x + rb.w / 2;
+        const ty = rb.y - 2;
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      } else {
+        const sx = ra.x + ra.w + 1;
+        const sy = ra.y + ra.h / 2;
+        const tx = rb.x - 2;
+        const ty = rb.y + rb.h / 2;
+        const cx = ((sx + tx) / 2).toFixed(1);
+        d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${cx} ${sy.toFixed(1)}, ${cx} ${ty.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      }
+      item.basePath.setAttribute("d", d);
+      item.activePath.setAttribute("d", d);
+      item.dot.style.offsetPath = `path("${d}")`;
+    }
+  };
+
+  stage.append(svg, dotsLayer, lanesWrap);
+  stage.addEventListener("mouseleave", () => applyGraphHighlight(null));
+  host.replaceChildren(stage);
+
+  requestAnimationFrame(layoutEcoWires);
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => requestAnimationFrame(layoutEcoWires));
+    ro.observe(stage);
+    state.ecoResizeObs = ro;
+  }
+
+  if (presetsHost) {
+    let ink = presetsHost.querySelector(".eco-preset-ink");
+    if (!ink) {
+      ink = document.createElement("span");
+      ink.className = "eco-preset-ink";
+      ink.setAttribute("aria-hidden", "true");
+    }
+    const btns = ECO_PRESETS.map((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.preset = p.id;
       btn.className = `eco-preset-btn${state.activeEcoPreset === p.id ? " active" : ""}`;
       btn.setAttribute("aria-pressed", String(state.activeEcoPreset === p.id));
       btn.textContent = p.label;
       btn.addEventListener("click", () => {
         state.activeEcoPreset = p.id;
-        for (const child of presetsHost.children) {
+        for (const child of presetsHost.querySelectorAll(".eco-preset-btn")) {
           const isMatch = child === btn;
           child.classList.toggle("active", isMatch);
           child.setAttribute("aria-pressed", String(isMatch));
         }
+        positionEcoPresetInk();
         applyGraphHighlight(null);
       });
       return btn;
-    }));
+    });
+    presetsHost.replaceChildren(ink, ...btns);
+    requestAnimationFrame(positionEcoPresetInk);
   }
 
   applyGraphHighlight(null);
@@ -730,6 +836,14 @@ function renderFilterBar() {
 
 function renderProjects(animate = false) {
   const host = document.getElementById("project-groups");
+  const canFlip = animate && !prefersReducedMotion() && typeof Element.prototype.animate === "function";
+  const firstRects = new Map();
+  if (canFlip) {
+    for (const card of host.querySelectorAll(".proj-entry[data-project-id]")) {
+      firstRects.set(card.dataset.projectId, card.getBoundingClientRect());
+    }
+  }
+
   const visibleGroups = projectGroups
     .map((group) => ({
       ...group,
@@ -738,6 +852,7 @@ function renderProjects(animate = false) {
     .filter((group) => group.projects.length > 0);
 
   let cardIndex = 0;
+  const renderedCards = [];
   host.replaceChildren(...visibleGroups.map((group) => {
     const row = document.createElement("div");
     row.className = "project-group";
@@ -756,11 +871,12 @@ function renderProjects(animate = false) {
       const ciOk = meta?.ci?.conclusion === "success";
 
       const article = document.createElement("article");
-      article.className = animate ? "proj-entry is-entering" : "proj-entry";
-      if (animate) {
-        article.style.setProperty("--stagger", `${Math.min(cardIndex, 8) * 32}ms`);
-      }
+      article.className = "proj-entry";
+      article.dataset.projectId = project.id;
+      article.style.setProperty("--stagger", `${Math.min(cardIndex, 8) * 45}ms`);
+      attachPointerSheen(article);
       cardIndex += 1;
+      renderedCards.push(article);
 
       const top = document.createElement("div");
 
@@ -869,6 +985,42 @@ function renderProjects(animate = false) {
     row.append(label, items);
     return row;
   }));
+
+  if (canFlip) {
+    let enterIdx = 0;
+    for (const card of renderedCards) {
+      const prev = firstRects.get(card.dataset.projectId);
+      if (prev) {
+        const next = card.getBoundingClientRect();
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          card.animate(
+            [
+              { transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)` },
+              { transform: "translate3d(0, 0, 0)" }
+            ],
+            { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          );
+        }
+      } else {
+        card.animate(
+          [
+            { opacity: 0, transform: "translate3d(0, 14px, 0) scale(0.975)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+          ],
+          {
+            duration: 380,
+            delay: Math.min(enterIdx, 6) * 36,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "backwards"
+          }
+        );
+        enterIdx += 1;
+      }
+    }
+  }
+  if (state.refreshScrollMetrics) state.refreshScrollMetrics();
 }
 
 async function loadRepos(forceRefresh) {
@@ -934,10 +1086,10 @@ function stepDrawerProject(delta) {
   const idx = allProjects.findIndex((p) => p.id === state.activeProjectId);
   if (idx < 0) return;
   const target = allProjects[(idx + delta + allProjects.length) % allProjects.length];
-  openProjectDrawer(target, true);
+  openProjectDrawer(target, true, delta);
 }
 
-function openProjectDrawer(project, updateUrl = true) {
+function openProjectDrawer(project, updateUrl = true, stepDir = 0) {
   state.activeProjectId = project.id;
   if (updateUrl) setUrlProjectParam(project.id);
 
@@ -1163,10 +1315,19 @@ function openProjectDrawer(project, updateUrl = true) {
 
   const body = document.getElementById("drawer-body");
   children.forEach((child, i) => {
-    child.style.setProperty("--sd", `${Math.min(i, 6) * 28}ms`);
+    child.style.setProperty("--sd", `${Math.min(i, 6) * 32}ms`);
   });
   body.scrollTop = 0;
   body.replaceChildren(...children);
+  if (stepDir !== 0 && !prefersReducedMotion() && typeof body.animate === "function") {
+    body.animate(
+      [
+        { opacity: 0.4, transform: `translate3d(${stepDir > 0 ? 18 : -18}px, 0, 0)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" }
+      ],
+      { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+    );
+  }
   showDrawer();
 }
 
@@ -1418,6 +1579,97 @@ async function copyEmail() {
   }
 }
 
+function initSmoothScroll() {
+  if (prefersReducedMotion()) return;
+  let currentY = window.scrollY;
+  let targetY = currentY;
+  let running = false;
+  let lastTime = 0;
+
+  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  const stop = () => {
+    running = false;
+    currentY = window.scrollY;
+    targetY = currentY;
+  };
+
+  const step = (now) => {
+    if (!running) return;
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+    lastTime = now;
+    const alpha = 1 - Math.exp(-12.5 * dt);
+    currentY += (targetY - currentY) * alpha;
+    if (Math.abs(targetY - currentY) < 0.45) {
+      window.scrollTo(0, Math.round(targetY));
+      running = false;
+      return;
+    }
+    window.scrollTo(0, currentY);
+    requestAnimationFrame(step);
+  };
+
+  const scrollToY = (y) => {
+    if (!running) {
+      currentY = window.scrollY;
+      lastTime = 0;
+    }
+    targetY = Math.max(0, Math.min(maxScroll(), y));
+    if (!running) {
+      running = true;
+      requestAnimationFrame(step);
+    }
+  };
+  state.smoothScrollTo = scrollToY;
+
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (document.body.style.overflow === "hidden") return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const inner = e.target instanceof Element
+      ? e.target.closest(".sheet-body, .cmdk-list, .eco-canvas, .sheet-bench")
+      : null;
+    if (inner && inner.scrollHeight > inner.clientHeight + 2) return;
+
+    let delta = e.deltaY;
+    if (e.deltaMode === 1) delta *= 36;
+    else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+    if (e.deltaMode === 0 && Math.abs(delta) < 42) {
+      stop();
+      return;
+    }
+
+    e.preventDefault();
+    const base = running ? targetY : window.scrollY;
+    scrollToY(base + delta * 1.05);
+  }, { passive: false });
+
+  window.addEventListener("pointerdown", stop, { passive: true });
+  window.addEventListener("touchstart", stop, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+      stop();
+    }
+  }, { passive: true });
+
+  document.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const id = link.getAttribute("href").slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    const offset = id === "main-content" ? 0 : 56;
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+    scrollToY(top);
+    try {
+      history.replaceState(null, "", id === "main-content" ? window.location.pathname + window.location.search : `#${id}`);
+    } catch {}
+  });
+}
+
 function positionNavInk() {
   const ink = document.getElementById("nav-ink");
   const nav = document.getElementById("primary-nav");
@@ -1428,7 +1680,7 @@ function positionNavInk() {
     return;
   }
   ink.style.width = `${active.offsetWidth}px`;
-  ink.style.transform = `translateX(${active.offsetLeft}px)`;
+  ink.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
   ink.classList.add("visible");
 }
 
@@ -1439,16 +1691,26 @@ function initScrollEffects() {
   const header = document.getElementById("site-header");
   let ticking = false;
   let lastActive = null;
+  let cachedTops = [];
+  let cachedMax = 1;
+
+  const measure = () => {
+    cachedTops = ids.map((id) => {
+      const el = document.getElementById(id);
+      return { href: `#${id}`, top: el ? el.offsetTop : Infinity };
+    });
+    cachedMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+  state.refreshScrollMetrics = measure;
 
   const update = () => {
     ticking = false;
     const scrollY = window.scrollY;
     if (header) header.classList.toggle("is-scrolled", scrollY > 12);
-    const pos = scrollY + 115;
+    const pos = scrollY + 120;
     let active = "";
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= pos) active = `#${id}`;
+    for (const item of cachedTops) {
+      if (item.top <= pos) active = item.href;
     }
     if (active !== lastActive) {
       lastActive = active;
@@ -1456,11 +1718,19 @@ function initScrollEffects() {
       positionNavInk();
     }
     if (bar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const ratio = Math.min(1, Math.max(0, scrollY / cachedMax));
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
   };
+
+  measure();
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => {
+      measure();
+      update();
+    });
+    ro.observe(document.body);
+  }
 
   window.addEventListener("scroll", () => {
     if (!ticking) {
@@ -1473,25 +1743,29 @@ function initScrollEffects() {
 
 function initReveal() {
   const nodes = [...document.querySelectorAll(".reveal")];
-  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    nodes.forEach((n) => n.classList.add("visible"));
+  const markVisible = (el) => {
+    el.classList.add("visible");
+    setTimeout(() => el.classList.add("settled"), 950);
+  };
+  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+    nodes.forEach((n) => n.classList.add("visible", "settled"));
     return;
   }
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+          markVisible(entry.target);
           io.unobserve(entry.target);
         }
       }
     },
-    { threshold: 0.01, rootMargin: "0px" }
+    { threshold: 0.04, rootMargin: "0px 0px -30px 0px" }
   );
   for (const n of nodes) {
     const rect = n.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-      n.classList.add("visible");
+    if (rect.top < window.innerHeight * 0.96) {
+      markVisible(n);
     } else {
       io.observe(n);
     }
@@ -1603,7 +1877,9 @@ function bindEvents() {
   window.addEventListener("resize", () => {
     positionTabInk();
     positionFilterInk();
+    positionEcoPresetInk();
     positionNavInk();
+    if (state.refreshScrollMetrics) state.refreshScrollMetrics();
   });
 
   document.addEventListener("keydown", (e) => {
