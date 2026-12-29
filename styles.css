@@ -273,16 +273,24 @@ main:focus {
 @keyframes ecoDotMove {
   0% {
     offset-distance: 0%;
+    transform: scale(1.08);
     opacity: 0;
   }
-  12% {
+  10% {
+    transform: scale(1);
     opacity: 1;
   }
+  55% {
+    transform: scale(0.64);
+    opacity: 0.96;
+  }
   88% {
-    opacity: 1;
+    transform: scale(0.36);
+    opacity: 0.85;
   }
   100% {
     offset-distance: 100%;
+    transform: scale(0.22);
     opacity: 0;
   }
 }
@@ -1146,14 +1154,16 @@ main:focus {
   position: absolute;
   top: 0;
   left: 0;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
+  width: 8px;
+  height: 8px;
+  margin: 0;
   border-radius: 999px;
   background: var(--accent);
   opacity: 0;
+  offset-anchor: center;
   offset-rotate: 0deg;
-  will-change: offset-distance, opacity;
+  transform-origin: center;
+  will-change: offset-distance, transform, opacity;
 }
 
 .eco-stage.is-filtering .eco-dot.is-active {
