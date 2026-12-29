@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:24:28Z",
+  "generated_at": "2026-12-29T22:58:50Z",
   "login": "Kxwie-Studios",
   "repos": [
     {
@@ -71,7 +71,7 @@
       "description": "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust",
       "language": "C++",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-29T13:33:48Z",
+      "pushed_at": "2026-12-29T14:36:03Z",
       "topics": [
         "compiler",
         "control-flow-flattening",
@@ -92,7 +92,7 @@
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52531727270"
+        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52542869287"
       }
     },
     {
@@ -285,14 +285,14 @@
       "description": "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
       "language": "Other",
       "stargazers_count": 0,
-      "pushed_at": "2026-12-29T00:39:05Z",
+      "pushed_at": "2026-12-29T19:19:50Z",
       "topics": [],
       "latest_release": {
-        "tag": "v2.5.11",
-        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.11",
-        "asset_name": "KiwiTweaks-v2.5.11-Setup.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.11/KiwiTweaks-v2.5.11-Setup.exe",
-        "asset_size": 8388598
+        "tag": "v2.6.1",
+        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.6.1",
+        "asset_name": "KiwiTweaks-v2.6.1-Setup.exe",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.6.1/KiwiTweaks-v2.6.1-Setup.exe",
+        "asset_size": 8629009
       },
       "ci": null
     }
