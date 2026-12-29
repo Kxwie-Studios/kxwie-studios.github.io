@@ -62,7 +62,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=29">
+  <link rel="stylesheet" href="./styles.css?v=31">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -70,7 +70,8 @@
   <header class="header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#main-content">Lukas Seidl</a>
-      <nav class="nav" aria-label="Primary">
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <span class="nav-ink" id="nav-ink" aria-hidden="true"></span>
         <a href="#experience" class="nav-hide-sm">Experience</a>
         <a href="#kiwitweaks">KiwiTweaks</a>
         <a href="#projects">Projects</a>
@@ -183,9 +184,10 @@
         <div class="eco-wrap" aria-label="Toolchain architecture">
           <div class="eco-head">
             <span class="eco-title">Toolchain flow</span>
-            <span class="eco-hint">Hover a node to trace links; click to open notes and benchmarks</span>
+            <div class="eco-presets" id="eco-presets" role="group" aria-label="Highlight pipeline"></div>
           </div>
           <div class="eco-canvas" id="ecosystem-diagram"></div>
+          <div class="eco-foot" id="eco-status" aria-live="polite"></div>
         </div>
 
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by stack"></div>
@@ -301,6 +303,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./src/app.js?v=30"></script>
+  <script type="module" src="./src/app.js?v=31"></script>
 </body>
 </html>
