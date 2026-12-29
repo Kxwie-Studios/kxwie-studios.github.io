@@ -812,7 +812,8 @@ function openProjectDrawer(project, updateUrl = true) {
     cap.textContent = project.preview.caption;
     fig.append(btn, cap);
     children.push(fig);
-  } else if (project.sample) {
+  }
+  if (project.sample) {
     const sec = document.createElement("div");
     sec.className = "sheet-section";
     const h4 = document.createElement("h4");
