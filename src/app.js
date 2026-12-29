@@ -43,12 +43,8 @@ const state = {
   refreshScrollMetrics: null
 };
 
-function prefersReducedMotion() {
-  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function attachPointerSheen(el) {
-  if (!el || prefersReducedMotion()) return;
+  if (!el) return;
   let rafId = 0;
   let lastX = 0;
   let lastY = 0;
@@ -120,11 +116,9 @@ function syncThemeButtonState() {
 
 function applyTheme(theme) {
   const root = document.documentElement;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    root.classList.add("theme-transition");
-    if (state.themeTimer) clearTimeout(state.themeTimer);
-    state.themeTimer = setTimeout(() => root.classList.remove("theme-transition"), 280);
-  }
+  root.classList.add("theme-transition");
+  if (state.themeTimer) clearTimeout(state.themeTimer);
+  state.themeTimer = setTimeout(() => root.classList.remove("theme-transition"), 280);
   root.setAttribute("data-theme", theme);
   try {
     localStorage.setItem("portfolio-theme", theme);
@@ -303,7 +297,7 @@ function renderKiwiShot(animate) {
   if (imgA && imgB) {
     const cur = state.activeShotSlot === "a" ? imgA : imgB;
     const nxt = state.activeShotSlot === "a" ? imgB : imgA;
-    if (!animate || prefersReducedMotion()) {
+    if (!animate) {
       cur.src = screen.src;
       cur.alt = screen.alt;
       cur.setAttribute("aria-hidden", "false");
@@ -537,7 +531,7 @@ function renderEcosystemDiagram() {
       }
       const cta = document.createElement("span");
       cta.className = "eco-trace-cta";
-      cta.textContent = "Click to inspect";
+      cta.textContent = "Inspect ↗";
       statusHost.append(trace, cta);
       return;
     }
@@ -836,7 +830,7 @@ function renderFilterBar() {
 
 function renderProjects(animate = false) {
   const host = document.getElementById("project-groups");
-  const canFlip = animate && !prefersReducedMotion() && typeof Element.prototype.animate === "function";
+  const canFlip = animate && typeof Element.prototype.animate === "function";
   const firstRects = new Map();
   if (canFlip) {
     for (const card of host.querySelectorAll(".proj-entry[data-project-id]")) {
@@ -1319,7 +1313,7 @@ function openProjectDrawer(project, updateUrl = true, stepDir = 0) {
   });
   body.scrollTop = 0;
   body.replaceChildren(...children);
-  if (stepDir !== 0 && !prefersReducedMotion() && typeof body.animate === "function") {
+  if (stepDir !== 0 && typeof body.animate === "function") {
     body.animate(
       [
         { opacity: 0.4, transform: `translate3d(${stepDir > 0 ? 18 : -18}px, 0, 0)` },
@@ -1580,7 +1574,6 @@ async function copyEmail() {
 }
 
 function initSmoothScroll() {
-  if (prefersReducedMotion()) return;
   let currentY = window.scrollY;
   let targetY = currentY;
   let running = false;
@@ -1747,7 +1740,7 @@ function initReveal() {
     el.classList.add("visible");
     setTimeout(() => el.classList.add("settled"), 950);
   };
-  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+  if (!("IntersectionObserver" in window)) {
     nodes.forEach((n) => n.classList.add("visible", "settled"));
     return;
   }
