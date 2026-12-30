@@ -1,7 +1,25 @@
 {
-  "generated_at": "2026-12-29T22:58:50Z",
+  "generated_at": "2026-12-30T23:29:21Z",
   "login": "Kxwie-Studios",
   "repos": [
+    {
+      "name": "kiwitweaks-releases",
+      "full_name": "Kxwie-Studios/kiwitweaks-releases",
+      "html_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases",
+      "description": "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
+      "language": "Other",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-30T19:38:00Z",
+      "topics": [],
+      "latest_release": {
+        "tag": "v2.6.3",
+        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.6.3",
+        "asset_name": "KiwiTweaks-v2.6.3-Setup.exe",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.6.3/KiwiTweaks-v2.6.3-Setup.exe",
+        "asset_size": 8739914
+      },
+      "ci": null
+    },
     {
       "name": "kiwi-pack",
       "full_name": "Kxwie-Studios/kiwi-pack",
@@ -71,7 +89,7 @@
       "description": "Modular LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust",
       "language": "C++",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-29T14:36:03Z",
+      "pushed_at": "2026-12-30T19:06:39Z",
       "topics": [
         "compiler",
         "control-flow-flattening",
@@ -277,24 +295,6 @@
         "conclusion": "success",
         "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/52528529244"
       }
-    },
-    {
-      "name": "kiwitweaks-releases",
-      "full_name": "Kxwie-Studios/kiwitweaks-releases",
-      "html_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-      "description": "Official compiled Windows installers and SHA-256 checksums for KiwiTweaks.",
-      "language": "Other",
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-29T19:19:50Z",
-      "topics": [],
-      "latest_release": {
-        "tag": "v2.6.1",
-        "url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.6.1",
-        "asset_name": "KiwiTweaks-v2.6.1-Setup.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.6.1/KiwiTweaks-v2.6.1-Setup.exe",
-        "asset_size": 8629009
-      },
-      "ci": null
     }
   ]
 }
