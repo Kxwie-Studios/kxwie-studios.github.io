@@ -1,6 +1,6 @@
-import { fallbackRepositories, profile } from "./data.js?v=29";
+import { fallbackRepositories, profile } from "./data.js?v=30";
 
-const CACHE_KEY = `gh_repos_${profile.githubUsername}_v29`;
+const CACHE_KEY = `gh_repos_${profile.githubUsername}_v30`;
 const HIDDEN_REPOS = new Set([
   profile.githubUsername.toLowerCase(),
   `${profile.githubUsername.toLowerCase()}.github.io`

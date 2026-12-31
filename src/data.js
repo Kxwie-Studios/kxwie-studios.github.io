@@ -50,17 +50,17 @@ export const kiwiTweaks = {
   title: "KiwiTweaks",
   logo: "./assets/kiwi-logo.svg",
   category: "Windows product",
-  version: "v2.5.11",
+  version: "v2.6.3",
   role: "Creator & maintainer",
-  websiteUrl: "https://kiwitweaks.net",
+  websiteUrl: "https://www.kiwitweaks.net",
   repoUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases",
-  releaseUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.11",
+  releaseUrl: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.6.3",
   stack: "Rust, Tauri v2, Win32/UEFI, React 19, Next.js 16, Cloudflare Workers",
-  summary: "Native Windows 10 and 11 optimizer with local SQLite and VSS rollback, live AMI Aptio BIOS tuning, and PCIe MSI-X controls.",
+  summary: "Native Windows 10 and 11 optimizer (permanent Free tier + one-time Premium) with local SQLite and VSS rollback, live AMI Aptio BIOS tuning, and PCIe MSI-X controls.",
   quickCommand: null,
   details: [
-    "Registry, service, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS writes run from Rust (`kiwi-engine`) instead of batch files. Hardware detection filters the 360-item catalog to the machine so Intel tweaks stay hidden on AMD builds and laptop rules stay off desktops.",
-    "On desktop AMI Aptio IV/V boards, the BIOS module matches 176+ vetted UEFI rules against live NVRAM variables inside Windows, previews diffs, and saves a local stock backup. Other PCs run Universal Firmware Mode with Secure Boot, TPM 2.0, and HVCI left intact for Vanguard and FACEIT.",
+    "Registry, service, PowerCfg, Netsh, BCD, IFEO, and NVAPI DRS writes run from Rust (`kiwi-engine`) instead of batch files. Hardware detection filters the 299-item catalog (270 reversible optimizations, 64 Free and 206 Premium, plus 23 Windows repairs and 6 cleaner targets) to the machine so Intel tweaks stay hidden on AMD builds and laptop rules stay off desktops.",
+    "On desktop AMI Aptio IV/V boards, the BIOS module matches 40 vetted UEFI rules against live NVRAM variables inside Windows, previews diffs, and saves a local stock backup. Other PCs run Universal Firmware Mode with Secure Boot, TPM 2.0, and HVCI left intact for Vanguard and FACEIT.",
     "System Lab samples timer jitter and DPC/ISR load, toggles per-device PCIe MSI-X, and pins IRQ affinity. Auto-Boost watches active games across 38 profiles, locks the timer to 0.507ms on launch, and reverts when you exit.",
     "Pre-write snapshots go into a local WAL SQLite journal plus a VSS restore point (`SRSetRestorePointW`). Runtime hardening uses `kiwi-vm` and `kiwi-shield`; web and licensing run on Next.js 16, Cloudflare Workers (Hono, Drizzle, PostgreSQL), and discord.js."
   ]
@@ -82,13 +82,13 @@ export const ecosystemGraph = {
     { id: "analyze", label: "ANALYZE & VERIFY", x: 622, w: 280 }
   ],
   nodes: [
-    { id: "kiwi-guard", title: "Kiwi Guard", sub: "ASM 9 bytecode", x: 32, y: 46, w: 252, h: 48, accent: "#10b981" },
-    { id: "kiwi-llvm", title: "kiwi-llvm", sub: "LLVM 18-23 IR passes", x: 32, y: 112, w: 252, h: 48, accent: "#7c3aed" },
-    { id: "kiwi-vm", title: "kiwi-vm", sub: "Polymorphic bytecode VM", x: 32, y: 178, w: 252, h: 48, accent: "#d46336" },
+    { id: "kiwi-guard", title: "Kiwi Guard", sub: "25-pass ASM 9 + VM", x: 32, y: 46, w: 252, h: 48, accent: "#10b981" },
+    { id: "kiwi-llvm", title: "kiwi-llvm", sub: "14-pass LLVM 18-23 + VM", x: 32, y: 112, w: 252, h: 48, accent: "#7c3aed" },
+    { id: "kiwi-vm", title: "kiwi-vm", sub: "Whitebox bytecode VM", x: 32, y: 178, w: 252, h: 48, accent: "#d46336" },
 
-    { id: "kiwi-native", title: "Kiwi Native", sub: "Bytecode -> C11 JNI", x: 334, y: 46, w: 252, h: 48, accent: "#0d9488" },
-    { id: "kiwi-pack", title: "kiwi-pack", sub: "W^X EXE/DLL packer", x: 334, y: 112, w: 252, h: 48, accent: "#0284c7" },
-    { id: "kiwi-shield", title: "kiwi-shield", sub: "Win32 anti-tamper + sealer", x: 334, y: 178, w: 252, h: 48, accent: "#c43b3b" },
+    { id: "kiwi-native", title: "Kiwi Native", sub: "C11 JNI + 122-op VM", x: 334, y: 46, w: 252, h: 48, accent: "#0d9488" },
+    { id: "kiwi-pack", title: "kiwi-pack", sub: "W^X EXE/DLL + CFF stub", x: 334, y: 112, w: 252, h: 48, accent: "#0284c7" },
+    { id: "kiwi-shield", title: "kiwi-shield", sub: "Win32 anti-tamper + v2", x: 334, y: 178, w: 252, h: 48, accent: "#c43b3b" },
 
     { id: "kiwi-dump", title: "kiwi-dump", sub: "OEP unpacker & scanner", x: 636, y: 46, w: 252, h: 48, accent: "#4f46e5" },
     { id: "pe-lens", title: "pe-lens", sub: "Static PE32+ workbench", x: 636, y: 112, w: 252, h: 48, accent: "#3b82f6" },
@@ -117,28 +117,28 @@ export const projectGroups = [
         title: "Kiwi Guard",
         logo: "./assets/logos/kiwi-guard.svg",
         category: "Java obfuscator",
-        version: "v2.6.0",
+        version: "v3.0.0",
         language: "Java",
         tags: ["java"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-guard",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.6.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.0.0",
         stack: "Java 17+, ASM 9",
-        quickCommand: "java -jar kiwi-guard-2.6.0.jar --in=app.jar --out=app-obf.jar --preset=strong --verify",
+        quickCommand: "java -jar kiwi-guard-3.0.0.jar --in=app.jar --out=app-obf.jar --preset=max --verify",
         sample: {
-          title: "JDK 21 benchmark (scripts/benchmark.py)",
-          output: `preset     jar_bytes   ns/op   overhead  checksum
-baseline        1482    2.81      1.00x  -113446113772718
-mod             5684    5.86      2.09x  -113446113772718
-standard       14229    9.07      3.23x  -113446113772718
-strong         16107   10.02      3.57x  -113446113772718`
+          title: "JDK 21 verification suite (./mvnw clean package)",
+          output: `Kiwi Guard v3.0.0  (25 passes, --preset=max)
+  ASM CheckClassAdapter : PASS (all exported classes)
+  Snake / Mixin / Forge : PASS (Quilt, Fabric, NeoForge, SPI)
+  Mini-VM + ArrayShield : PASS (spoofed reflection rejected)
+  Tests run: 49, Failures: 0, Errors: 0`
         },
-        blurb: "22-pass ASM 9 obfuscator for Java 17+. Handles JPMS modules, Multi-Release JARs, and Fabric/Quilt/NeoForge/Bukkit metadata, checks every class with `CheckClassAdapter`, and disambiguates overloaded retraces by line range.",
+        blurb: "25-pass ASM 9 obfuscator for Java 17+ with a 2-tier register Mini-VM, 2-share StackWalker-bound array shielding, polymorphic ephemeral strings, disguised-twin Rivest predicates, and full Fabric/Quilt/NeoForge/Mixin safety.",
         details: [
-          "Reads JDK classes lazily over `jrt:/`, isolates `Mappings` and `Exclusions` state per thread, keeps JPMS modules under `kg/internal/`, and remaps Multi-Release `META-INF/versions/*/*.class` entries alongside root classes.",
-          "Runs 22 deterministic (`--seed`) passes including salt-coupled `ConstantDynamic` strings, position-dependent stream ciphers for fail-closed `invokedynamic` reference hiding, state-machine control-flow flattening, and `SaltDispatcher` lookups.",
-          "Detects SpongePowered `@Mixin` (plus plugin classes), Fabric, Quilt, Forge/NeoForge `mods.toml`, Bukkit/Paper descriptors, Java agents, SPI providers, and relocated `Kiwi Native` loaders (`rt_*`).",
-          "Emits ProGuard `start:end:` line ranges so `ProguardRetracer` resolves `aggressiveOverload` stack frames without ambiguity, verifies every class via `CheckClassAdapter` (`--verify`), and passes 44 JUnit 5 tests across JDK 17, 21, and 25."
+          "Replaces fixed SplitMix64 and FNV constants with per-build `ArxMix64` helpers and upgrades opaque jumps to asymmetric degree-3 Rivest polynomial twins (`DisguisedTwinPoly32`), paired with 3-variable and quadratic MBA plus rolling-key control-flow flattening.",
+          "Adds 3 polymorphic interleaved ephemeral string ciphers with dual-buffer zeroing, 2-share permuted `StaticArrayShield` oracles bound to live `StackWalker` caller frames, method merging, and stackless custom-exception trap dispatch.",
+          "Compiles matched or `@KiwiVirtualize` methods into a 2-tier nested Mini-VM dispatcher (`tableswitch` into 4 `lookupswitch`es with 8 decoy trap ops), rolling-key encoded `long[]` registers, 27 MBA/blinded ALU aliases, and 3 fused superinstructions.",
+          "Keeps JPMS modules, Multi-Release JARs, SpongePowered `@Mixin`, Fabric, Quilt, Forge/NeoForge, Bukkit/Paper, Java agents, and relocated `Kiwi Native` loaders intact; verifies every class with `CheckClassAdapter` and passes 49/49 JUnit 5 tests on JDK 17-25."
         ]
       },
       {
@@ -147,28 +147,27 @@ strong         16107   10.02      3.57x  -113446113772718`
         title: "Kiwi Native",
         logo: "./assets/logos/kiwi-native.svg",
         category: "Java-to-JNI compiler",
-        version: "v1.5.0",
+        version: "v2.0.0",
         language: "Java / C11",
         tags: ["java"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-native",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.5.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.0.0",
         stack: "Java 17+, C11 / JNI",
-        quickCommand: "java -jar kiwi-native-1.5.0.jar input.jar output.jar --llvm-plugin=libKiwiLlvmPass.so",
+        quickCommand: "java -jar kiwi-native-2.0.0.jar input.jar output.jar --vm-obf --llvm-plugin=libKiwiLlvmPass.so",
         sample: {
-          title: "E2E MSVC build + -Xcheck:jni test output",
-          output: `INFO: Kiwi Native v1.5.0
-INFO: Generated 5 C translation unit(s) (232.3 KiB) for 34 method(s) across 4 class(es)
-INFO: Compiling native library for WINDOWS_X86_64 using MSVC_VCVARS
-INFO: Compressed native payload: 177.5 KiB -> 69.8 KiB (39.3%)
-Tests run: 9, Failures: 0, Errors: 0  (-Xcheck:jni)`
+          title: "E2E MSVC x64 + -Xcheck:jni test output (v2.0.0)",
+          output: `INFO: Kiwi Native v2.0.0  (122 native VM handlers, 1.25 KiB .rdata T-boxes)
+INFO: Single-bootstrap JNI_OnLoad + .rdata/loader self-checksum verified
+INFO: Zero SplitMix64/Murmur constants in generated C and compiled PE DLL
+Tests run: 12, Failures: 0, Errors: 0  (-Xcheck:jni)`
         },
-        blurb: "Compiles JVM bytecode to parallel C11 JNI units. Evicts dead weak class refs, wraps `GlobalRef` returns before `PopLocalFrame`, splits `JNI_OnLoad` keys across volatile shares, and chains into `kiwi-llvm` via `--llvm-plugin`.",
+        blurb: "Compiles JVM bytecode into parallel C11 JNI units or a 122-handler embedded native register VM. Synthesizes dual 3-var MBA sets plus 1.25 KiB `.rdata` whitebox nibble T-boxes, hoists static arrays, and chains into `kiwi-llvm`.",
         details: [
-          "Uses lock-free `kn_ptr_load` / CAS caches, evicts collected `jweak` slots via `IsSameObject`, skips global `jmethodID`/`jfieldID` caching on unloadable non-bootstrap classes, and wraps non-local returns through `kn_pop_ret` before `PopLocalFrame`.",
-          "Relocates all 13 embedded loader classes per build, extracts POSIX shared libraries with owner-only `0700` temp dirs (`Files.createTempDirectory`), and emits private `$kn_cd_*` / `$kn_id_*` bridges verified with `ConstantDynamic` + custom `invokedynamic` E2E tests.",
-          "Splits `runtimeXor` and `flowMask` across three volatile arithmetic/XOR shares in `JNI_OnLoad` and blocks `-javaagent`/`-agentlib:jdwp` on JDK 17-25 via `RuntimeMXBean`.",
-          "Supports `--llvm-plugin=<path>` / `<llvmPlugin>` to pass `-fpass-plugin` to Clang or Zig (pinned to glibc 2.17) alongside MSVC `/MT /MP` and GCC backends."
+          "Eliminates fixed SplitMix64, Murmur, and FNV constants from generated C and compiled binaries, replacing arithmetic with two per-build truth-table synthesized 3-variable MBA sets coupled to live `kn_rt_shares` and 1.25 KiB `.rdata` masked nibble T-boxes hashed into `kn_rdata_hash`.",
+          "Flattens C control flow with disguised-twin Rivest guards, rolling-key `(_st, _rk)` transitions, computed-goto tables on GCC/Clang/Zig, and 4-hub dispatch on MSVC, while hoisting private static arrays into encrypted native `.rdata`.",
+          "Includes an embedded native register VM (`--vm-obf` / `@KiwiNativeVm`) with rolling-key encoded registers, CBC-ARX bytecode fetch feedback, and 122 distinct `noinline` handlers with per-alias operand bit-packing.",
+          "Exports only `JNI_OnLoad`, `JNI_OnUnload`, and one bootstrap entry on a per-build relocated loader, checks `-agentlib:jdwp` / `-javaagent` silently into runtime keys, pipes into `kiwi-llvm` via `--llvm-plugin`, and passes 12/12 `-Xcheck:jni` E2E tests."
         ]
       }
     ]
@@ -183,29 +182,30 @@ Tests run: 9, Failures: 0, Errors: 0  (-Xcheck:jni)`
         title: "kiwi-llvm",
         logo: "./assets/logos/kiwi-llvm.svg",
         category: "LLVM obfuscator",
-        version: "v1.2.0",
+        version: "v2.0.0",
         language: "C++17 / LLVM",
         tags: ["llvm"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-llvm",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.2.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.0.0",
         stack: "C++17, LLVM 18-23, Clang / Rust",
-        quickCommand: "KIWI_LLVM_SEED=202604 KIWI_LLVM_PRESET=strong clang -O2 -fPIE -fpass-plugin=./libKiwiLlvmPass-linux-x86_64-llvm20.so app.c -o app",
+        quickCommand: "KIWI_LLVM_SEED=202604 KIWI_LLVM_PRESET=max clang -O2 -fPIE -fpass-plugin=./libKiwiLlvmPass-linux-x86_64-llvm20.so app.c -o app",
         sample: {
-          title: "Ubuntu 24.04 Clang 20 benchmark (scripts/benchmark.sh)",
-          output: `preset      bytes   ratio   inst_delta   ns/op  slowdown  leaks
-baseline    16816   1.00x            -    9.35     1.00x    yes
-light       33648   2.00x    680->3862   19.79     2.12x    yes
-balanced    58656   3.49x   836->10123   18.29     1.96x     no
-standard    70944   4.22x   836->12704   19.29     2.06x     no
-strong      95520   5.68x   836->18918   25.63     2.74x     no`
+          title: "Ubuntu 24.04 Clang 20.1.8 benchmark (scripts/benchmark.sh)",
+          output: `preset        bytes   ratio      inst_delta     ns/op  slowdown  leaks
+baseline      21216   1.00x               -     11.05     1.00x    yes
+light        231536  10.91x    8571-> 50674     46.05     4.17x    yes
+balanced     762264  35.93x    9492->163709    741.64    67.12x     no
+standard     883576  41.65x    9971->175121    664.70    60.15x     no
+strong      1313760  61.92x    9971->248481   1134.43   102.66x     no
+max         1864784  87.90x   50371->359848   2670.27   241.65x     no`
         },
-        blurb: "Modular LLVM 18-23 New Pass Manager plugin for C, C++, and nightly Rust. Ten ordered IR passes with priority-100 runtime key ctors, randomized string ciphers, SIMD MBA barriers, and Full/Thin LTO support.",
+        blurb: "14-pass LLVM 18-23 New Pass Manager plugin for C, C++, and nightly Rust. Lazy 16-slot 24-round ARX KDF pool, 56-handler / 3-hub dynamic VM, disguised-twin Rivest and Feistel BCF, full-width Hensel-Newton MBA, and decoy-padded data tables.",
         details: [
-          "Initializes internal key globals to random `.data` noise and derives the live keys at startup inside a priority-100 atomic `llvm.global_ctors` schedule (`__kiwi_key_init_*`) using 3-share rotate/affine formulas behind opaque barriers.",
-          "Randomizes string stream-cipher topologies, shifts, multipliers, index mixing, and round counts per module, encrypts C, UTF-16, and Rust non-NUL strings, and feeds generated decryptor helpers into downstream `bcf`/`cff`/`const`/`mba` passes.",
-          "Adds provenance-safe GEP offset blinding (`kiwi-gep`), affine compare rewriting (`kiwi-cmp`), and quadratic polynomial MBA v2 over scalars (`=r,0`) and 64/128-bit SIMD integer vectors (`=x,0` on x86_64, `=w,0` on AArch64).",
-          "Guards automatic `-flto` / `-flto=thin` runs with `kiwi.llvm.done` metadata to prevent PreLink/PostLink double-obfuscation, emits PIC/PIE `.data.rel.ro` tables, and passes CI on Linux LLVM 18, 19, and 20."
+          "Derives a 16-slot runtime key pool lazily on function entry via an obfuscated 24-round ARX KDF with randomized round multipliers and a 3-state atomic `cmpxchg` lock, so breaking at `main` sees only `.data` noise.",
+          "Virtualizes eligible functions (`kiwi-vm`) into a per-function shuffled ISA with 56 distinct multi-alias handler blocks, rolling-key encoded `i64` registers (`kw.vm.rkeys`), provenance-safe `ptr` registers, fused superinstructions, and 3 dynamically routed `.data.rel.ro` `indirectbr` hubs.",
+          "Guards blocks with asymmetric disguised-twin 64-bit Rivest degree-3 polynomials and round-0 absorbed 4-round Feistel predicates (zero `v ^ c` twin signatures), alongside differential multi-hub CFF, function merging, pure-IR anti-decompiler stack packing, and decoy-padded ARX-Mul split/SoA data tables.",
+          "Lowers scalar and fixed 64/128-bit SIMD ops via live key-pool 3-var synthesized MBA, full-width Hensel-Newton quadratic and 2-round ARX chains, 3-mode string encryption (per-load permuted + inline stack decrypt/PRNG wipe + ctor), and passes CI across Linux LLVM 18, 19, and 20 (Full/Thin LTO safe)."
         ]
       },
       {
@@ -214,33 +214,35 @@ strong      95520   5.68x   836->18918   25.63     2.74x     no`
         title: "kiwi-pack",
         logo: "./assets/logos/kiwi-pack.svg",
         category: "W^X PE32+ packer",
-        version: "v1.3.0",
+        version: "v2.0.0",
         language: "Rust / x86_64",
         tags: ["rust", "workbench"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-pack",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.3.0",
-        stack: "Rust (zero-unsafe), x86_64, PE32+ EXE/DLL, LZ4-HC + BCJ+Jcc",
-        quickCommand: "kiwi-pack pack app.exe --out app.packed.exe --cipher arx --wipe-packed --verify",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v2.0.0",
+        stack: "Rust (zero-unsafe), x86_64, PE32+ EXE/DLL, LZ4-Max + BCJ+Jcc + Delta",
+        quickCommand: "kiwi-pack pack app.exe --out app.packed.exe --level max --cipher arx-cbc --chain-keys --verify-sections --verify",
         sample: {
-          title: "4-preset benchmark on kiwi-pack.exe (1,423,872 B)",
-          output: `Preset                 Packed   Ratio  Pack ms Verify ms    Ent.
-fast                   742400   52.1%     39.4       4.2   7.165
-hc                     652800   45.8%     56.6       3.8   7.324
-hc+bcj                 633344   44.5%     97.3       4.7   7.317
-hc+bcj+arx+wipe        633344   44.5%     95.0       5.2   7.998`
+          title: "6-preset benchmark on kiwi-pack.exe (1,574,400 B)",
+          output: `Preset                     Packed   Ratio  Pack ms Verify ms    Ent.
+fast                       821760   52.2%     56.9       4.9   7.162
+hc                         721408   45.8%     86.2       4.8   7.319
+max                        708096   45.0%    328.8       4.7   7.353
+hc+bcj+delta               692224   44.0%    142.1       5.3   7.344
+max+bcj+delta+arx-cbc      680960   43.3%    889.9       8.0   7.998
+challenge                  679936   43.2%    871.7       6.9   7.999`
         },
         preview: {
           src: "./assets/kiwi-pack-preview.webp",
-          alt: "kiwi-pack v1.3 native desktop workbench showing SVG virtual address layout, LZ4-HC+BCJ+Jcc section compression table, SplitMix64-ARX and FNV-1a64 controls, W^X output sections, and live .kiwip1 x86_64 stub disassembly",
-          caption: "kiwi-pack v1.3 desktop workbench: PE32+ EXE/DLL packing, SVG virtual address ruler, LZ4-HC+BCJ+Jcc table, 4-preset benchmarks, and live .kiwip1 stub disassembly."
+          alt: "kiwi-pack desktop workbench showing SVG virtual address layout, section compression table, ARX-CBC and FNV-1a64 controls, W^X output sections, and live .kiwip1 x86_64 stub disassembly",
+          caption: "kiwi-pack desktop workbench: PE32+ EXE/DLL packing, SVG virtual address ruler, LZ4-Max/BCJ+Jcc/Delta table, 6-preset benchmarks, and live .kiwip1 stub disassembly."
         },
-        blurb: "Zero-unsafe PE32+ EXE and DLL packer with a local desktop workbench. Adaptive x86_64 BCJ+Jcc + LZ4-HC, SplitMix64-ARX stream masking, runtime FNV-1a64 integrity, post-unpack `.kiwipd` wiping, and lossless BLAKE3 static unpack.",
+        blurb: "Zero-unsafe PE32+ EXE/DLL packer and desktop workbench. Optimal-parse LZ4-Max, adaptive BCJ+Jcc and stride-4/8 Delta filters, per-build `arx-cbc` with chained FNV-1a64 keys, batch packing, and a CFF `--challenge` stub with hash-derived OEP.",
         details: [
-          "Packs both PE32+ `.exe` and `.dll` targets in pure safe Rust (`#![forbid(unsafe_code)]`). Packed DLLs preserve `(hinstDLL, fdwReason, lpvReserved)`, guard first-attach unpacking via an atomic `lock cmpxchg` flag in `.kiwipd`, and return `FALSE` from `DllMain` on tamper instead of terminating the host.",
-          "Expands adaptive x86_64 BCJ filtering to handle both `E8`/`E9` calls/jumps and `0F 80..8F` near conditional `Jcc rel32`, automatically picking whichever of `BCJ+Jcc`, `BCJ`, plain LZ4-HC, or stored bypass yields the smallest section.",
-          "Adds a 64-bit SplitMix64-ARX nonlinear stream cipher (`--cipher arx|lcg`), verifies a runtime 64-bit FNV-1a digest over unpacked sections inside the 1,772-byte `.kiwip1` stub before OEP, and optionally zeroes `.kiwipd` compressed blobs via `rep stosb` (`--wipe-packed`).",
-          "Ships `kiwi-pack bench` and a CSRF-hardened loopback desktop workbench (`kiwi-pack ui`) with SVG virtual address maps, section/directory diffs, 4-preset benchmarks, live `.kiwip1` disassembly, `.kiwipr` resource preservation, and static TLS bridging."
+          "Packs PE32+ `.exe` and `.dll` targets in `#![forbid(unsafe_code)]` Rust with transparent `KIWIPK02` headers, strict W^X `.kiwip*` sections, and explicit 4-API `KERNEL32.dll` imports (`LoadLibraryA`, `GetProcAddress`, `VirtualProtect`, `ExitProcess`).",
+          "Combines optimal-parse LZ4-Max, adaptive x86_64 `BCJ+Jcc` on code sections, and stride-4/8 Delta pre-filters on `.pdata`/pointer tables with per-build `arx-cbc` stream masking, section-chained FNV-1a64 keys (`--chain-keys`), and `.kiwipd` wiping (`--wipe-packed`).",
+          "Hardens educational `--challenge` mode with hash-derived masked OEP (with live DLL re-entry `cum_fnv` cache), a 2 KiB post-unpack OEP-window ARX-CBC transform, rolled-state CFF stub dispatch with decoy traps, and up to 8-instruction / 32-byte `--stolen-oep` relocation.",
+          "Ships `kiwi-pack batch`, standalone HTML reports, 6-preset benchmarks, lossless BLAKE3 static unpack for standard builds, and a CSRF-hardened loopback desktop workbench; passes 19/19 integration and live Windows x64 tests."
         ]
       },
       {
@@ -249,26 +251,26 @@ hc+bcj+arx+wipe        633344   44.5%     95.0       5.2   7.998`
         title: "kiwi-vm",
         logo: "./assets/logos/kiwi-vm.svg",
         category: "Rust bytecode VM",
-        version: "v1.5.0",
+        version: "v2.0.0",
         language: "Rust",
         tags: ["rust"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-vm",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.5.0",
-        stack: "Rust, BLAKE3, MBA",
-        quickCommand: "kiwi-vm = { git = \"https://github.com/Kxwie-Studios/kiwi-vm.git\", tag = \"v1.5.0\" }",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.0.0",
+        stack: "Rust, BLAKE3, Whitebox MBA",
+        quickCommand: "kiwi-vm = { git = \"https://github.com/Kxwie-Studios/kiwi-vm.git\", tag = \"v2.0.0\" }",
         sample: {
-          title: "Release v2 benchmark (cargo run --release --example bench)",
-          output: `kiwi-vm v2 benchmark (ir_ops=109, bytecode=818B):
-  single v2 policy:  49.40 us/exec (2.21 M VM ops/sec)
-  dual v2 + release: 102.83 us/attestation`
+          title: "Release v2.0.0 benchmark (cargo run --release --example bench)",
+          output: `kiwi-vm v2.0.0 benchmark (ir_ops=109, bytecode=942B, 62 ops / 89 targets):
+  single v2 policy (execute_bound):  149.8 us/exec (0.73 M VM ops/sec)
+  dual v2 + derive_release_key:      322.5 us/attestation`
         },
-        blurb: "Build-keyed polymorphic bytecode VM with declarative `kiwi_vm_policy!` macro and private sealed `ExecutionProof`. Tamper bits fold into a sticky ARX poison word so derived release keys diverge without a patchable branch.",
+        blurb: "Build-secret polymorphic bytecode VM (62 ops, 89 monitored body targets) with an 8-round whitebox Feistel KDF, encoded-domain blinded execution, 4-table burst dispatch, rolling-XOR heap `KeyVault`, and silent ARX poison diffusion.",
         details: [
-          "Build-time codegen derives rolling 128-bit keystreams, odd multipliers, 256-byte S-boxes, opcode/register permutations, masked `LoadInput` slots, and `.rodata`-backed 3-share `#[inline(never)]` domain keys from `KIWI_VM_BUILD_SECRET` via BLAKE3.",
-          "Keeps `ExecutionProof` key and poison fields private behind `key()` / `poison_accumulator()`, executes 30-slot v2 policies with `derive_release_key`, and provides the `kiwi_vm_policy!` macro for inline encrypted policy construction.",
-          "Hardens `inspect_code_target` to scan short page-tail windows (`< 5 B`), treat in-body PIC `FF 25` jumps as tail-call terminators while still flagging entry and post-`endbr64` detours, and re-verify bytecode MACs inside the interpreter loop.",
-          "Ships inside KiwiTweaks and passes 32/32 debug and release tests with `KIWI_VM_REQUIRE_SECRET=1`."
+          "Replaces static key getters with `vm_wb_derive_key` (an 8-round 4-lane whitebox Feistel network over four build-generated S-boxes and a 2-share masked T-box) and pairs disguised-twin Rivest degree-3 polynomials with shifted nibble S-box opaque invariants.",
+          "Keeps virtual registers in per-register quadratic encoded domains across ALU, compare (`vm_wb_tbox_cmpge_blinded`), select, and branch handlers, isolating `KeyVault` on the heap behind a rolling-XOR pointer rotated on every op and zeroized on drop.",
+          "Dispatches bursts across 4 build-shuffled 256-slot masked tables with cloned hot handlers, 8 fused superinstructions, whitebox-keyed initial stream IV + block reseeding, encrypted VRAM, and multi-window body checksums across 89 monitored targets.",
+          "Seals proofs with keyed-BLAKE3 `ExecutionContext` commitments (`execute_bound`, `derive_release_key`, `seal_secret_to_proof`) and passes 41/41 debug and release tests under `--features test-tamper`."
         ]
       },
       {
@@ -277,30 +279,30 @@ hc+bcj+arx+wipe        633344   44.5%     95.0       5.2   7.998`
         title: "kiwi-shield",
         logo: "./assets/logos/kiwi-shield.svg",
         category: "Windows anti-tamper",
-        version: "v1.5.0",
+        version: "v2.0.0",
         language: "Rust / Win32",
         tags: ["rust"],
         role: "Author",
         repoUrl: "https://github.com/Kxwie-Studios/kiwi-shield",
-        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.5.0",
+        releaseUrl: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.0.0",
         stack: "Rust, Win32 / PE32+, Indirect Syscalls, TPM 2.0",
-        quickCommand: "kiwi-shield-seal seal app.exe --out app-sealed.exe --key-file release.sk.hex",
+        quickCommand: "kiwi-shield-seal seal app.exe --out app-sealed.exe --key-file release.sk.hex --vault-v2",
         sample: {
-          title: "Live spawned sealed-EXE self-probe (v1.5.0)",
+          title: "Live spawned sealed-EXE v2 self-probe (v2.0.0)",
           output: `{
-  "trailer_verified": true,
-  "vault_verified": true,
+  "trailer_v3_verified": true,
+  "vault_v2_verified": true,
   "tamper_mask": 0,
   "ntdll_clean": true,
   "iat_clean": true
 }`
         },
-        blurb: "Windows anti-tamper crate, zero-unsafe AST flattener (`#[kiwi_obf]`), and `kiwi-shield-seal` PE sealer CLI. Runs Tier-1 NT checks via indirect x64 syscalls, works inside both EXEs and DLLs, and enforces low-S TPM 2.0 DPoP.",
+        blurb: "Windows anti-tamper crate, zero-unsafe AST CFF and MBA rewriter (`#[kiwi_obf]`), and `kiwi-shield-seal` CLI. Indirect x64 syscalls, multi-factor `.kwsec` TLV vault v2 (`KWSIGV3!`), disguised-twin predicates, TPM 2.0 DPoP, and `kiwi-vm` v2.0.0 attestation.",
         details: [
-          "Extracts clean SSNs from on-disk `System32\\ntdll.dll` and invokes `NtQueryInformationProcess`, `NtSetInformationThread`, and `NtQueryInformationThread` through a verified `syscall; ret` gadget inside mapped `ntdll.dll`.",
-          "Unifies module discovery on `VirtualQuery(own_module_base)` and `GetModuleFileNameW` so PE, `.kwsec` vault, and trailer checks run identically inside both `.exe` and `.dll` targets.",
-          "Ships `pe_sealer` and the standalone `kiwi-shield-seal` CLI (`seal`, `verify`, `keygen`, `self-probe`) backed by a spawned-EXE E2E test confirming live `.rdata`, `.kwsec`, `.text`, and trailer tamper detection.",
-          "Flattens Rust function bodies at the AST level (`#[kiwi_obf]`, zero unsafe), resolves `PEB.ApiSetMap` v6 under `LdrLockLoaderLock`, binds `kiwi-vm` v1.5.0 proofs into `VirtualLock` X25519 envelopes, and passes 45/45 debug and release tests."
+          "Upgrades `#[kiwi_obf]` with `core::hint::black_box`-pinned 3-var and odd-conjugated AST MBA, blinded `wrapping_mul`, per-function nibble S-box Feistel `LaneCipher`, asymmetric disguised-twin Rivest degree-3 + nibble S-box predicates, and 2-share masked S-box zero-heap `obf_stack_str!`.",
+          "Adds multi-factor `.kwsec` TLV vault v2 (`KWSIGV3!`) using a 256-round iterated keyed BLAKE3 KDF with branchless KCV key mixing, bound to `.text`, `.rdata`, structural PE hash, and an external secret share inside `VirtualLock`'d memory.",
+          "Reads clean SSNs from on-disk `System32\\ntdll.dll` for indirect x64 syscalls (`NtQueryInformationProcess`, `NtSetInformationThread`, `NtQueryInformationThread`), monitors `ProcessInstrumentationCallback` and `.pdata` body checksums, and works identically in EXEs and DLLs.",
+          "Resolves `PEB.ApiSetMap` v6 under `LdrLockLoaderLock`, enforces low-S TPM 2.0 DPoP, binds `kiwi-vm` v2.0.0 `ExecutionContext` proofs into X25519 envelopes, and passes 54/54 debug and release tests."
         ]
       }
     ]
@@ -403,13 +405,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-llvm",
     html_url: "https://github.com/Kxwie-Studios/kiwi-llvm",
     language: "C++",
-    pushed_at: "2026-12-29T13:35:00Z",
+    pushed_at: "2026-12-31T02:35:00Z",
     latest_release: {
-      tag: "v1.2.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v1.2.0",
+      tag: "v2.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.0.0",
       asset_name: "libKiwiLlvmPass-linux-x86_64-llvm20.so",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v1.2.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
-      asset_size: 225000
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v2.0.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
+      asset_size: 699608
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-llvm/actions" }
   },
@@ -418,13 +420,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-pack",
     html_url: "https://github.com/Kxwie-Studios/kiwi-pack",
     language: "Rust",
-    pushed_at: "2026-12-29T14:00:00Z",
+    pushed_at: "2026-12-31T02:36:00Z",
     latest_release: {
-      tag: "v1.3.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v1.3.0",
+      tag: "v2.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v2.0.0",
       asset_name: "kiwi-pack-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v1.3.0/kiwi-pack-windows-x86_64.exe",
-      asset_size: 1423872
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v2.0.0/kiwi-pack-windows-x86_64.exe",
+      asset_size: 1608704
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-pack/actions" }
   },
@@ -439,7 +441,7 @@ export const fallbackRepositories = [
       url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.2.0",
       asset_name: "kiwi-dump-windows-x86_64.exe",
       asset_url: "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.2.0/kiwi-dump-windows-x86_64.exe",
-      asset_size: 1550000
+      asset_size: 1582592
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-dump/actions" }
   },
@@ -454,7 +456,7 @@ export const fallbackRepositories = [
       url: "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.5.0",
       asset_name: "pe-lens-windows-x86_64.exe",
       asset_url: "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.5.0/pe-lens-windows-x86_64.exe",
-      asset_size: 1550000
+      asset_size: 1577984
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/pe-lens/actions" }
   },
@@ -463,13 +465,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-guard",
     html_url: "https://github.com/Kxwie-Studios/kiwi-guard",
     language: "Java",
-    pushed_at: "2026-12-29T13:10:00Z",
+    pushed_at: "2026-12-31T02:33:00Z",
     latest_release: {
-      tag: "v2.6.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v2.6.0",
-      asset_name: "kiwi-guard-2.6.0.jar",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v2.6.0/kiwi-guard-2.6.0.jar",
-      asset_size: 1045000
+      tag: "v3.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.0.0",
+      asset_name: "kiwi-guard-3.0.0.jar",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v3.0.0/kiwi-guard-3.0.0.jar",
+      asset_size: 1194772
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-guard/actions" }
   },
@@ -478,13 +480,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-native",
     html_url: "https://github.com/Kxwie-Studios/kiwi-native",
     language: "Java",
-    pushed_at: "2026-12-29T13:18:00Z",
+    pushed_at: "2026-12-31T02:36:00Z",
     latest_release: {
-      tag: "v1.5.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v1.5.0",
-      asset_name: "kiwi-native-1.5.0.jar",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v1.5.0/kiwi-native-1.5.0.jar",
-      asset_size: 582000
+      tag: "v2.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.0.0",
+      asset_name: "kiwi-native-2.0.0.jar",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v2.0.0/kiwi-native-2.0.0.jar",
+      asset_size: 688405
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-native/actions" }
   },
@@ -493,13 +495,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-vm",
     html_url: "https://github.com/Kxwie-Studios/kiwi-vm",
     language: "Rust",
-    pushed_at: "2026-12-29T13:23:00Z",
+    pushed_at: "2026-12-31T02:36:00Z",
     latest_release: {
-      tag: "v1.5.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v1.5.0",
-      asset_name: "kiwi-vm-1.5.0.crate",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v1.5.0/kiwi-vm-1.5.0.crate",
-      asset_size: 55000
+      tag: "v2.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.0.0",
+      asset_name: "kiwi-vm-2.0.0.crate",
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v2.0.0/kiwi-vm-2.0.0.crate",
+      asset_size: 70567
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-vm/actions" }
   },
@@ -508,13 +510,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwi-shield",
     html_url: "https://github.com/Kxwie-Studios/kiwi-shield",
     language: "Rust",
-    pushed_at: "2026-12-29T13:28:00Z",
+    pushed_at: "2026-12-31T02:38:00Z",
     latest_release: {
-      tag: "v1.5.0",
-      url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v1.5.0",
+      tag: "v2.0.0",
+      url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.0.0",
       asset_name: "kiwi-shield-seal-windows-x86_64.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v1.5.0/kiwi-shield-seal-windows-x86_64.exe",
-      asset_size: 1650000
+      asset_url: "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v2.0.0/kiwi-shield-seal-windows-x86_64.exe",
+      asset_size: 2316800
     },
     ci: { status: "completed", conclusion: "success", url: "https://github.com/Kxwie-Studios/kiwi-shield/actions" }
   },
@@ -538,13 +540,13 @@ export const fallbackRepositories = [
     full_name: "Kxwie-Studios/kiwitweaks-releases",
     html_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases",
     language: "Other",
-    pushed_at: "2026-12-29T10:00:00Z",
+    pushed_at: "2026-12-30T19:40:00Z",
     latest_release: {
-      tag: "v2.5.11",
-      url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.5.11",
-      asset_name: "KiwiTweaks-v2.5.11-Setup.exe",
-      asset_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.5.11/KiwiTweaks-v2.5.11-Setup.exe",
-      asset_size: 7450000
+      tag: "v2.6.3",
+      url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/tag/v2.6.3",
+      asset_name: "KiwiTweaks-v2.6.3-Setup.exe",
+      asset_url: "https://github.com/Kxwie-Studios/kiwitweaks-releases/releases/download/v2.6.3/KiwiTweaks-v2.6.3-Setup.exe",
+      asset_size: 8739914
     },
     ci: null
   }

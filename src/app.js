@@ -8,8 +8,8 @@ import {
   profile,
   projectFilters,
   projectGroups
-} from "./data.js?v=29";
-import { fetchGitHubState } from "./github.js?v=29";
+} from "./data.js?v=30";
+import { fetchGitHubState } from "./github.js?v=30";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];
 const SVG_NS = "http://www.w3.org/2000/svg";
