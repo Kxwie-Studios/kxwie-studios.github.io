@@ -128,9 +128,9 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-llvm" target="_blank" rel="noopener noreferrer"><strong>kiwi-llvm</strong></a>
-              <span><span data-repo-ver="kiwi-llvm">v2.1.0</span> · C++17 / LLVM</span>
+              <span><span data-repo-ver="kiwi-llvm">v2.3.0</span> · C++17 / LLVM</span>
             </div>
-            <p>14-pass LLVM 18-23 New Pass Manager plugin for Clang and nightly Rust: lazy 16-slot ARX KDF + 2-share 256-byte S-box, input-entangled S-box-ARX CFF and encoded-domain 56-handler VM, aliased stack-memory MBA, and Linux + macOS ARM64 LLVM 23 CI.</p>
+            <p>14-pass LLVM 18-23 New Pass Manager plugin for Clang and nightly Rust: lazy 16-slot ARX KDF + 2-share 256-byte S-box, key-masked 32-bit anchor-relative CFF/IBR offset tables and encrypted <code>.data</code> call tables (zero raw pointers), metadata-scoped user MBA (0/6,770 SiMBA/Quad collapses, 48x <code>standard</code> latency), 56-handler VM, and Linux + macOS ARM64 LLVM 23 CI.</p>
           </div>
 
           <div class="cv-proj">
@@ -160,33 +160,33 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-guard" target="_blank" rel="noopener noreferrer"><strong>Kiwi Guard</strong></a>
-              <span><span data-repo-ver="kiwi-guard">v3.1.0</span> · Java / ASM 9</span>
+              <span><span data-repo-ver="kiwi-guard">v3.3.0</span> · Java / ASM 9</span>
             </div>
-            <p>25-pass Java 17+ bytecode obfuscator with encoded-domain whitebox register Mini-VM (6 encrypted S-box/nibble tables, input-entangled <code>sacc</code>), input-entangled CFF, <code>int[4]</code> array-bounced MBA, 2-share <code>StackWalker</code> array shield, and Mixin/Fabric/NeoForge guards.</p>
+            <p>25-pass Java 17+ bytecode obfuscator with C2-budgeted encoded-domain whitebox register Mini-VM (6 encrypted S-box/nibble tables, <code>exec()</code> under 8 KB C2 limit), 2-share static S-box SPN opaques (0/248 interprocedural JVM Z3 cracks), XorShift-wrapped quad and <code>int[4]</code> array-bounced MBA (0/2,105 collapses), <code>&lt;clinit&gt;</code>-minted array shield, and Mixin/Fabric/NeoForge guards.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-native" target="_blank" rel="noopener noreferrer"><strong>Kiwi Native</strong></a>
-              <span><span data-repo-ver="kiwi-native">v2.1.0</span> · Java / C11 JNI</span>
+              <span><span data-repo-ver="kiwi-native">v2.3.0</span> · Java / C11 JNI</span>
             </div>
-            <p>Compiles JVM bytecode to parallel C11 JNI units or a 122-handler encoded-domain native register VM with a 2-share 256-byte <code>.rdata</code> S-box, zero-unmasking nibble whitebox VM ALU, input-entangled <code>_pacc</code> CFF, volatile scratchpad C MBA, and <code>--llvm-plugin</code> chaining.</p>
+            <p>Compiles JVM bytecode to parallel C11 JNI units or a 122-handler encoded-domain native register VM with a 2-share 256-byte <code>.rdata</code> S-box, S-box SPN opaques, sibling-bytecode bound <code>(I)J</code> loader keys (blocks static JVM unpackers and 1-byte tamper), scrubbed <code>E00</code>-<code>E12</code> loader codes, volatile scratchpad C MBA, and <code>--llvm-plugin</code> chaining.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-vm" target="_blank" rel="noopener noreferrer"><strong>kiwi-vm</strong></a>
-              <span><span data-repo-ver="kiwi-vm">v2.1.0</span> · Rust</span>
+              <span><span data-repo-ver="kiwi-vm">v2.3.0</span> · Rust</span>
             </div>
-            <p>Build-secret polymorphic bytecode VM (62 ops, 89 monitored targets) with 8-round whitebox Feistel KDF, input-entangled S-box-ARX <code>state_acc</code> domain evolution, concurrent 2-thread <code>execute_interlocked_bound</code>, <code>[AtomicU64; 4]</code> memory-bounced MBA, and silent ARX poison.</p>
+            <p>Build-secret polymorphic bytecode VM (62 ops, 89 monitored targets) with 8-round whitebox Feistel KDF, stack-pinned XOR-masked <code>KeyVault</code>, input-entangled S-box-ARX <code>state_acc</code>, 64-byte aligned 2-thread <code>execute_interlocked_bound</code>, <code>[AtomicU64; 4]</code> memory-bounced MBA (0/139 Z3, 0/112 SiMBA/Quad), and silent ARX poison.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-shield" target="_blank" rel="noopener noreferrer"><strong>kiwi-shield</strong></a>
-              <span><span data-repo-ver="kiwi-shield">v2.1.0</span> · Rust / Win32</span>
+              <span><span data-repo-ver="kiwi-shield">v2.3.0</span> · Rust / Win32</span>
             </div>
-            <p><code>#![forbid(unsafe_code)]</code> AST CFF and <code>[AtomicU64; 4]</code> memory-bounced MBA (<code>#[kiwi_obf]</code>), indirect x64 syscalls, multi-factor <code>.kwsec</code> TLV vault v2, concurrent 2-thread <code>kiwi-vm</code> v2.1.0 attestation, live watchdog epoch coupling, and low-S TPM 2.0 DPoP.</p>
+            <p><code>#![forbid(unsafe_code)]</code> AST CFF, 3-round rotated 2-share <code>.rdata</code> S-box SPN opaques (0/112 Z3, 44 SMT timeouts), XorShift-wrapped quad CFF and <code>[AtomicU64; 4]</code> memory-bounced MBA (0/1,028 SiMBA/Quad), indirect x64 syscalls, <code>.kwsec</code> TLV vault v2 (4/4 1-byte PE tamper caught), zero-copy PE hashing, concurrent 2-thread <code>kiwi-vm</code> v2.3.0 attestation, and low-S TPM 2.0 DPoP.</p>
           </div>
 
           <div class="cv-proj cv-proj-wide">
