@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:41:58Z",
+  "generated_at": "2026-12-31T13:40:17Z",
   "login": "Kxwie-Studios",
   "repos": [
     {
@@ -9,7 +9,7 @@
       "description": "Java-to-C11 JNI compiler for JDK 17+. Parallel C11 units or 122-handler native register VM, .rdata whitebox nibble T-boxes, dual 3-var synthesized MBA, 4-hub CFF, and --llvm-plugin chaining.",
       "language": "Java",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:37:00Z",
+      "pushed_at": "2026-12-31T13:25:00Z",
       "topics": [
         "asm",
         "c",
@@ -22,16 +22,16 @@
         "security"
       ],
       "latest_release": {
-        "tag": "v2.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.0.0",
-        "asset_name": "kiwi-native-2.0.0.jar",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v2.0.0/kiwi-native-2.0.0.jar",
-        "asset_size": 688405
+        "tag": "v2.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.1.0",
+        "asset_name": "kiwi-native-2.1.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v2.1.0/kiwi-native-2.1.0.jar",
+        "asset_size": 692751
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/52887621273"
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/52972661541"
       }
     },
     {
@@ -41,7 +41,7 @@
       "description": "Build-secret polymorphic Rust bytecode VM (62 ops, 89 targets). 8-round whitebox Feistel KDF, encoded-domain blinded execution, 4-table burst dispatch, rolling-XOR KeyVault, and silent ARX poison.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:36:45Z",
+      "pushed_at": "2026-12-31T13:25:05Z",
       "topics": [
         "bytecode",
         "mba",
@@ -52,16 +52,16 @@
         "vm"
       ],
       "latest_release": {
-        "tag": "v2.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.0.0",
-        "asset_name": "kiwi-vm-2.0.0.crate",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v2.0.0/kiwi-vm-2.0.0.crate",
-        "asset_size": 70567
+        "tag": "v2.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.1.0",
+        "asset_name": "kiwi-vm-2.1.0.crate",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v2.1.0/kiwi-vm-2.1.0.crate",
+        "asset_size": 73660
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/52887588634"
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/52972675106"
       }
     },
     {
@@ -71,7 +71,7 @@
       "description": "14-pass LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust: lazy 16-slot ARX KDF, 56-handler 3-hub dynamic VM, disguised-twin Rivest/Feistel BCF, and Hensel-Newton MBA.",
       "language": "C++",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:33:18Z",
+      "pushed_at": "2026-12-31T13:35:45Z",
       "topics": [
         "compiler",
         "control-flow-flattening",
@@ -83,16 +83,16 @@
         "reverse-engineering"
       ],
       "latest_release": {
-        "tag": "v2.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.0.0",
+        "tag": "v2.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.1.0",
         "asset_name": "libKiwiLlvmPass-linux-x86_64-llvm20.so",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v2.0.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
-        "asset_size": 699608
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v2.1.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
+        "asset_size": 795944
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52887151346"
+        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/52974203093"
       }
     },
     {
@@ -102,7 +102,7 @@
       "description": "Java 17+ bytecode obfuscator on ASM 9. 25 passes with 2-tier register Mini-VM, 2-share StackWalker array shield, polymorphic ephemeral strings, disguised-twin Rivest jumps, and Mixin/Fabric/NeoForge guards.",
       "language": "Java",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:33:10Z",
+      "pushed_at": "2026-12-31T13:25:03Z",
       "topics": [
         "asm",
         "bytecode",
@@ -114,16 +114,16 @@
         "security"
       ],
       "latest_release": {
-        "tag": "v3.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.0.0",
-        "asset_name": "kiwi-guard-3.0.0.jar",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v3.0.0/kiwi-guard-3.0.0.jar",
-        "asset_size": 1194772
+        "tag": "v3.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.1.0",
+        "asset_name": "kiwi-guard-3.1.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v3.1.0/kiwi-guard-3.1.0.jar",
+        "asset_size": 1202777
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/52887135245"
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/52972668923"
       }
     },
     {
@@ -164,7 +164,7 @@
       "description": "Windows anti-tamper crate and zero-unsafe AST CFF/MBA rewriter (#[kiwi_obf]). Disguised-twin Rivest predicates, indirect x64 syscalls, .kwsec TLV vault v2, kiwi-shield-seal CLI, and TPM 2.0 DPoP.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:38:32Z",
+      "pushed_at": "2026-12-31T13:25:46Z",
       "topics": [
         "anti-tamper",
         "obfuscation",
@@ -175,16 +175,16 @@
         "windows"
       ],
       "latest_release": {
-        "tag": "v2.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.0.0",
+        "tag": "v2.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.1.0",
         "asset_name": "kiwi-shield-seal-windows-x86_64.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v2.0.0/kiwi-shield-seal-windows-x86_64.exe",
-        "asset_size": 2317312
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v2.1.0/kiwi-shield-seal-windows-x86_64.exe",
+        "asset_size": 2376192
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/52887815812"
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/52972780923"
       }
     },
     {
