@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:02:17Z",
+  "generated_at": "2027-01-01T10:38:55Z",
   "login": "Kxwie-Studios",
   "repos": [
     {
@@ -9,7 +9,7 @@
       "description": "Java-to-C11 JNI compiler for JDK 17+. Parallel C11 units or 122-handler native register VM, .rdata whitebox nibble T-boxes, dual 3-var synthesized MBA, 4-hub CFF, and --llvm-plugin chaining.",
       "language": "Java",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T20:44:08Z",
+      "pushed_at": "2027-01-01T10:34:20Z",
       "topics": [
         "asm",
         "c",
@@ -41,7 +41,7 @@
       "description": "Build-secret polymorphic Rust bytecode VM (62 ops, 89 targets). 8-round whitebox Feistel KDF, encoded-domain blinded execution, 4-table burst dispatch, rolling-XOR KeyVault, and silent ARX poison.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T20:53:05Z",
+      "pushed_at": "2027-01-01T10:02:22Z",
       "topics": [
         "bytecode",
         "mba",
@@ -71,7 +71,7 @@
       "description": "14-pass LLVM 18-23 New Pass Manager obfuscation plugin for C, C++, and Rust: lazy 16-slot ARX KDF, 56-handler 3-hub dynamic VM, disguised-twin Rivest/Feistel BCF, and Hensel-Newton MBA.",
       "language": "C++",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T20:44:06Z",
+      "pushed_at": "2027-01-01T10:34:18Z",
       "topics": [
         "compiler",
         "control-flow-flattening",
@@ -102,7 +102,7 @@
       "description": "Java 17+ bytecode obfuscator on ASM 9. 25 passes with 2-tier register Mini-VM, 2-share StackWalker array shield, polymorphic ephemeral strings, disguised-twin Rivest jumps, and Mixin/Fabric/NeoForge guards.",
       "language": "Java",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T20:44:11Z",
+      "pushed_at": "2027-01-01T10:26:39Z",
       "topics": [
         "asm",
         "bytecode",
@@ -164,7 +164,7 @@
       "description": "Windows anti-tamper crate and zero-unsafe AST CFF/MBA rewriter (#[kiwi_obf]). Disguised-twin Rivest predicates, indirect x64 syscalls, .kwsec TLV vault v2, kiwi-shield-seal CLI, and TPM 2.0 DPoP.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T20:45:24Z",
+      "pushed_at": "2027-01-01T10:26:37Z",
       "topics": [
         "anti-tamper",
         "obfuscation",
