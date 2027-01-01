@@ -8,7 +8,7 @@ import {
   profile,
   projectFilters,
   projectGroups
-} from "./data.js?v=31";
+} from "./data.js?v=37";
 import { fetchGitHubState } from "./github.js?v=30";
 
 const LANDMARK_IDS = ["site-header", "main-content", "site-footer"];

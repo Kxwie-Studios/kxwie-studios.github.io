@@ -22,16 +22,16 @@
         "security"
       ],
       "latest_release": {
-        "tag": "v2.3.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.3.0",
-        "asset_name": "kiwi-native-2.3.0.jar",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v2.3.0/kiwi-native-2.3.0.jar",
-        "asset_size": 703484
+        "tag": "v2.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/releases/tag/v2.4.0",
+        "asset_name": "kiwi-native-2.4.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-native/releases/download/v2.4.0/kiwi-native-2.4.0.jar",
+        "asset_size": 712522
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/53035461429"
+        "url": "https://github.com/Kxwie-Studios/kiwi-native/actions/runs/53126315816"
       }
     },
     {
@@ -52,16 +52,16 @@
         "vm"
       ],
       "latest_release": {
-        "tag": "v2.3.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.3.0",
-        "asset_name": "kiwi-vm-2.3.0.crate",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v2.3.0/kiwi-vm-2.3.0.crate",
-        "asset_size": 74303
+        "tag": "v2.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/tag/v2.4.0",
+        "asset_name": "kiwi-vm-2.4.0.crate",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-vm/releases/download/v2.4.0/kiwi-vm-2.4.0.crate",
+        "asset_size": 78052
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/53036612443"
+        "url": "https://github.com/Kxwie-Studios/kiwi-vm/actions/runs/53122922765"
       }
     },
     {
@@ -83,16 +83,16 @@
         "reverse-engineering"
       ],
       "latest_release": {
-        "tag": "v2.3.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.3.0",
+        "tag": "v2.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/tag/v2.4.0",
         "asset_name": "libKiwiLlvmPass-linux-x86_64-llvm20.so",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v2.3.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
-        "asset_size": 843240
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-llvm/releases/download/v2.4.0/libKiwiLlvmPass-linux-x86_64-llvm20.so",
+        "asset_size": 856360
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/53035456059"
+        "url": "https://github.com/Kxwie-Studios/kiwi-llvm/actions/runs/53126311919"
       }
     },
     {
@@ -114,16 +114,16 @@
         "security"
       ],
       "latest_release": {
-        "tag": "v3.3.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.3.0",
-        "asset_name": "kiwi-guard-3.3.0.jar",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v3.3.0/kiwi-guard-3.3.0.jar",
-        "asset_size": 1215314
+        "tag": "v3.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/tag/v3.4.0",
+        "asset_name": "kiwi-guard-3.4.0.jar",
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-guard/releases/download/v3.4.0/kiwi-guard-3.4.0.jar",
+        "asset_size": 1221121
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/53035467817"
+        "url": "https://github.com/Kxwie-Studios/kiwi-guard/actions/runs/53125504417"
       }
     },
     {
@@ -133,7 +133,7 @@
       "description": "Zero-unsafe W^X PE32+ EXE/DLL packer and desktop workbench in Rust. LZ4-Max, BCJ+Jcc, Delta4/8, chained-key ARX-CBC, lossless BLAKE3 unpack, and CFF --challenge stub with hash-derived OEP.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-31T02:36:56Z",
+      "pushed_at": "2027-01-01T10:24:08Z",
       "topics": [
         "compression",
         "lz4",
@@ -145,16 +145,16 @@
         "x86-64"
       ],
       "latest_release": {
-        "tag": "v2.0.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v2.0.0",
+        "tag": "v2.1.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-pack/releases/tag/v2.1.0",
         "asset_name": "kiwi-pack-windows-x86_64.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v2.0.0/kiwi-pack-windows-x86_64.exe",
-        "asset_size": 1608704
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-pack/releases/download/v2.1.0/kiwi-pack-windows-x86_64.exe",
+        "asset_size": 1910784
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/52887612770"
+        "url": "https://github.com/Kxwie-Studios/kiwi-pack/actions/runs/53125235262"
       }
     },
     {
@@ -175,16 +175,16 @@
         "windows"
       ],
       "latest_release": {
-        "tag": "v2.3.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.3.0",
+        "tag": "v2.4.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/tag/v2.4.0",
         "asset_name": "kiwi-shield-seal-windows-x86_64.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v2.3.0/kiwi-shield-seal-windows-x86_64.exe",
-        "asset_size": 2950656
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-shield/releases/download/v2.4.0/kiwi-shield-seal-windows-x86_64.exe",
+        "asset_size": 2278400
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/53035629723"
+        "url": "https://github.com/Kxwie-Studios/kiwi-shield/actions/runs/53125501004"
       }
     },
     {
@@ -212,7 +212,7 @@
       "description": "Windows x64 PE32+ memory forensics scanner, Auto-OEP unpacker, Scylla-style IAT rebuilder, and local workstation UI",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-29T13:33:53Z",
+      "pushed_at": "2027-01-01T10:07:59Z",
       "topics": [
         "iat-reconstruction",
         "memory-forensics",
@@ -224,16 +224,16 @@
         "windows"
       ],
       "latest_release": {
-        "tag": "v1.2.0",
-        "url": "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.2.0",
+        "tag": "v1.3.0",
+        "url": "https://github.com/Kxwie-Studios/kiwi-dump/releases/tag/v1.3.0",
         "asset_name": "kiwi-dump-windows-x86_64.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.2.0/kiwi-dump-windows-x86_64.exe",
-        "asset_size": 1582592
+        "asset_url": "https://github.com/Kxwie-Studios/kiwi-dump/releases/download/v1.3.0/kiwi-dump-windows-x86_64.exe",
+        "asset_size": 2005504
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/52531741509"
+        "url": "https://github.com/Kxwie-Studios/kiwi-dump/actions/runs/53123517463"
       }
     },
     {
@@ -243,7 +243,7 @@
       "description": "Zero-dependency Python LLM & agent evaluation harness. OpenAI/Anthropic/Gemini/Ollama adapters, multi-turn tool loops, USD cost caps, SQLite cache, and HTML dashboards.",
       "language": "Python",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-29T13:10:29Z",
+      "pushed_at": "2027-01-01T10:18:26Z",
       "topics": [
         "agents",
         "ai-engineering",
@@ -254,16 +254,16 @@
         "python"
       ],
       "latest_release": {
-        "tag": "v2.2.0",
-        "url": "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.2.0",
-        "asset_name": "evalspec-2.2.0.pyz",
-        "asset_url": "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.2.0/evalspec-2.2.0.pyz",
-        "asset_size": 474138
+        "tag": "v2.3.0",
+        "url": "https://github.com/Kxwie-Studios/evalspec/releases/tag/v2.3.0",
+        "asset_name": "evalspec-2.3.0.pyz",
+        "asset_url": "https://github.com/Kxwie-Studios/evalspec/releases/download/v2.3.0/evalspec-2.3.0.pyz",
+        "asset_size": 563544
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/evalspec/actions/runs/52527696782"
+        "url": "https://github.com/Kxwie-Studios/evalspec/actions/runs/53124634283"
       }
     },
     {
@@ -273,7 +273,7 @@
       "description": "PE32+ reverse-engineering workstation in pure safe Rust. EntryPoint x86/x64/ARM64 disasm + CFG SVG, .NET CLR metadata, live pattern search, and YARA export.",
       "language": "Rust",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-29T13:32:56Z",
+      "pushed_at": "2027-01-01T10:02:20Z",
       "topics": [
         "binary-analysis",
         "gui",
@@ -284,16 +284,16 @@
         "security"
       ],
       "latest_release": {
-        "tag": "v2.5.0",
-        "url": "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.5.0",
+        "tag": "v2.6.0",
+        "url": "https://github.com/Kxwie-Studios/pe-lens/releases/tag/v2.6.0",
         "asset_name": "pe-lens-windows-x86_64.exe",
-        "asset_url": "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.5.0/pe-lens-windows-x86_64.exe",
-        "asset_size": 1577984
+        "asset_url": "https://github.com/Kxwie-Studios/pe-lens/releases/download/v2.6.0/pe-lens-windows-x86_64.exe",
+        "asset_size": 2365440
       },
       "ci": {
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/Kxwie-Studios/pe-lens/actions/runs/52531573051"
+        "url": "https://github.com/Kxwie-Studios/pe-lens/actions/runs/53122919435"
       }
     }
   ]

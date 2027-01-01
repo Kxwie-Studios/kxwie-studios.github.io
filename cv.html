@@ -36,7 +36,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./cv.css?v=31">
+  <link rel="stylesheet" href="./cv.css?v=32">
 </head>
 <body>
   <a class="skip-link no-print" href="#cv-main">Skip to content</a>
@@ -128,73 +128,73 @@
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-llvm" target="_blank" rel="noopener noreferrer"><strong>kiwi-llvm</strong></a>
-              <span><span data-repo-ver="kiwi-llvm">v2.3.0</span> · C++17 / LLVM</span>
+              <span><span data-repo-ver="kiwi-llvm">v2.4.0</span> · C++17 / LLVM</span>
             </div>
-            <p>14-pass LLVM 18-23 New Pass Manager plugin for Clang and nightly Rust: lazy 16-slot ARX KDF + 2-share 256-byte S-box, key-masked 32-bit anchor-relative CFF/IBR offset tables and encrypted <code>.data</code> call tables (zero raw pointers), metadata-scoped user MBA (0/6,770 SiMBA/Quad collapses, 48x <code>standard</code> latency), 56-handler VM, and Linux + macOS ARM64 LLVM 23 CI.</p>
+            <p>14-pass LLVM 18-23 New Pass Manager plugin for Clang and nightly Rust: lazy 16-slot ARX KDF + 2-share 256-byte S-box, key-masked 32-bit anchor-relative CFF/IBR offset tables and encrypted <code>.data</code> call tables (zero raw pointers), 3-family polymorphic opaques and 4-variant CFF (0%-2% block clones), dynamically masked nonlinear 3-var MBA (0/3,242 SiMBA2/3/4 collapses), 5x faster <code>strong</code>/<code>max</code> presets, and Linux + macOS ARM64 LLVM 23 CI.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-pack" target="_blank" rel="noopener noreferrer"><strong>kiwi-pack</strong></a>
-              <span><span data-repo-ver="kiwi-pack">v2.0.0</span> · Rust / x86_64</span>
+              <span><span data-repo-ver="kiwi-pack">v2.1.0</span> · Rust / x86_64</span>
             </div>
-            <p>Zero-unsafe PE32+ EXE/DLL packer and desktop workbench with LZ4-Max, adaptive BCJ+Jcc and stride-4/8 Delta filters, chained-key <code>arx-cbc</code>, CFF <code>--challenge</code> stub with hash-derived OEP and 8-insn stolen OEP, batch mode, and lossless BLAKE3 unpack.</p>
+            <p>Zero-unsafe PE32+ EXE/DLL packer and desktop workbench with LZ4-Max, adaptive x86_64 <code>BCJ+RIP</code> and stride-4/8 Delta filters, chained-key <code>arx-cbc</code>, CFF <code>--challenge</code> stub with hash-derived OEP and up to 8-insn (48-byte) RIP-relocated stolen OEP, batch mode, and lossless BLAKE3 unpack.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-dump" target="_blank" rel="noopener noreferrer"><strong>kiwi-dump</strong></a>
-              <span><span data-repo-ver="kiwi-dump">v1.2.0</span> · Rust / Win32</span>
+              <span><span data-repo-ver="kiwi-dump">v1.3.0</span> · Rust / Win32</span>
             </div>
-            <p>Defensive Windows x64 memory forensics workbench, Auto-OEP unpacker (<code>PAGE_GUARD</code> + <code>VirtualProtect</code>), and 4-pass <code>.kiwiiat</code> rebuilder with CLR/V8/Chakra profiling, inline detour resolution, DVRT masking, and YARA export.</p>
+            <p>Defensive Windows x64 memory forensics workbench, native-API + <code>--hwbp</code> <code>Dr0</code> Auto-OEP unpacker, and 4-pass <code>.kiwiiat</code> rebuilder with 1-to-3 hop trampoline resolution, PE32 (WOW64) IAT support, <code>Dr0</code>-<code>Dr3</code> hardware-breakpoint hook and unbacked call-stack detection, CLR/V8/Chakra profiling, and YARA export.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/pe-lens" target="_blank" rel="noopener noreferrer"><strong>pe-lens</strong></a>
-              <span><span data-repo-ver="pe-lens">v2.5.0</span> · Rust</span>
+              <span><span data-repo-ver="pe-lens">v2.6.0</span> · Rust</span>
             </div>
-            <p>Zero-unsafe PE32+ desktop workbench with SHA-256 Authentihash, paginated <code>.pdata</code> function rail, split x86/x64/ARM64 disasm + CFG SVG, <code>/api/xrefs</code>, server-backed <code>/api/diff</code>, .NET CLR metadata, and YARA export.</p>
+            <p>Zero-unsafe PE32+, ELF32/64, and Mach-O 64/Universal Fat desktop workbench and stdio MCP server (<code>pe-lens mcp</code>) with full <code>iced-x86</code> + ARM64 recursive-descent CFG and jump-table recovery, pure-Rust MSF 7.00 <code>.pdb</code> loading, SHA-256 Authentihash, <code>/api/xrefs</code>, <code>/api/diff</code>, and YARA export.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-guard" target="_blank" rel="noopener noreferrer"><strong>Kiwi Guard</strong></a>
-              <span><span data-repo-ver="kiwi-guard">v3.3.0</span> · Java / ASM 9</span>
+              <span><span data-repo-ver="kiwi-guard">v3.4.0</span> · Java / ASM 9</span>
             </div>
-            <p>25-pass Java 17+ bytecode obfuscator with C2-budgeted encoded-domain whitebox register Mini-VM (6 encrypted S-box/nibble tables, <code>exec()</code> under 8 KB C2 limit), 2-share static S-box SPN opaques (0/248 interprocedural JVM Z3 cracks), XorShift-wrapped quad and <code>int[4]</code> array-bounced MBA (0/2,105 collapses), <code>&lt;clinit&gt;</code>-minted array shield, and Mixin/Fabric/NeoForge guards.</p>
+            <p>26-pass Java 17+ bytecode obfuscator with pooled C2-budgeted whitebox register Mini-VM (19 us <code>max</code> p99), hashed <code>antiAgent</code> guards (blocks live <code>-javaagent</code>), 2-share static S-box SPN opaques (0/266 interprocedural JVM Z3 cracks), XorShift-wrapped quad and <code>int[4]</code> array-bounced MBA (0/2,104 collapses), native-frame-aware <code>StackWalker</code> probes, and Mixin/Fabric/NeoForge guards.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-native" target="_blank" rel="noopener noreferrer"><strong>Kiwi Native</strong></a>
-              <span><span data-repo-ver="kiwi-native">v2.3.0</span> · Java / C11 JNI</span>
+              <span><span data-repo-ver="kiwi-native">v2.4.0</span> · Java / C11 JNI</span>
             </div>
-            <p>Compiles JVM bytecode to parallel C11 JNI units or a 122-handler encoded-domain native register VM with a 2-share 256-byte <code>.rdata</code> S-box, S-box SPN opaques, sibling-bytecode bound <code>(I)J</code> loader keys (blocks static JVM unpackers and 1-byte tamper), scrubbed <code>E00</code>-<code>E12</code> loader codes, volatile scratchpad C MBA, and <code>--llvm-plugin</code> chaining.</p>
+            <p>Compiles JVM bytecode to byte-budgeted C11 JNI units or a 122-handler encoded-domain native register VM with multiplexed loader gateways (0 exposed <code>RegisterNatives</code> business names), Windows <code>JNIEnv</code> vtable checks, automatic temp DLL cleanup, sibling-bytecode bound <code>(I)J</code> loader keys, scrubbed <code>E00</code>-<code>E12</code> codes, and annotated <code>--llvm-plugin</code> chaining.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-vm" target="_blank" rel="noopener noreferrer"><strong>kiwi-vm</strong></a>
-              <span><span data-repo-ver="kiwi-vm">v2.3.0</span> · Rust</span>
+              <span><span data-repo-ver="kiwi-vm">v2.4.0</span> · Rust</span>
             </div>
-            <p>Build-secret polymorphic bytecode VM (62 ops, 89 monitored targets) with 8-round whitebox Feistel KDF, stack-pinned XOR-masked <code>KeyVault</code>, input-entangled S-box-ARX <code>state_acc</code>, 64-byte aligned 2-thread <code>execute_interlocked_bound</code>, <code>[AtomicU64; 4]</code> memory-bounced MBA (0/139 Z3, 0/112 SiMBA/Quad), and silent ARX poison.</p>
+            <p>Build-secret polymorphic bytecode VM (62 ops, 89 monitored targets) with structured <code>PolicyBuilder</code> frontend and <code>SealedPayload</code> API, 8-round whitebox Feistel KDF, stack-pinned XOR-masked <code>KeyVault</code>, input-entangled S-box-ARX <code>state_acc</code>, 64-byte aligned 2-thread <code>execute_interlocked_bound</code>, <code>[AtomicU64; 4]</code> MBA (0/139 Z3, 0/110 SiMBA/Quad), and silent ARX poison.</p>
           </div>
 
           <div class="cv-proj">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/kiwi-shield" target="_blank" rel="noopener noreferrer"><strong>kiwi-shield</strong></a>
-              <span><span data-repo-ver="kiwi-shield">v2.3.0</span> · Rust / Win32</span>
+              <span><span data-repo-ver="kiwi-shield">v2.4.0</span> · Rust / Win32</span>
             </div>
-            <p><code>#![forbid(unsafe_code)]</code> AST CFF, 3-round rotated 2-share <code>.rdata</code> S-box SPN opaques (0/112 Z3, 44 SMT timeouts), XorShift-wrapped quad CFF and <code>[AtomicU64; 4]</code> memory-bounced MBA (0/1,028 SiMBA/Quad), indirect x64 syscalls, <code>.kwsec</code> TLV vault v2 (4/4 1-byte PE tamper caught), zero-copy PE hashing, concurrent 2-thread <code>kiwi-vm</code> v2.3.0 attestation, and low-S TPM 2.0 DPoP.</p>
+            <p><code>#![forbid(unsafe_code)]</code> 4-bucket nested AST CFF (0% static CFF across all exports, 31.7 KB heavy), 3-round rotated 2-share <code>.rdata</code> S-box SPN opaques (0/110 Z3), <code>[AtomicU64; 4]</code> MBA (0/65 SiMBA2/3/4), indirect x64 syscalls, PEB-resolved unbacked call-stack detection, <code>.kwsec</code> TLV vault v2 (4/4 1-byte PE tamper caught), <code>kiwi-vm</code> v2.4.0 attestation, and low-S TPM 2.0 DPoP.</p>
           </div>
 
           <div class="cv-proj cv-proj-wide">
             <div class="cv-proj-head">
               <a href="https://github.com/Kxwie-Studios/evalspec" target="_blank" rel="noopener noreferrer"><strong>evalspec</strong></a>
-              <span><span data-repo-ver="evalspec">v2.2.0</span> · Python</span>
+              <span><span data-repo-ver="evalspec">v2.3.0</span> · Python</span>
             </div>
-            <p>Zero-dependency LLM and agent eval runner with OpenAI, Anthropic, Gemini, and Ollama adapters, deterministic record/replay cassettes, paired bootstrap CIs, stateful <code>mock_tools</code>, prompt-cached billing, and flat desktop HTML workbenches.</p>
+            <p>Zero-dependency LLM and agent eval runner with SSE/NDJSON streaming (<code>ttft_ms</code>, <code>tokens_per_sec</code>), live stdio MCP servers and sandboxed <code>command_tools</code> with offline cassette replay, pairwise position-swapped majority-vote <code>llm_judge</code>, paired bootstrap CIs, composite GitHub Action, and flat desktop HTML workbenches.</p>
           </div>
         </div>
       </section>
